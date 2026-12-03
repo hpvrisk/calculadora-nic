@@ -21,9 +21,8 @@ Nunca copie para cá arquivos com estes nomes (em qualquer pasta, sem diferencia
 
 Além disso:
 
-- `pipeline-data/` aceita **somente** os arquivos de uma lista fixa (coeficientes, cutoffs, curvas de
-  calibração e DCA, métricas e relatórios de validação agregados, tabelas de risco HPV, nomogramas
-  e `VERSION`). Qualquer outro nome é rejeitado.
+- `pipeline-data/` aceita **somente** os arquivos de uma lista fixa (coeficientes, cutoffs,
+  relatório de validação agregado e `VERSION`). Qualquer outro nome é rejeitado.
 - Arquivos `.csv` fora de `pipeline-data/` são rejeitados.
 
 As regras ficam em `scripts/data-guard.ts` e são aplicadas em três camadas:
@@ -55,18 +54,14 @@ de saídas do pipeline com nomes padronizados (sempre com sufixo `_NIC2` ou `_NI
 
 | Arquivo em `pipeline-data/` | Origem |
 |---|---|
-| `Modelo_B_coeficientes_NIC2.csv`, `Modelo_B_cutoff_NIC2.csv`, `Modelo_Parcial_coeficientes_NIC2.csv`, `Modelo_Parcial_cutoff_NIC2.csv`, `Nomograma_Modelo_B_NIC2.png` | `NIC2/deploy_NIC2/` (mesmo nome) |
-| `Modelo_B_coeficientes_NIC3.csv`, `Modelo_B_cutoff_NIC3.csv`, `Modelo_Parcial_coeficientes_NIC3.csv`, `Modelo_Parcial_cutoff_NIC3.csv`, `Nomograma_Modelo_B_NIC3.png` | `NIC3/deploy_NIC3/` (mesmo nome) |
-| `Decision_Curve_NICx.csv`, `Curva_Calibracao_NICx.csv`, `Resumo_Final_Validacao_NICx.csv`, `Resumo_Calibracao_NICx.csv`, `Relatorio_Validacao_NICx.txt` | raiz de `NIC2/` ou `NIC3/`, **sem** sufixo no nome original (acrescente `_NIC2`/`_NIC3` ao copiar) |
-| `Tabela_Risco_HPV_NIC2.csv` | `NIC2/Tabela_Risco_HPV.csv` |
-| `Tabela_Risco_HPV_NIC3.csv` | `NIC3/Tabela_Risco_HPV_NIC3.csv` |
+| `Modelo_B_coeficientes_NIC2.csv`, `Modelo_B_cutoff_NIC2.csv`, `Modelo_Parcial_coeficientes_NIC2.csv`, `Modelo_Parcial_cutoff_NIC2.csv` | `NIC2/deploy_NIC2/` (mesmo nome) |
+| `Modelo_B_coeficientes_NIC3.csv`, `Modelo_B_cutoff_NIC3.csv`, `Modelo_Parcial_coeficientes_NIC3.csv`, `Modelo_Parcial_cutoff_NIC3.csv` | `NIC3/deploy_NIC3/` (mesmo nome) |
+| `Relatorio_Validacao_NIC2.txt`, `Relatorio_Validacao_NIC3.txt` | `Relatorio_Validacao.txt` na raiz de `NIC2/` ou `NIC3/` (acrescente `_NIC2`/`_NIC3` ao copiar). O site só lê dele o número de pacientes. |
 | `VERSION` | versão do pipeline, escrita à mão (ex.: `2.1`) |
 
 ### Armadilhas conhecidas
 
 - `NIC2/deploy_NIC3/` contém arquivos **NIC2** (com sufixo `_NIC2`). Nunca copie dessa pasta.
-- `NIC3/deploy_NIC3/Tabela_Risco_HPV_NIC3.png` é na verdade a tabela NIC2+. O site não usa esse PNG:
-  a tabela vem de `NIC3/Tabela_Risco_HPV_NIC3.csv`, e o build confere que as colunas são do NIC3+.
 - As mesmas pastas têm dados de paciente (`dataset_*`, `HPV_Tauana_*`, `Predicoes_*`...). Copie
   **arquivo por arquivo, pelo nome**, nunca com `*` ou copiando a pasta inteira.
 
@@ -85,14 +80,8 @@ for d in NIC2 NIC3; do
   for f in Modelo_B_coeficientes Modelo_B_cutoff Modelo_Parcial_coeficientes Modelo_Parcial_cutoff; do
     cp "$S/deploy_$d/${f}_$d.csv" "$DEST/"
   done
-  cp "$S/deploy_$d/Nomograma_Modelo_B_$d.png" "$DEST/"
-  for f in Decision_Curve Curva_Calibracao Resumo_Final_Validacao Resumo_Calibracao; do
-    cp "$S/$f.csv" "$DEST/${f}_$d.csv"
-  done
   cp "$S/Relatorio_Validacao.txt" "$DEST/Relatorio_Validacao_$d.txt"
 done
-cp "$A/Tabela_Risco_HPV.csv" "$DEST/Tabela_Risco_HPV_NIC2.csv"
-cp "$B/Tabela_Risco_HPV_NIC3.csv" "$DEST/Tabela_Risco_HPV_NIC3.csv"
 ```
 
 Depois:

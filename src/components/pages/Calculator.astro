@@ -11,10 +11,10 @@ type Props = { locale: Locale; outcome: Outcome };
 const { locale, outcome } = Astro.props;
 const d = t(locale);
 const base = import.meta.env.BASE_URL;
-const urls = (page: 'calculator' | 'hpvTable') => ({
-  nic2: withBase(base, routePath(locale, { page, outcome: 'nic2' })),
-  nic3: withBase(base, routePath(locale, { page, outcome: 'nic3' })),
-});
+const calculatorUrls = {
+  nic2: withBase(base, routePath(locale, { page: 'calculator', outcome: 'nic2' })),
+  nic3: withBase(base, routePath(locale, { page: 'calculator', outcome: 'nic3' })),
+};
 const pageTitle = (o: Outcome) => `${d.nav.calculator} ${d.outcome[o]} · ${d.meta.siteTitle}`;
 ---
 
@@ -28,7 +28,6 @@ const pageTitle = (o: Outcome) => `${d.nav.calculator} ${d.outcome[o]} · ${d.me
   models={models as ModelSet}
   dict={d.calc}
   outcomeLabels={d.outcome}
-  calculatorUrls={urls('calculator')}
-  hpvTableUrls={urls('hpvTable')}
+  calculatorUrls={calculatorUrls}
   pageTitles={{ nic2: pageTitle('nic2'), nic3: pageTitle('nic3') }}
 />

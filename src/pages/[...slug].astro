@@ -4,8 +4,6 @@ import Base from '../layouts/Base.astro';
 import About from '../components/pages/About.astro';
 import Calculator from '../components/pages/Calculator.astro';
 import Home from '../components/pages/Home.astro';
-import HpvTable from '../components/pages/HpvTable.astro';
-import Methods from '../components/pages/Methods.astro';
 import { t } from '../i18n/dictionary';
 import { ALL_ROUTES, LOCALES, routePath, type Locale, type Route } from '../i18n/routes';
 
@@ -25,8 +23,6 @@ const outcomeLabel = 'outcome' in route ? d.outcome[route.outcome] : '';
 const titles: Record<Route['page'], string | undefined> = {
   home: undefined,
   calculator: `${d.nav.calculator} ${outcomeLabel}`,
-  methods: `${d.nav.methods} ${outcomeLabel}`,
-  hpvTable: `${d.nav.hpvTable} ${outcomeLabel}`,
   about: d.nav.about,
 };
 ---
@@ -34,7 +30,5 @@ const titles: Record<Route['page'], string | undefined> = {
 <Base locale={locale} route={route} title={titles[route.page]}>
   {route.page === 'home' && <Home locale={locale} />}
   {route.page === 'calculator' && <Calculator locale={locale} outcome={route.outcome} />}
-  {route.page === 'methods' && <Methods locale={locale} outcome={route.outcome} />}
-  {route.page === 'hpvTable' && <HpvTable locale={locale} outcome={route.outcome} />}
   {route.page === 'about' && <About locale={locale} />}
 </Base>

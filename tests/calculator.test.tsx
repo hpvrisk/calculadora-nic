@@ -16,7 +16,6 @@ function props(locale: Locale = 'pt', initialOutcome: Outcome = 'nic2'): Calcula
     dict: d.calc,
     outcomeLabels: d.outcome,
     calculatorUrls: { nic2: '/calculadora-nic/calculadora/nic2/', nic3: '/calculadora-nic/calculadora/nic3/' },
-    hpvTableUrls: { nic2: '/calculadora-nic/tabela-hpv/nic2/', nic3: '/calculadora-nic/tabela-hpv/nic3/' },
     pageTitles: { nic2: 'Calculadora NIC2+', nic3: 'Calculadora NIC3+' },
   };
 }
@@ -81,13 +80,30 @@ describe('resultado ao vivo (7.3)', () => {
     expect($(container, '[data-cutoff]')!.textContent).toContain('37,6%');
   });
 
-  it('o bloco de genótipo leva à tabela HPV do desfecho ativo', () => {
+  it('o bloco de genótipo mostra genótipo, grupo e risco, sem link para tabela (Estendido)', () => {
     const { container } = render(<Calculator {...props('pt', 'nic3')} />);
     fireEvent.click(input(container, 'hpv-HPV33_58'));
-    expect($(container, '.genotype-name')!.textContent).toBe('HPV33');
-    expect($<HTMLAnchorElement>(container, '[data-hpv-table-link]')!.getAttribute('href')).toBe(
-      '/calculadora-nic/tabela-hpv/nic3/',
-    );
+    fireEvent.click(input(container, 'hpv-HPV52'));
+    const block = $(container, '[data-genotype]')!;
+    expect($(block, '.genotype-name')!.textContent).toBe('HPV33');
+    expect(block.textContent).toContain('4,5%');
+    expect(block.querySelector('a')).toBeNull();
+  });
+
+  it('o bloco de genótipo não tem link para tabela no modo Parcial, nem com "Outros HPVs" sozinho', () => {
+    for (const outcome of ['nic2', 'nic3'] as const) {
+      const { container, unmount } = render(<Calculator {...props('pt', outcome)} />);
+      fireEvent.click(input(container, 'genotipagem-partial'));
+      fireEvent.click(input(container, 'hpvp-outros'));
+      const block = $(container, '[data-genotype]')!;
+      expect($(block, '.genotype-name')!.textContent).toBe('Outro hrHPV não especificado');
+      expect(block.textContent).toContain('O risco populacional varia conforme o genótipo específico.');
+      expect(block.querySelector('a')).toBeNull();
+      fireEvent.click(input(container, 'hpvp-18'));
+      expect($(block, '.genotype-name')!.textContent).toBe('HPV18');
+      expect(block.querySelector('a')).toBeNull();
+      unmount();
+    }
   });
 });
 
@@ -95,7 +111,7 @@ describe('alternância de desfecho (7.4)', () => {
   it('mantém os dados, recalcula, identifica o desfecho e atualiza endereço e links', () => {
     document.body.insertAdjacentHTML(
       'beforeend',
-      '<a id="nav-methods" href="/m/nic2/" data-href-nic2="/m/nic2/" data-href-nic3="/m/nic3/">m</a>',
+      '<a id="nav-calc" href="/c/nic2/" data-href-nic2="/c/nic2/" data-href-nic3="/c/nic3/">c</a>',
     );
     const replace = vi.spyOn(window.history, 'replaceState');
     const { container, getByRole } = render(<Calculator {...props()} />);
@@ -113,7 +129,7 @@ describe('alternância de desfecho (7.4)', () => {
     expect(getByRole('tab', { name: 'NIC3+' }).getAttribute('aria-selected')).toBe('true');
     expect(replace).toHaveBeenLastCalledWith(null, '', '/calculadora-nic/calculadora/nic3/');
     expect(window.location.pathname).toBe('/calculadora-nic/calculadora/nic3/');
-    expect(document.getElementById('nav-methods')!.getAttribute('href')).toBe('/m/nic3/');
+    expect(document.getElementById('nav-calc')!.getAttribute('href')).toBe('/c/nic3/');
     expect(document.title).toBe('Calculadora NIC3+');
   });
 

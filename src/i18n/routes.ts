@@ -11,17 +11,13 @@ export const LOCALE_TAG: Record<Locale, string> = { pt: 'pt-BR', en: 'en' };
 export type Route =
   | { page: 'home' }
   | { page: 'about' }
-  | { page: 'calculator'; outcome: Outcome }
-  | { page: 'methods'; outcome: Outcome }
-  | { page: 'hpvTable'; outcome: Outcome };
+  | { page: 'calculator'; outcome: Outcome };
 
 export type PageKey = Route['page'];
 
 const SEGMENTS: Record<Exclude<PageKey, 'home'>, Record<Locale, string>> = {
   about: { pt: 'sobre', en: 'about' },
   calculator: { pt: 'calculadora', en: 'calculator' },
-  methods: { pt: 'metodologia', en: 'methods' },
-  hpvTable: { pt: 'tabela-hpv', en: 'hpv-table' },
 };
 
 /** Caminho da rota relativo ao base do site, sem barra inicial e com barra final ("" para a home em pt). */
@@ -36,8 +32,6 @@ export function routePath(locale: Locale, route: Route): string {
 export const ALL_ROUTES: readonly Route[] = [
   { page: 'home' },
   ...OUTCOMES.map((outcome) => ({ page: 'calculator', outcome }) as const),
-  ...OUTCOMES.map((outcome) => ({ page: 'methods', outcome }) as const),
-  ...OUTCOMES.map((outcome) => ({ page: 'hpvTable', outcome }) as const),
   { page: 'about' },
 ];
 

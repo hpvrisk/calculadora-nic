@@ -29,6 +29,19 @@ describe('checkPaths', () => {
     ]);
   });
 
+  it('rejeita os arquivos de metodologia e tabelas retirados do site', () => {
+    const paths = [
+      'pipeline-data/Decision_Curve_NIC2.csv',
+      'pipeline-data/Tabela_Risco_HPV_NIC3.csv',
+      'pipeline-data/Nomograma_Modelo_B_NIC2.png',
+    ];
+    expect(checkPaths(paths)).toEqual(paths.map((path) => ({ path, reason: 'not-allowed' })));
+  });
+
+  it('aceita o relatório de validação, fonte do tamanho da coorte', () => {
+    expect(checkPaths(['pipeline-data/Relatorio_Validacao_NIC3.txt', 'pipeline-data/VERSION'])).toEqual([]);
+  });
+
   it('rejeita CSV fora de pipeline-data/', () => {
     expect(checkPaths(['src/dados.csv'])).toEqual([{ path: 'src/dados.csv', reason: 'csv-outside-pipeline-data' }]);
   });

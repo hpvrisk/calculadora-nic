@@ -48,61 +48,9 @@ export type LogisticModel = {
 
 export type ModelSet = Record<Outcome, Record<Mode, LogisticModel>>;
 
-export type CalibrationPoint = { predicted: number; observed: number };
-export type DcaPoint = { threshold: number; model: number; treatAll: number; treatNone: number };
-export type MeanSd = { mean: number; sd: number };
-
-/** Métricas da validação cruzada (média e desvio padrão entre folds). */
-export const CV_METRICS = [
-  'auc',
-  'sensitivity',
-  'specificity',
-  'accuracy',
-  'balancedAccuracy',
-  'ppv',
-  'npv',
-  'f1',
-  'brier',
-] as const;
-export type CvMetric = (typeof CV_METRICS)[number];
-
-export const CALIBRATION_METRICS = [
-  'brier',
-  'intercept',
-  'slope',
-  'hosmerLemeshow',
-  'hosmerLemeshowP',
-  'ece',
-  'mce',
-] as const;
-export type CalibrationMetric = (typeof CALIBRATION_METRICS)[number];
-
-/** Canais do ensaio Onclarity, na ordem da tabela de risco HPV. */
-export const HPV_TABLE_CHANNELS = ['16', '18', '45', '33/58', '31', '52', '35/39/68', '51', '56/59/66'] as const;
-export type HpvTableChannel = (typeof HPV_TABLE_CHANNELS)[number];
-
-export type HpvTableRow = {
-  channel: HpvTableChannel;
-  /** % dos casos do desfecho com este canal positivo (coorte local). */
-  pctCases: number;
-  /** Risco do desfecho entre positivos para o canal (%, coorte local). */
-  localRisk: number;
-  /** Risco de CIN3+ em 9 anos (%, literatura). */
-  cin3Risk9y: number;
-  /** Grupo de risco, como escrito pelo pipeline ("16", "18/45", "16-related", "Other"...). */
-  group: string;
-  /** Canal agrupado em que o ensaio não distingue o genótipo e o grupo é misto (marcado com * no pipeline). */
-  pooledFootnote: boolean;
-};
-
+/** Dados por desfecho usados nas páginas: só o tamanho da coorte, lido do relatório de validação. */
 export type OutcomeData = {
-  cohort: { patients: number; events: number; folds: number; bootstrapSamples: number };
-  cv: Record<CvMetric, MeanSd>;
-  bootstrap: { aucApparent: number; aucCorrected: number; brierApparent: number; brierCorrected: number };
-  calibrationSummary: Record<CalibrationMetric, number>;
-  calibration: CalibrationPoint[];
-  dca: DcaPoint[];
-  hpvTable: HpvTableRow[];
+  cohort: { patients: number };
 };
 
 export type GeneratedMeta = { pipelineVersion: string; builtAt: string };
