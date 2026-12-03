@@ -16,8 +16,6 @@ const outcome = 'outcome' in route ? route.outcome : 'nic2';
 const navItems: { route: Route; label: string }[] = [
   { route: { page: 'home' }, label: d.nav.home },
   { route: { page: 'calculator', outcome }, label: d.nav.calculator },
-  { route: { page: 'methods', outcome }, label: d.nav.methods },
-  { route: { page: 'hpvTable', outcome }, label: d.nav.hpvTable },
   { route: { page: 'about' }, label: d.nav.about },
 ];
 /** Para links que dependem do desfecho: endereços de cada um, usados quando a calculadora troca de aba. */

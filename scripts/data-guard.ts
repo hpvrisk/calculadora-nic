@@ -3,7 +3,10 @@
 
 export const PIPELINE_DIR = 'pipeline-data';
 
-/** Arquivos aceitos em pipeline-data/. Qualquer outro nome é rejeitado. */
+/**
+ * Arquivos aceitos em pipeline-data/. Qualquer outro nome é rejeitado.
+ * Curvas, resumos de validação, tabelas HPV e nomogramas foram retirados do site de vez.
+ */
 export const ALLOWED_PIPELINE_FILES: readonly string[] = [
   'VERSION',
   ...(['NIC2', 'NIC3'] as const).flatMap((d) => [
@@ -11,13 +14,7 @@ export const ALLOWED_PIPELINE_FILES: readonly string[] = [
     `Modelo_B_cutoff_${d}.csv`,
     `Modelo_Parcial_coeficientes_${d}.csv`,
     `Modelo_Parcial_cutoff_${d}.csv`,
-    `Decision_Curve_${d}.csv`,
-    `Curva_Calibracao_${d}.csv`,
-    `Resumo_Final_Validacao_${d}.csv`,
-    `Resumo_Calibracao_${d}.csv`,
-    `Tabela_Risco_HPV_${d}.csv`,
     `Relatorio_Validacao_${d}.txt`,
-    `Nomograma_Modelo_B_${d}.png`,
   ]),
 ];
 

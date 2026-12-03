@@ -29,8 +29,7 @@ describe('buildData', () => {
     expect(models.nic2.extended.intercept).toBe(-2.5680225053809513);
     expect(models.nic2.extended.cutoff).toBe(0.3760954959702063);
     expect(Object.keys(models.nic3.partial.coefficients)).toHaveLength(10);
-    expect(outcomes.nic3.cohort).toEqual({ patients: 1689, events: 517, folds: 5, bootstrapSamples: 1000 });
-    expect(outcomes.nic2.cohort.events).toBe(597);
+    expect(outcomes).toEqual({ nic2: { cohort: { patients: 1689 } }, nic3: { cohort: { patients: 1689 } } });
   });
 
   it('falha quando o arquivo de cutoff do modelo Parcial NIC3+ não existe', () => {
@@ -60,10 +59,11 @@ describe('buildData', () => {
     ]);
   });
 
-  it('falha quando a tabela HPV do NIC3+ tem as colunas do NIC2+', () => {
-    cpSync(join(dir, 'Tabela_Risco_HPV_NIC2.csv'), join(dir, 'Tabela_Risco_HPV_NIC3.csv'));
+  it('falha quando o relatório de validação não tem o número de pacientes', () => {
+    const path = join(dir, 'Relatorio_Validacao_NIC3.txt');
+    writeFileSync(path, readFileSync(path, 'utf8').replace(/^N pacientes.*$/m, ''));
     expect(problems(() => buildData(defaultSources(dir)))).toEqual([
-      'Tabela_Risco_HPV_NIC3.csv (NIC3+): a coluna "% of NIC2+ Cases" não é do NIC3+ (tabela de outro desfecho?)',
+      'Relatorio_Validacao_NIC3.txt (NIC3+): linha "N pacientes" ausente',
     ]);
   });
 
@@ -76,7 +76,7 @@ describe('buildData', () => {
 
   it('lista todos os problemas de uma vez', () => {
     rmSync(join(dir, 'Modelo_B_cutoff_NIC2.csv'));
-    rmSync(join(dir, 'Decision_Curve_NIC3.csv'));
+    rmSync(join(dir, 'Relatorio_Validacao_NIC3.txt'));
     expect(problems(() => buildData(defaultSources(dir)))).toHaveLength(2);
   });
 });

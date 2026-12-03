@@ -39,14 +39,14 @@ export type PatientInput = {
   partial: Record<PartialChannel, boolean>;
 };
 
-/** Genótipo de maior risco detectado e sua linha da tabela de referência (HPV_INFO do app.py). */
+/** Genótipo de maior risco detectado, com grupo e risco de CIN3+ em 9 anos (HPV_INFO do app.py). */
 export type GenotypeCode = 'HPV16' | 'HPV18' | 'HPV45' | 'HPV33' | 'HPV31' | 'HPV52' | 'HPV35' | 'HPV51' | 'HPV56';
 export type RiskGroup = 'HPV16' | 'HPV18/45' | 'HPV16-related' | 'Other carcinogenic';
 
 export type GenotypeResult =
   | { kind: 'none' }
   | { kind: 'genotype'; genotype: GenotypeCode; group: RiskGroup; cin3Risk9y: number }
-  /** Modo Parcial com apenas "Outros HPVs": genótipo não especificado, risco varia (ver tabela HPV). */
+  /** Modo Parcial com apenas "Outros HPVs": genótipo não especificado, risco varia conforme o genótipo. */
   | { kind: 'other-pooled' };
 
 export type RiskResult = {

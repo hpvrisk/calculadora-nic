@@ -24,9 +24,8 @@ export type CalculatorProps = {
   models: ModelSet;
   dict: Dictionary['calc'];
   outcomeLabels: Record<Outcome, string>;
-  /** Endereços da calculadora e da tabela HPV de cada desfecho, e o título da página de cada um. */
+  /** Endereço da calculadora de cada desfecho e o título da página de cada um. */
   calculatorUrls: Record<Outcome, string>;
-  hpvTableUrls: Record<Outcome, string>;
   pageTitles: Record<Outcome, string>;
 };
 
@@ -351,11 +350,6 @@ function ResultView(
             </div>
           </dl>
         )}
-        <p>
-          <a href={props.hpvTableUrls[outcome]} data-hpv-table-link>
-            {fill(d.seeTable, { outcome: label })}
-          </a>
-        </p>
       </div>
     </div>
   );
