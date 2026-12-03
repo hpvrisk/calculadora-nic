@@ -1,0 +1,71 @@
+# Verifica e publica o site no GitHub Pages.
+# Em pull requests só roda as verificações; no ramo main, publica se todas passarem.
+# Se qualquer etapa falhar, nada é publicado e a versão anterior continua no ar.
+name: Verificar e publicar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    name: Verificar e gerar o site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Bloquear dados de paciente
+        run: npm run check-data
+
+      - name: Gerar dados dos modelos a partir de pipeline-data/
+        run: npm run data
+
+      - name: Checar tipos (inclui traduções completas)
+        run: npx astro check
+
+      - name: Testes (inclui equivalência com o app.py)
+        run: npx vitest run
+
+      - name: Gerar o site
+        run: npx astro build
+
+      - name: Verificar links e seletores de idioma
+        run: npm run check-links
+
+      - name: Enviar o site para o GitHub Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  publicar:
+    name: Publicar no GitHub Pages
+    needs: verificar
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

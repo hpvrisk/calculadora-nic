@@ -1,0 +1,30 @@
+======================================================================
+VALIDAÇÃO INTERNA DO MODELO
+======================================================================
+
+Modelo ativo : Modelo_B
+N pacientes  : 1689
+N eventos    : 597
+CrossValidation : 5 folds
+Bootstrap      : 1000
+
+MÉDIAS DA VALIDAÇÃO CRUZADA
+
+AUC                   0.845 ± 0.025
+Sensibilidade         0.774 ± 0.032
+Especificidade        0.771 ± 0.035
+Accuracy              0.772 ± 0.031
+Balanced Accuracy     0.772 ± 0.031
+Precisão              0.650 ± 0.042
+Recall                0.774 ± 0.032
+F1                    0.706 ± 0.036
+PPV                   0.650 ± 0.042
+NPV                   0.862 ± 0.021
+Brier                 0.153 ± 0.012
+
+BOOTSTRAP
+
+AUC Aparente : 0.856
+AUC Corrigida: 0.848
+Brier Aparente : 0.147
+Brier Corrigido: 0.151

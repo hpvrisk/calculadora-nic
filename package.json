@@ -1,0 +1,39 @@
+{
+  "name": "calculadora-nic",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "data": "node scripts/build-data.ts",
+    "check-data": "node scripts/check-data.ts",
+    "predev": "npm run -s data",
+    "dev": "astro dev",
+    "check": "npm run -s data && astro check",
+    "pretest": "npm run -s data",
+    "test": "vitest run",
+    "build": "npm run -s check-data && npm run -s check && astro build && npm run -s check-links",
+    "check-links": "node scripts/check-links.ts",
+    "preview": "astro preview",
+    "prepare": "simple-git-hooks"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.6",
+    "astro": "^7.4.14",
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@testing-library/preact": "^3.2.6",
+    "@types/node": "^24.19.4",
+    "happy-dom": "^21.0.4",
+    "simple-git-hooks": "^2.14.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "node scripts/check-data.ts --staged"
+  },
+  "allowScripts": {
+    "simple-git-hooks": false
+  }
+}

@@ -1,0 +1,116 @@
+---
+import outcomes from '../../generated/outcomes.json';
+import { t } from '../../i18n/dictionary';
+import { fill, formatInteger, formatNumber } from '../../i18n/format';
+import { routePath, withBase, type Locale } from '../../i18n/routes';
+import type { Outcome, OutcomeData } from '../../lib/model-types';
+
+type Props = { locale: Locale; outcome: Outcome };
+const { locale, outcome } = Astro.props;
+const d = t(locale);
+const h = d.hpvTable;
+const base = import.meta.env.BASE_URL;
+const label = d.outcome[outcome];
+const other: Outcome = outcome === 'nic2' ? 'nic3' : 'nic2';
+const data = (outcomes as Record<Outcome, OutcomeData>)[outcome];
+const groups = h.groups as Record<string, string>;
+const groupLabel = (raw: string) => {
+  const translated = groups[raw];
+  // Um grupo novo vindo do pipeline precisa de tradução: falha o build em vez de mostrar texto cru.
+  if (!translated) throw new Error(`Grupo de risco HPV sem tradução: "${raw}"`);
+  return translated;
+};
+const pct1 = (v: number) => formatNumber(locale, v, 1);
+---
+
+<h1>{fill(h.title, { outcome: label })}</h1>
+<p>
+  {
+    fill(h.intro, {
+      outcome: label,
+      n: formatInteger(locale, data.cohort.patients),
+      events: formatInteger(locale, data.cohort.events),
+    })
+  }
+</p>
+
+<div class="table-wrap">
+  <table data-hpv-table={outcome}>
+    <caption class="sr-only">{fill(h.caption, { outcome: label })}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{h.colChannel}</th>
+        <th scope="col" class="num">{fill(h.colPctCases, { outcome: label })}</th>
+        <th scope="col" class="num">{fill(h.colLocalRisk, { outcome: label })}</th>
+        <th scope="col" class="num">{h.colCin3}</th>
+        <th scope="col">{h.colGroup}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        data.hpvTable.map((row) => (
+          <tr data-channel={row.channel}>
+            <th scope="row">
+              HPV{row.channel}
+              {row.pooledFootnote && '*'}
+            </th>
+            <td class="num" data-col="pct">{pct1(row.pctCases)}</td>
+            <td class="num" data-col="risk">{pct1(row.localRisk)}</td>
+            <td class="num" data-col="cin3">{pct1(row.cin3Risk9y)}</td>
+            <td>{groupLabel(row.group)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<ul class="notes note">
+  <li>{fill(h.notePct, { outcome: label })}</li>
+  <li>{fill(h.noteRisk, { outcome: label })}</li>
+  <li>{h.noteCin3}</li>
+  <li>{h.notePooled}</li>
+</ul>
+
+<p class="page-links">
+  <a href={withBase(base, routePath(locale, { page: 'calculator', outcome }))}>{fill(h.toCalculator, { outcome: label })}</a>
+  <a href={withBase(base, routePath(locale, { page: 'hpvTable', outcome: other }))}>
+    {fill(h.otherOutcome, { outcome: d.outcome[other] })}
+  </a>
+</p>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  table th[scope='row'] {
+    white-space: nowrap;
+  }
+
+  .notes {
+    margin: 1rem 0;
+    padding-left: 1.25rem;
+  }
+
+  .notes li {
+    margin-bottom: 0.4rem;
+  }
+
+  .page-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+
+  .page-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+</style>

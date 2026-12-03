@@ -1,0 +1,18 @@
+# dependências e saídas de build
+node_modules/
+dist/
+.astro/
+src/generated/
+
+# DADOS DE PACIENTE: nunca devem entrar neste repositório público.
+# A mesma lista é aplicada pelo script scripts/check-data (pre-commit e CI).
+dataset_*
+HPV_Tauana_*
+Predicoes_*
+Probabilidades_*
+Fold_*
+
+# sistema
+.DS_Store
+__MACOSX/
+._*
