@@ -2,8 +2,10 @@
 // Qualquer problema vira um erro com a lista completa do que está errado: o build não segue
 // com valores parciais ou padrão.
 import { existsSync, readFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import { basename, join } from 'node:path';
 import {
+  FIGURES,
   MODEL_VARIABLES,
   MODES,
   OUTCOME_LABEL,
@@ -12,16 +14,16 @@ import {
   type LogisticModel,
   type Mode,
   type ModelSet,
+  type Figure,
   type Outcome,
-  type OutcomeData,
 } from '../src/lib/model-types.ts';
 import { parseCsv, parseDecimal, type CsvTable } from './pipeline-csv.ts';
 
 export type OutcomeSources = {
   coefficients: Record<Mode, string>;
   cutoff: Record<Mode, string>;
-  /** Relatório de validação do pipeline; dele só se lê o tamanho da coorte. */
-  validationReport: string;
+  /** Figuras PNG das abas; só se verifica que existem e que não são cópia das do outro desfecho. */
+  figures: Record<Figure, string>;
 };
 export type Sources = Record<Outcome, OutcomeSources>;
 
@@ -34,7 +36,7 @@ export function defaultSources(dir: string): Sources {
     return {
       coefficients: { extended: f('Modelo_B_coeficientes') + '.csv', partial: f('Modelo_Parcial_coeficientes') + '.csv' },
       cutoff: { extended: f('Modelo_B_cutoff') + '.csv', partial: f('Modelo_Parcial_cutoff') + '.csv' },
-      validationReport: f('Relatorio_Validacao') + '.txt',
+      figures: Object.fromEntries(FIGURES.map((fig) => [fig, f(fig) + '.png'])) as Record<Figure, string>,
     };
   };
   return { nic2: make('nic2'), nic3: make('nic3') };
@@ -135,26 +137,25 @@ function readCutoff(path: string, mode: Mode): number {
   return cutoff;
 }
 
-function readCohort(path: string): OutcomeData['cohort'] {
-  const text = readText(path);
-  const match = /^N pacientes\s*:\s*([-+0-9.,eE]+)\s*$/m.exec(text);
-  if (!match?.[1]) throw new Error('linha "N pacientes" ausente');
-  const patients = parseDecimal(match[1]);
-  if (!Number.isInteger(patients) || patients <= 0) throw new Error(`N de pacientes inválido: ${patients}`);
-  return { patients };
+function readFigure(path: string): Buffer {
+  if (!existsSync(path)) throw new Error('figura não encontrada');
+  const bytes = readFileSync(path);
+  const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  if (!bytes.subarray(0, 8).equals(PNG_SIGNATURE)) throw new Error('o arquivo não é um PNG');
+  return bytes;
 }
 
-export type BuiltData = { models: ModelSet; outcomes: Record<Outcome, OutcomeData> };
+export type BuiltData = { models: ModelSet; figures: Record<Outcome, Record<Figure, Buffer>> };
 
 export function buildData(sources: Sources): BuiltData {
   const c = new Collector();
   const models = {} as Partial<Record<Outcome, Partial<Record<Mode, LogisticModel>>>>;
-  const outcomes = {} as Partial<Record<Outcome, OutcomeData>>;
+  const figures = {} as Partial<Record<Outcome, Partial<Record<Figure, Buffer>>>>;
 
   for (const outcome of OUTCOMES) {
     const src = sources[outcome];
     const at = (path: string) => `${basename(path)} (${OUTCOME_LABEL[outcome]})`;
-    const all = [...MODES.flatMap((m) => [src.coefficients[m], src.cutoff[m]]), src.validationReport];
+    const all = [...MODES.flatMap((m) => [src.coefficients[m], src.cutoff[m]]), ...FIGURES.map((f) => src.figures[f])];
     const suffixOk = all.map((p) => c.try(at(p), () => checkSuffix(p, outcome)) !== undefined).every(Boolean);
     if (!suffixOk) continue;
 
@@ -165,12 +166,36 @@ export function buildData(sources: Sources): BuiltData {
       if (coef && cutoff !== undefined) models[outcome][mode] = { ...coef, cutoff };
     }
 
-    const cohort = c.try(at(src.validationReport), () => readCohort(src.validationReport));
-    if (cohort) outcomes[outcome] = { cohort };
+    figures[outcome] = {};
+    for (const fig of FIGURES) {
+      const bytes = c.try(at(src.figures[fig]), () => readFigure(src.figures[fig]));
+      if (bytes) figures[outcome][fig] = bytes;
+    }
+  }
+
+  // O app de referência publicou o NIC3+ com cópias dos arquivos do NIC2+; aqui isso barra o build.
+  const both = `${OUTCOME_LABEL.nic2} e ${OUTCOME_LABEL.nic3}`;
+  for (const mode of MODES) {
+    const a = models.nic2?.[mode];
+    const b = models.nic3?.[mode];
+    if (!a || !b) continue;
+    if (a.intercept === b.intercept && isDeepStrictEqual(a.coefficients, b.coefficients)) {
+      c.problems.push(`${basename(sources.nic3.coefficients[mode])}: os coeficientes do ${both} são iguais (modelos dos dois desfechos são iguais)`);
+    }
+    if (a.cutoff === b.cutoff) {
+      c.problems.push(`${basename(sources.nic3.cutoff[mode])}: o cutoff do ${both} é igual (modelos dos dois desfechos são iguais)`);
+    }
+  }
+  for (const fig of FIGURES) {
+    const a = figures.nic2?.[fig];
+    const b = figures.nic3?.[fig];
+    if (a && b && a.equals(b)) {
+      c.problems.push(`${basename(sources.nic3.figures[fig])}: figura idêntica à do ${OUTCOME_LABEL.nic2} (as figuras dos dois desfechos são iguais)`);
+    }
   }
 
   if (c.problems.length > 0) throw new PipelineDataError(c.problems);
-  return { models: models as ModelSet, outcomes: outcomes as Record<Outcome, OutcomeData> };
+  return { models: models as ModelSet, figures: figures as Record<Outcome, Record<Figure, Buffer>> };
 }
 
 export function readPipelineVersion(dir: string): string {

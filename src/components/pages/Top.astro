@@ -1,0 +1,25 @@
+---
+// Tela inicial do app de referência: escolha entre risco de diagnóstico e de recidiva.
+import { t } from '../../i18n/dictionary';
+import { routePath, withBase, type Locale } from '../../i18n/routes';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const d = t(locale).top;
+const base = import.meta.env.BASE_URL;
+const href = (page: 'diagnostic' | 'recurrence') => withBase(base, routePath(locale, { page }));
+---
+
+<h1 class="screen-title">{d.title}</h1>
+<p class="lead">{d.subtitle}</p>
+
+<div class="nav-cards">
+  <div class="nav-card">
+    <p>{d.diagnosticDesc}</p>
+    <a class="nav-button is-primary" href={href('diagnostic')} data-nav="diagnostic">{d.diagnosticButton}</a>
+  </div>
+  <div class="nav-card">
+    <p>{d.recurrenceDesc}</p>
+    <a class="nav-button" href={href('recurrence')} data-nav="recurrence">{d.recurrenceButton}</a>
+  </div>
+</div>

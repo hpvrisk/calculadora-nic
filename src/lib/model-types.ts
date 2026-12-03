@@ -15,7 +15,6 @@ const CLINICAL_VARIABLES = [
   'Idade',
   'Paridade_num',
   'Tabagismo_bin',
-  'Etilismo_bin',
   'Nao_utiliza_contraceptivo',
   'Menopausa',
 ] as const;
@@ -48,9 +47,8 @@ export type LogisticModel = {
 
 export type ModelSet = Record<Outcome, Record<Mode, LogisticModel>>;
 
-/** Dados por desfecho usados nas páginas: só o tamanho da coorte, lido do relatório de validação. */
-export type OutcomeData = {
-  cohort: { patients: number };
-};
+/** Figuras PNG do pipeline mostradas nas abas da calculadora, na ordem das abas. */
+export const FIGURES = ['Tabela_Risco_HPV', 'Nomograma_Modelo_B', 'Curva_Calibracao', 'Decision_Curve'] as const;
+export type Figure = (typeof FIGURES)[number];
 
 export type GeneratedMeta = { pipelineVersion: string; builtAt: string };

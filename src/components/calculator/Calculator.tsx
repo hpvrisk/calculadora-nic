@@ -2,9 +2,9 @@
 // registrado ou guardado (sem localStorage, cookies ou parâmetros na URL).
 import { useMemo, useState } from 'preact/hooks';
 import type { Dictionary } from '../../i18n/dictionary';
-import { fill, formatPercent, formatProbability } from '../../i18n/format';
+import { fill, formatProbability } from '../../i18n/format';
 import type { Locale } from '../../i18n/routes';
-import { OUTCOMES, type Mode, type ModelSet, type Outcome } from '../../lib/model-types';
+import type { Mode, ModelSet, Outcome } from '../../lib/model-types';
 import {
   calculateRisk,
   CYTOLOGY_OPTIONS,
@@ -20,13 +20,12 @@ import { checkField, COHORT_RANGE, type FieldCheck, type NumericField } from '..
 
 export type CalculatorProps = {
   locale: Locale;
-  initialOutcome: Outcome;
+  /** Cada página de calculadora tem um desfecho fixo, como no app de referência. */
+  outcome: Outcome;
   models: ModelSet;
   dict: Dictionary['calc'];
-  outcomeLabels: Record<Outcome, string>;
-  /** Endereço da calculadora de cada desfecho e o título da página de cada um. */
-  calculatorUrls: Record<Outcome, string>;
-  pageTitles: Record<Outcome, string>;
+  /** Nome do desfecho no idioma da página ("NIC2+" ou "CIN2+"). */
+  outcomeLabel: string;
 };
 
 type FormState = Omit<PatientInput, 'age' | 'parity'> & { ageText: string; parityText: string };
@@ -49,20 +48,8 @@ const CHANNEL_LABELS: Record<ExtendedChannel, string> = {
   HPV35_39_68: 'HPV35/39/68',
 };
 
-/** Troca o desfecho na página sem recarregar: endereço, título e links que dependem do desfecho. */
-function syncPageWithOutcome(outcome: Outcome, url: string, title: string): void {
-  if (typeof window === 'undefined') return;
-  window.history.replaceState(window.history.state, '', url);
-  document.title = title;
-  document.querySelectorAll<HTMLAnchorElement>('a[data-href-nic2][data-href-nic3]').forEach((a) => {
-    const target = a.getAttribute(`data-href-${outcome}`);
-    if (target) a.setAttribute('href', target);
-  });
-}
-
 export default function Calculator(props: CalculatorProps) {
-  const { locale, dict: d, outcomeLabels } = props;
-  const [outcome, setOutcome] = useState<Outcome>(props.initialOutcome);
+  const { locale, dict: d, outcomeLabel: label, outcome } = props;
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((f) => ({ ...f, [key]: value }));
@@ -80,36 +67,11 @@ export default function Calculator(props: CalculatorProps) {
     return calculateRisk(props.models, outcome, { ...rest, age: age.value, parity: parity.value });
   }, [form, outcome, props.models, age, parity]);
 
-  const selectOutcome = (next: Outcome) => {
-    setOutcome(next);
-    syncPageWithOutcome(next, props.calculatorUrls[next], props.pageTitles[next]);
-  };
-
-  const label = outcomeLabels[outcome];
-  const classText = result ? (result.classification === 'HIGH' ? d.high : d.low) : '';
+  const classText = result ? fill(result.classification === 'HIGH' ? d.high : d.low, { outcome: label }) : '';
 
   return (
     <div class="calc" data-outcome={outcome}>
-      <div class="outcome-tabs" role="tablist" aria-label={d.outcomeTabsLabel}>
-        {OUTCOMES.map((o) => (
-          <button
-            type="button"
-            role="tab"
-            id={`tab-${o}`}
-            aria-selected={o === outcome}
-            aria-controls="calc-panel"
-            class="outcome-tab"
-            onClick={() => selectOutcome(o)}
-          >
-            {outcomeLabels[o]}
-          </button>
-        ))}
-      </div>
-      <p class="active-outcome" data-active-outcome={outcome}>
-        {fill(d.activeOutcome, { outcome: label })}
-      </p>
-
-      <div class="calc-grid" id="calc-panel" role="tabpanel" aria-labelledby={`tab-${outcome}`}>
+      <div class="calc-grid">
         <form class="calc-form" onSubmit={(e) => e.preventDefault()} noValidate>
           <fieldset class="card">
             <legend>{d.clinicalData}</legend>
@@ -147,7 +109,6 @@ export default function Calculator(props: CalculatorProps) {
 
             <div class="toggles">
               <Toggle id="tabagismo" label={d.smoking} checked={form.smoking} onChange={(v) => update('smoking', v)} />
-              <Toggle id="etilismo" label={d.alcohol} checked={form.alcohol} onChange={(v) => update('alcohol', v)} />
               <Toggle id="menopausa" label={d.menopause} checked={form.menopause} onChange={(v) => update('menopause', v)} />
             </div>
 
@@ -184,10 +145,9 @@ export default function Calculator(props: CalculatorProps) {
                 />
               ))}
             </fieldset>
-            <p class="note">{form.mode === 'extended' ? d.modeExtendedHint : d.modePartialHint}</p>
 
             <fieldset class="channels">
-              <legend>{d.hpvPositive}</legend>
+              <legend class="sr-only">{d.hpvPositive}</legend>
               {form.mode === 'extended' ? (
                 <div class="chip-grid" data-mode="extended">
                   {EXTENDED_CHANNELS.map((c) => (
@@ -220,7 +180,7 @@ export default function Calculator(props: CalculatorProps) {
           <h2 id="resultado-titulo">{d.result}</h2>
           <div aria-live="polite" aria-atomic="true">
             {result ? (
-              <ResultView result={result} {...props} outcome={outcome} age={age} parity={parity} />
+              <ResultView result={result} {...props} age={age} parity={parity} />
             ) : (
               <p class="result-invalid" data-result-invalid>
                 {d.invalid}
@@ -238,7 +198,6 @@ export default function Calculator(props: CalculatorProps) {
               <span aria-hidden="true">{result.classification === 'HIGH' ? '▲ ' : '▼ '}</span>
               {classText}
             </span>
-            <span class="sticky-outcome">{label}</span>
           </>
         ) : (
           <span class="sticky-class">{d.invalid}</span>
@@ -253,11 +212,8 @@ export default function Calculator(props: CalculatorProps) {
   );
 }
 
-function ResultView(
-  props: CalculatorProps & { result: RiskResult; outcome: Outcome; age: FieldCheck; parity: FieldCheck },
-) {
-  const { result, locale, dict: d, outcomeLabels, outcome } = props;
-  const label = outcomeLabels[outcome];
+function ResultView(props: CalculatorProps & { result: RiskResult; age: FieldCheck; parity: FieldCheck }) {
+  const { result, locale, dict: d, outcomeLabel: label } = props;
   const value = formatProbability(locale, result.probability);
   const cutoff = formatProbability(locale, result.cutoff);
   const high = result.classification === 'HIGH';
@@ -280,78 +236,58 @@ function ResultView(
     }
   }
 
+  // Os 4 itens do resultado do app de referência, com os mesmos rótulos.
   return (
-    <div class="result" data-classification={result.classification}>
-      <p class="result-label">{fill(d.estimatedRisk, { outcome: label })}</p>
-      <p class="result-value" data-probability>
-        {value}
-      </p>
-      <p class={`badge ${high ? 'badge-high' : 'badge-low'}`} data-badge>
-        <span aria-hidden="true">{high ? '▲' : '▼'}</span> {high ? d.high : d.low}
-      </p>
-      <p class="note">{high ? d.highExplain : d.lowExplain}</p>
-
-      <div class="scale" role="img" aria-label={fill(d.scaleLabel, { value, cutoff })}>
-        <div class="scale-track" style={{ '--cut': `${cutoffPosition}%` }}>
-          <span class="scale-cutoff" style={{ left: `${cutoffPosition}%` }} />
-          <span class={`scale-marker ${high ? 'is-high' : 'is-low'}`} style={{ left: `${position}%` }} />
-        </div>
-        <div class="scale-axis" aria-hidden="true">
-          <span>0%</span>
-          <span class="scale-cutoff-label" style={{ left: `${cutoffPosition}%` }}>
-            {d.cutoff} {cutoff}
-          </span>
-          <span>100%</span>
-        </div>
+    <dl class="result" data-classification={result.classification}>
+      <div class="result-item">
+        <dt>{fill(d.estimatedRisk, { outcome: label })}</dt>
+        <dd class="result-value" data-probability>
+          {value}
+        </dd>
       </div>
-      <p class="note" data-cutoff>
-        {d.cutoff}: {cutoff} ·{' '}
-        {fill(d.modelUsed, { model: result.mode === 'extended' ? d.modelExtended : d.modelPartial, outcome: label })}
-      </p>
+
+      <div class="result-item">
+        <dt>{d.classification}</dt>
+        <dd>
+          <span class={`badge ${high ? 'badge-high' : 'badge-low'}`} data-badge>
+            <span aria-hidden="true">{high ? '▲' : '▼'}</span> {fill(high ? d.high : d.low, { outcome: label })}
+          </span>
+        </dd>
+      </div>
+
+      <div class="result-item">
+        <dt>{d.scale}</dt>
+        <dd>
+          <div class="scale" role="img" aria-label={fill(d.scaleLabel, { value, cutoff })}>
+            <div class="scale-track" style={{ '--cut': `${cutoffPosition}%` }}>
+              <span class="scale-cutoff" style={{ left: `${cutoffPosition}%` }} />
+              <span class={`scale-marker ${high ? 'is-high' : 'is-low'}`} style={{ left: `${position}%` }} />
+            </div>
+            <div class="scale-axis" aria-hidden="true">
+              <span>0%</span>
+              <span class="scale-cutoff-label" style={{ left: `${cutoffPosition}%` }}>
+                {d.cutoff} {cutoff}
+              </span>
+              <span>100%</span>
+            </div>
+          </div>
+          <p class="note" data-cutoff>
+            {d.cutoff}: {cutoff}
+          </p>
+        </dd>
+      </div>
+
+      <div class="result-item">
+        <dt>{d.interpretation}</dt>
+        <dd data-interpretation>{high ? d.above : d.below}</dd>
+      </div>
 
       {warnings.map((w) => (
         <p class="warning" role="note" data-warning>
           {w}
         </p>
       ))}
-
-      <div class="genotype" data-genotype={result.genotype.kind}>
-        <h3>{d.genotypeTitle}</h3>
-        {result.genotype.kind === 'none' && <p>{d.genotypeNone}</p>}
-        {result.genotype.kind === 'genotype' && (
-          <dl>
-            <div>
-              <dt class="sr-only">{d.genotypeTitle}</dt>
-              <dd class="genotype-name">{result.genotype.genotype}</dd>
-            </div>
-            <div>
-              <dt>{d.riskGroup}</dt>
-              <dd>{d.groups[result.genotype.group]}</dd>
-            </div>
-            <div>
-              <dt>{d.cin3Risk}</dt>
-              <dd>{formatPercent(locale, result.genotype.cin3Risk9y)}</dd>
-            </div>
-          </dl>
-        )}
-        {result.genotype.kind === 'other-pooled' && (
-          <dl>
-            <div>
-              <dt class="sr-only">{d.genotypeTitle}</dt>
-              <dd class="genotype-name">{d.genotypeOther}</dd>
-            </div>
-            <div>
-              <dt>{d.riskGroup}</dt>
-              <dd>{d.genotypeOtherGroup}</dd>
-            </div>
-            <div>
-              <dt>{d.cin3Risk}</dt>
-              <dd>{d.genotypeOtherRisk}</dd>
-            </div>
-          </dl>
-        )}
-      </div>
-    </div>
+    </dl>
   );
 }
 

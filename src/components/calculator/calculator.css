@@ -7,39 +7,6 @@
   white-space: nowrap;
 }
 
-.outcome-tabs {
-  display: inline-flex;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  background: #e8ecf0;
-  border-radius: 999px;
-}
-
-.outcome-tab {
-  min-height: var(--tap);
-  min-width: 6.5rem;
-  padding: 0 1.25rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.outcome-tab[aria-selected='true'] {
-  background: var(--surface);
-  color: var(--accent-strong);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
-}
-
-.active-outcome {
-  margin: 0.5rem 0 1rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
 .calc-grid {
   display: grid;
   gap: 1rem;
@@ -223,13 +190,35 @@ fieldset {
   margin-top: 0;
 }
 
-.result-label {
+.result {
   margin: 0;
+}
+
+.result-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-item:first-child {
+  padding-top: 0;
+}
+
+.result-item dt {
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
+.result-item dd {
+  margin: 0.2rem 0 0;
+}
+
+.result-item .note {
+  margin: 0.25rem 0 0;
+}
+
 .result-value {
-  margin: 0.1rem 0 0.4rem;
+  margin: 0;
   font-size: 2.75rem;
   font-weight: 800;
   line-height: 1.1;
@@ -332,44 +321,6 @@ fieldset {
   font-size: 0.9rem;
 }
 
-.genotype {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
-}
-
-.genotype h3 {
-  margin-top: 0;
-}
-
-.genotype dl {
-  margin: 0 0 0.5rem;
-}
-
-.genotype dl > div {
-  margin-bottom: 0.4rem;
-}
-
-.genotype dt {
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.genotype dd {
-  margin: 0;
-}
-
-.genotype a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-}
-
-.genotype-name {
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
 .result-invalid {
   color: var(--high);
 }
@@ -415,12 +366,6 @@ fieldset {
   color: #a8e3b8;
 }
 
-.sticky-outcome {
-  margin-left: auto;
-  font-size: 0.85rem;
-  opacity: 0.85;
-}
-
 @media (min-width: 56rem) {
   .calc-grid {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -435,4 +380,78 @@ fieldset {
   .sticky-summary {
     display: none;
   }
+}
+
+/* Abas da calculadora, como no app de referência */
+
+.calc-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0.75rem 0 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.calc-tab {
+  flex: none;
+  min-height: var(--tap);
+  padding: 0 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.calc-tab[aria-selected='true'] {
+  border-color: var(--border);
+  border-bottom-color: var(--surface);
+  background: var(--surface);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.calc-panel[hidden] {
+  display: none;
+}
+
+.figure-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.figure-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.about-panel dl {
+  margin: 0 0 1rem;
+}
+
+.about-panel dl div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.about-panel dt {
+  font-weight: 700;
+}
+
+.about-panel dt::after {
+  content: ':';
+}
+
+.about-panel dd {
+  margin: 0;
 }
