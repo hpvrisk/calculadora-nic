@@ -66,7 +66,7 @@ relatórios de validação e dados de paciente.
 |---|---|
 | os 4 CSV `_NIC2` | Space do Hugging Face, commit `73f6d7a1d7de36a09ecb7f9007de054e9591e40b`, mesmo nome |
 | os 4 CSV `_NIC3` | pipeline local v2.1, pasta `nomograma_calc_nic3_DCA_v2/nomograma_calc_nic3_DCA_v2/deploy_NIC3/`, mesmo nome (o Space não tem o NIC3+ correto; ver abaixo) |
-| as 16 PNG | redesenhadas com o código de plotagem do pipeline, só com o texto no idioma (ver "Figuras por idioma") |
+| as 16 PNG | redesenhadas com os dados e cálculos do pipeline, no padrão visual comum (ver "Figuras por idioma") |
 
 SHA-256 dos CSV `_NIC2` nesse commit:
 
@@ -96,15 +96,24 @@ basta trocar os arquivos. `VERSION` continua `2.3`, a versão mostrada pelo app 
 As figuras do app de referência misturavam português e inglês. Agora cada figura existe nos dois
 idiomas, e a calculadora mostra a do idioma ativo. As figuras são redesenhadas fora deste
 repositório, por um gerador local que fica ao lado das pastas do pipeline (`figuras_idioma/`).
-Ele usa o mesmo código de plotagem dos scripts `04_nomograma.py`, `05_calibracao.py`,
+Ele usa os mesmos dados e cálculos dos scripts `04_nomograma.py`, `05_calibracao.py`,
 `06_decision_curve_analysis.py` e `07_tabela_risco_hpv*.py`, os coeficientes e cutoffs deste
 `pipeline-data/` e o dataset local. O gerador lê dados de paciente e por isso **nunca** entra
 neste repositório. Daqui só passam as PNGs.
 
+As 4 figuras seguem um padrão visual comum: mesma fonte, mesma largura (2.400 px), mesma escala
+de texto (mínimo de 10 pt) e mesmas espessuras de linha.
+
+A curva LOESS das figuras de calibração é calculada sem iterações de reponderação robusta
+(`it=0`). O script `05_calibracao.py` do pipeline usa o padrão (`it=3`), que não serve para
+desfecho binário e achatava a curva em 0 e em 1; por isso ela difere da figura do pipeline.
+
 A cada execução, o gerador confere que:
 
-- o desenho (curvas, pontos, escalas, células) coincide com as figuras originais publicadas:
-  as PNGs v2.3 do Space para o NIC2+ e as de `deploy_NIC3/` para o NIC3+, ignorando só o texto;
+- os valores desenhados (curvas, pontos, escalas, cutoff, células) são os registrados para o modelo
+  publicado;
+- o texto respeita o tamanho mínimo e a fonte comum, sem rótulos sobrepostos nas escalas do
+  nomograma, e todas as figuras têm a mesma largura;
 - entre as versões em português e em inglês muda apenas o texto;
 - as PNGs não têm metadados (nomes, caminhos).
 
@@ -112,27 +121,27 @@ A tabela de risco HPV do NIC3+ publicada antes era a do NIC2+ (o script de deplo
 copiava a tabela feita com a definição de NIC2+). A versão atual usa os dados do NIC3+, com
 NIC2 isolado contado como negativo.
 
-As figuras usam a fonte Liberation Sans, que tem as mesmas medidas da Arial das originais.
+As figuras usam a fonte Liberation Sans, que tem as mesmas medidas da Arial do pipeline.
 
 SHA-256 das 16 figuras:
 
 ```
-60e66d2a058e31fbdbd642a3eaf3d1bdfb4ce69d135e8d9be97172f6910af353  Curva_Calibracao_NIC2_en.png
-99546caab50a0d2401f0648a6dfaefd970306feea5ed3ac4d6008a157e64b98f  Curva_Calibracao_NIC2_pt.png
-322c4193b85403d889cc5422022f1957bfaf005d238626e3df1fc6f2a5cc747e  Curva_Calibracao_NIC3_en.png
-b737ec95ae38cabdb0de78408b9596c34a9d595f700f11b944555605adc14080  Curva_Calibracao_NIC3_pt.png
-f1be8f530cbfc82af18f9734a3b599281b83bce915f14d560401687398b99e29  Decision_Curve_NIC2_en.png
-918672203a3bb7d80a59d8c1e010d57ee9fa8e609d8efc6f200377adb2d746d7  Decision_Curve_NIC2_pt.png
-5b053a8f563698b8f16c4b24d295af401fa7371e681a4cc29082cd275786803c  Decision_Curve_NIC3_en.png
-817cc7d5f0a5b863f662c9fd509323ea7d2abc278114b762e01881f4781131cb  Decision_Curve_NIC3_pt.png
-22300d05c8e53b372ded6e7f47bde475d79eb0afa27985ec68387fe265993781  Nomograma_Modelo_B_NIC2_en.png
-63298c6a55d42e62e5613c7ac36769887309d7621fbd41735ac13faca1d52856  Nomograma_Modelo_B_NIC2_pt.png
-51ea8275adec254e6439fa413ab8a14475c2072dcf28fb3f486ca840147f813e  Nomograma_Modelo_B_NIC3_en.png
-5dcb93dbdaa86cd19d86c649613f922e692506ab14cde4ca5db1e030cddd1841  Nomograma_Modelo_B_NIC3_pt.png
-feac98c40a4134f072428399b6019a970f2ff7f73d09fe1f1d961ec45046383f  Tabela_Risco_HPV_NIC2_en.png
-3b5f507c9b0f5d4976299e87a600b0de71c46780b0ead319be3ca0337e289d2b  Tabela_Risco_HPV_NIC2_pt.png
-f3f914d00056ab31236a7b6a4b705b24d89bc3f9a5b93e5e05383f2684478e0d  Tabela_Risco_HPV_NIC3_en.png
-1c4c7ca4006c7df5e6eef357c2db1e38e4a06cafb5669704f34d5aef70095a59  Tabela_Risco_HPV_NIC3_pt.png
+a02953ceb72322d7983dc7cdd3a6c950d4088da41a9a1c1e7ac0ad2fbd731a58  Curva_Calibracao_NIC2_en.png
+79758ce629a9fa78688456c8e72d2481a0768759805e46ddb391d64b472a6a8c  Curva_Calibracao_NIC2_pt.png
+b1a58abe9e4bceebe3e64130e0805b383f664c1d6fc2e4ae6f7720009f8786d0  Curva_Calibracao_NIC3_en.png
+eee7d6e060875abc870726b5a6db63801b61054bd425acef9e3dd9d01cfd0c32  Curva_Calibracao_NIC3_pt.png
+b6bd2709e09ef030d4ee71e477e53e6865814c8a3b7ed5676e9516c97584c869  Decision_Curve_NIC2_en.png
+5bcf9bcdbd5d63e92e18fe3ad95cba6080118b457cfd4a3dcea1b0b2526757ec  Decision_Curve_NIC2_pt.png
+439330968027284fa15fb474a58799181611cc443e48f5e568f847ab3a58509c  Decision_Curve_NIC3_en.png
+c51516cbf6ae8ae9398c278c67a7bc294356a416cc80a9345d98f21d4e098333  Decision_Curve_NIC3_pt.png
+09c8228e2608c68cd221a35252bb3bdef889efc6a45cf97802f86c61ebb37ca9  Nomograma_Modelo_B_NIC2_en.png
+05731b77867ec38fae899990653e65523242d9d4ea61a5698ac52153b0b17eeb  Nomograma_Modelo_B_NIC2_pt.png
+4e511c1ea7b0e1fa2f50886875c59f3b43eccf4fcc3f6377398e514d9045f414  Nomograma_Modelo_B_NIC3_en.png
+845c0ba51b247daffbdc1ea9740d71244da1644e9334eba253e62ce8c89b718c  Nomograma_Modelo_B_NIC3_pt.png
+bcdf78f7f18aea19b0021e8bbcdf467e2232192fa2e89eb452299199839d547b  Tabela_Risco_HPV_NIC2_en.png
+48793a8950af9416b99bdf6513e7757c43ffd764a7fb3f3fb825659dd8f5d851  Tabela_Risco_HPV_NIC2_pt.png
+7ca46664997c403c722e8bf0be3cd4f932708ca3eb7e59843c1cd1d69be7736a  Tabela_Risco_HPV_NIC3_en.png
+31c42649a1544300aec9ccc6a43b8f4060931b2fce34bd0dae82903cd92fc0c8  Tabela_Risco_HPV_NIC3_pt.png
 ```
 
 ### Erros do Space que o site não copia
