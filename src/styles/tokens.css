@@ -1,0 +1,74 @@
+/*
+ * Tokens de design do site (interface v3.0). Única fonte de cores, faixas, raios e medidas:
+ * os demais arquivos CSS usam só estas variáveis, nunca valores hexadecimais soltos.
+ * Os pares de texto/fundo são conferidos (contraste >= 4,5:1) em tests/tokens.test.ts.
+ */
+:root {
+  /* Superfícies e texto */
+  --bg: #f5f7f7;
+  --surface: #ffffff;
+  --surface-2: #eef2f2;
+  --border: #dce4e3;
+  --border-input: #c9d5d4;
+  --ink: #14302e;
+  --ink-2: #3d5755;
+  --ink-3: #4f6866;
+  --on-ink: #ffffff;
+  --on-ink-2: #c9d9d7;
+
+  /* Desfechos: NIC2+ sempre verde-petróleo, NIC3+ sempre vinho */
+  --nic2: #1f5f5b;
+  --nic2-strong: #174845;
+  --nic2-soft: #e4f0ef;
+  --nic3: #7a2e52;
+  --nic3-strong: #5e2340;
+  --nic3-soft: #f5e7ee;
+  --nic3-bar: #d9a3bc;
+
+  /* Aviso legal */
+  --warn-bg: #fff6e8;
+  --warn-border: #edd3a6;
+  --warn-ink: #4a3510;
+
+  /* Erros de preenchimento */
+  --error: #a1261d;
+
+  /* Faixas de leitura do risco (limiares em src/lib/bands.ts) */
+  --band-low-bg: #dcefe9;
+  --band-low-ink: #14302e;
+  --band-mid-bg: #f7e8c4;
+  --band-mid-ink: #5a4513;
+  --band-high-bg: #f2c9a6;
+  --band-high-ink: #5e3416;
+  --band-vhigh-bg: #7a2e52;
+  --band-vhigh-ink: #ffffff;
+
+  /* Tipografia */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+
+  /* Forma e espaçamento */
+  --radius-card: 16px;
+  --radius: 10px;
+  --radius-input: 8px;
+  --radius-pill: 999px;
+  --content-max: 1160px;
+  --gutter: 32px;
+  --tap: 44px;
+  --tap-primary: 52px;
+
+  color-scheme: light;
+}
+
+/* Cor do desfecho ativo: componentes usam --outcome* e herdam a cor certa de [data-outcome]. */
+[data-outcome='nic2'] {
+  --outcome: var(--nic2);
+  --outcome-strong: var(--nic2-strong);
+  --outcome-soft: var(--nic2-soft);
+}
+
+[data-outcome='nic3'] {
+  --outcome: var(--nic3);
+  --outcome-strong: var(--nic3-strong);
+  --outcome-soft: var(--nic3-soft);
+}

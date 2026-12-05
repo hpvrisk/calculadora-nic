@@ -1,35 +1,14 @@
 ---
-// Tela de diagnóstico do app de referência: escolha entre as calculadoras NIC2+ e NIC3+.
+// Endereço antigo da escolha de desfecho. A escolha agora fica na tela inicial: o <head> desta
+// página (Base.astro) redireciona com meta refresh; o link cobre navegadores que não o seguem.
 import { t } from '../../i18n/dictionary';
-import { fill } from '../../i18n/format';
 import { routePath, withBase, type Locale } from '../../i18n/routes';
-import { OUTCOMES } from '../../lib/model-types';
 
 type Props = { locale: Locale };
 const { locale } = Astro.props;
-const all = t(locale);
-const d = all.diagnostic;
-const base = import.meta.env.BASE_URL;
+const d = t(locale).redirect;
+const home = withBase(import.meta.env.BASE_URL, routePath(locale, { page: 'top' }));
 ---
 
-<h1 class="screen-title">{all.top.title}</h1>
-<p class="lead">{d.subtitle}</p>
-<p><strong>{d.choose}</strong></p>
-
-<div class="nav-cards">
-  {
-    OUTCOMES.map((o) => (
-      <div class="nav-card">
-        <h2>{all.outcome[o]}</h2>
-        <p>{d.outcomeDesc[o]}</p>
-        <a
-          class="nav-button is-primary"
-          href={withBase(base, routePath(locale, { page: 'calculator', outcome: o }))}
-          data-nav={`calculator-${o}`}
-        >
-          {fill(d.open, { outcome: all.outcome[o] })}
-        </a>
-      </div>
-    ))
-  }
-</div>
+<p class="lead">{d.moved}</p>
+<p><a class="button" href={home} data-redirect-link>{d.goHome}</a></p>

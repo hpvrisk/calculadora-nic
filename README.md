@@ -181,7 +181,20 @@ Depois:
    com a lista do que estiver errado.
 4. Regenere os casos de referência do teste de equivalência (seção "Casos de referência", abaixo)
    e rode `npm test`.
-5. Faça o commit num branch e abra um pull request. O merge no ramo principal publica o site.
+5. Atualize os números da página "Como o modelo foi desenvolvido" e dos cartões da tela inicial em
+   `src/content/methodology.ts` (AUC, Brier, coorte, risco por genótipo). Cada valor tem, num
+   comentário, o arquivo e a linha de origem no pipeline: confira as origens e troque os valores
+   copiando todas as casas. Os pontos de corte não ficam lá: vêm dos arquivos `_cutoff` deste
+   `pipeline-data/`. Se o NIC2+ ganhar métricas da própria versão, apague `estimatedOnVersion`
+   para tirar a nota sobre a v2.1.
+6. Faça o commit num branch e abra um pull request. O merge no ramo principal publica o site.
+
+## Faixas de leitura do resultado
+
+A barra do resultado mostra quatro faixas (Baixo < 10%, Intermediário 10–25%, Alto 25–50%,
+Muito alto ≥ 50%), definidas em `src/lib/bands.ts`. São **faixas de leitura** definidas pela autora
+para orientar a interpretação: não fazem parte do modelo nem da sua validação. A classificação do
+modelo continua sendo a do ponto de corte de Youden, mostrado na mesma barra.
 
 ## Casos de referência (equivalência com o app de referência)
 

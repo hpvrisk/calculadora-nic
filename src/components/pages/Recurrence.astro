@@ -1,14 +1,33 @@
 ---
-// Tela de recidiva do app de referência: calculadora ainda em desenvolvimento.
+// Tela de recidiva: calculadora ainda em desenvolvimento, sem campos de entrada.
 import { t } from '../../i18n/dictionary';
 import type { Locale } from '../../i18n/routes';
+import Icon from '../common/Icon.astro';
 
 type Props = { locale: Locale };
 const d = t(Astro.props.locale).recurrence;
 ---
 
 <h1 class="screen-title">{d.title}</h1>
-<section class="card" data-recurrence-status>
-  <h2>{d.status}</h2>
+<section class="card status-card" data-recurrence-status>
+  <h2><Icon name="clock" /> {d.status}</h2>
   <p>{d.message}</p>
 </section>
+
+<style>
+  .status-card {
+    max-width: 44rem;
+  }
+
+  .status-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0;
+    color: var(--ink-2);
+  }
+
+  .status-card p {
+    margin: 0;
+  }
+</style>

@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Calculator from '../components/pages/Calculator.astro';
 import Diagnostic from '../components/pages/Diagnostic.astro';
+import Methodology from '../components/pages/Methodology.astro';
 import Recurrence from '../components/pages/Recurrence.astro';
 import Top from '../components/pages/Top.astro';
 import { t } from '../i18n/dictionary';
@@ -29,6 +30,8 @@ const title = (() => {
       return d.diagnostic.pageTitle;
     case 'recurrence':
       return d.recurrence.pageTitle;
+    case 'methodology':
+      return d.methodology.pageTitle;
     case 'calculator':
       return fill(d.calc.header, { outcome: d.outcome[route.outcome] });
   }
@@ -39,5 +42,6 @@ const title = (() => {
   {route.page === 'top' && <Top locale={locale} />}
   {route.page === 'diagnostic' && <Diagnostic locale={locale} />}
   {route.page === 'recurrence' && <Recurrence locale={locale} />}
+  {route.page === 'methodology' && <Methodology locale={locale} />}
   {route.page === 'calculator' && <Calculator locale={locale} outcome={route.outcome} />}
 </Base>

@@ -1,6 +1,7 @@
 // Tabela de rotas do site, por idioma. Português sem prefixo; inglês em /en/.
-// As telas seguem a navegação do app de referência: inicial -> diagnóstico -> calculadora,
-// e inicial -> recidiva.
+// Navegação (interface v3): a tela inicial leva às calculadoras, à recidiva e à metodologia;
+// todas voltam para a inicial. "diagnostic" só existe para o endereço antigo continuar
+// funcionando: a página redireciona para a tela inicial.
 import { OUTCOMES, type Outcome } from '../lib/model-types.ts';
 
 export const LOCALES = ['pt', 'en'] as const;
@@ -14,6 +15,7 @@ export type Route =
   | { page: 'top' }
   | { page: 'diagnostic' }
   | { page: 'recurrence' }
+  | { page: 'methodology' }
   | { page: 'calculator'; outcome: Outcome };
 
 export type PageKey = Route['page'];
@@ -21,6 +23,7 @@ export type PageKey = Route['page'];
 const SEGMENTS: Record<Exclude<PageKey, 'top'>, Record<Locale, string>> = {
   diagnostic: { pt: 'diagnostico', en: 'diagnostic' },
   recurrence: { pt: 'recidiva', en: 'recurrence' },
+  methodology: { pt: 'metodologia', en: 'methodology' },
   calculator: { pt: 'calculadora', en: 'calculator' },
 };
 
@@ -32,16 +35,16 @@ export function routePath(locale: Locale, route: Route): string {
   return 'outcome' in route ? `${prefix}${segment}/${route.outcome}/` : `${prefix}${segment}/`;
 }
 
-/** Tela para onde leva o botão "← Voltar"; a tela inicial não tem. */
+/** Tela para onde leva o botão "← Voltar": sempre a inicial. A inicial e o redirecionamento não têm. */
 export function backRoute(route: Route): Route | undefined {
   switch (route.page) {
     case 'top':
-      return undefined;
     case 'diagnostic':
+      return undefined;
     case 'recurrence':
-      return { page: 'top' };
+    case 'methodology':
     case 'calculator':
-      return { page: 'diagnostic' };
+      return { page: 'top' };
   }
 }
 
@@ -50,6 +53,7 @@ export const ALL_ROUTES: readonly Route[] = [
   { page: 'top' },
   { page: 'diagnostic' },
   { page: 'recurrence' },
+  { page: 'methodology' },
   ...OUTCOMES.map((outcome) => ({ page: 'calculator', outcome }) as const),
 ];
 
