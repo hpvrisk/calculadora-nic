@@ -1,10 +1,12 @@
 ---
-// Rota única: gera todas as páginas do site nos dois idiomas a partir de src/i18n/routes.ts.
+// Rota única: gera todas as telas do site nos dois idiomas a partir de src/i18n/routes.ts.
 import Base from '../layouts/Base.astro';
-import About from '../components/pages/About.astro';
 import Calculator from '../components/pages/Calculator.astro';
-import Home from '../components/pages/Home.astro';
+import Diagnostic from '../components/pages/Diagnostic.astro';
+import Recurrence from '../components/pages/Recurrence.astro';
+import Top from '../components/pages/Top.astro';
 import { t } from '../i18n/dictionary';
+import { fill } from '../i18n/format';
 import { ALL_ROUTES, LOCALES, routePath, type Locale, type Route } from '../i18n/routes';
 
 export function getStaticPaths() {
@@ -19,16 +21,23 @@ export function getStaticPaths() {
 type Props = { locale: Locale; route: Route };
 const { locale, route } = Astro.props;
 const d = t(locale);
-const outcomeLabel = 'outcome' in route ? d.outcome[route.outcome] : '';
-const titles: Record<Route['page'], string | undefined> = {
-  home: undefined,
-  calculator: `${d.nav.calculator} ${outcomeLabel}`,
-  about: d.nav.about,
-};
+const title = (() => {
+  switch (route.page) {
+    case 'top':
+      return undefined;
+    case 'diagnostic':
+      return d.diagnostic.pageTitle;
+    case 'recurrence':
+      return d.recurrence.pageTitle;
+    case 'calculator':
+      return fill(d.calc.header, { outcome: d.outcome[route.outcome] });
+  }
+})();
 ---
 
-<Base locale={locale} route={route} title={titles[route.page]}>
-  {route.page === 'home' && <Home locale={locale} />}
+<Base locale={locale} route={route} title={title}>
+  {route.page === 'top' && <Top locale={locale} />}
+  {route.page === 'diagnostic' && <Diagnostic locale={locale} />}
+  {route.page === 'recurrence' && <Recurrence locale={locale} />}
   {route.page === 'calculator' && <Calculator locale={locale} outcome={route.outcome} />}
-  {route.page === 'about' && <About locale={locale} />}
 </Base>

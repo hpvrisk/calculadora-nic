@@ -1,33 +1,123 @@
 ---
+// Tela de uma calculadora, com as 6 abas do app de referência. A aba Paciente traz a ilha
+// interativa; as abas de figura e a aba Sobre são HTML estático. Trocar de aba só mostra e
+// esconde painéis: o formulário nunca sai da página, então os dados se mantêm.
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
 import Calculator from '../calculator/Calculator';
+import meta from '../../generated/meta.json';
 import models from '../../generated/models.json';
 import { t } from '../../i18n/dictionary';
 import { fill } from '../../i18n/format';
-import { routePath, withBase, type Locale } from '../../i18n/routes';
-import type { ModelSet, Outcome } from '../../lib/model-types';
+import type { Locale } from '../../i18n/routes';
+import { TAB_IDS, TAB_TITLES, TABS } from '../../i18n/tabs';
+import { FIGURES, OUTCOME_SUFFIX, type Figure, type ModelSet, type Outcome } from '../../lib/model-types';
 import '../calculator/calculator.css';
 
 type Props = { locale: Locale; outcome: Outcome };
 const { locale, outcome } = Astro.props;
 const d = t(locale);
-const base = import.meta.env.BASE_URL;
-const calculatorUrls = {
-  nic2: withBase(base, routePath(locale, { page: 'calculator', outcome: 'nic2' })),
-  nic3: withBase(base, routePath(locale, { page: 'calculator', outcome: 'nic3' })),
+const label = d.outcome[outcome];
+const HEADER_ICON: Record<Outcome, string> = { nic2: '🔵', nic3: '🟣' };
+
+// Figuras copiadas de pipeline-data/ pelo npm run data, já verificadas pelo builder.
+const files = import.meta.glob<{ default: ImageMetadata }>('../../generated/figures/*.png', { eager: true });
+const figure = (fig: Figure): ImageMetadata => {
+  const entry = files[`../../generated/figures/${fig}_${OUTCOME_SUFFIX[outcome]}.png`];
+  if (!entry) throw new Error(`figura ${fig} do ${outcome} ausente em src/generated/figures`);
+  return entry.default;
 };
-const pageTitle = (o: Outcome) => `${d.nav.calculator} ${d.outcome[o]} · ${d.meta.siteTitle}`;
+const panelId = (key: string) => `painel-${TAB_IDS[key as keyof typeof TAB_IDS]}`;
+const tabId = (key: string) => `aba-${TAB_IDS[key as keyof typeof TAB_IDS]}`;
 ---
 
-<h1>{d.calc.title}</h1>
-<p class="lead">{fill(d.calc.intro, { outcome: `${d.outcome.nic2} / ${d.outcome.nic3}` })}</p>
+<h1 class="screen-title">{HEADER_ICON[outcome]} {fill(d.calc.header, { outcome: label })}</h1>
+<p class="lead">{fill(d.calc.subtitle, { outcome: label })}</p>
 
-<Calculator
-  client:load
-  locale={locale}
-  initialOutcome={outcome}
-  models={models as ModelSet}
-  dict={d.calc}
-  outcomeLabels={d.outcome}
-  calculatorUrls={calculatorUrls}
-  pageTitles={{ nic2: pageTitle('nic2'), nic3: pageTitle('nic3') }}
-/>
+<div class="calc-tabs" role="tablist" aria-label={fill(d.tabs.label, { outcome: label })} data-calc-tabs>
+  {
+    TABS.map((key, index) => (
+      <button
+        type="button"
+        role="tab"
+        class="calc-tab"
+        id={tabId(key)}
+        aria-controls={panelId(key)}
+        aria-selected={index === 0 ? 'true' : 'false'}
+        tabindex={index === 0 ? 0 : -1}
+        data-tab={TAB_IDS[key]}
+      >
+        {TAB_TITLES[key]}
+      </button>
+    ))
+  }
+</div>
+
+<section class="calc-panel" role="tabpanel" id={panelId('patient')} aria-labelledby={tabId('patient')}>
+  <Calculator
+    client:load
+    locale={locale}
+    outcome={outcome}
+    models={models as ModelSet}
+    dict={d.calc}
+    outcomeLabel={label}
+  />
+</section>
+
+{
+  FIGURES.map((fig) => {
+    const image = figure(fig);
+    return (
+      <section
+        class="calc-panel figure-panel"
+        role="tabpanel"
+        id={panelId(fig)}
+        aria-labelledby={tabId(fig)}
+        tabindex="0"
+        data-figure={fig}
+        hidden
+      >
+        <Picture
+          src={image}
+          formats={['webp']}
+          fallbackFormat="webp"
+          widths={[480, 800, 1200, 1600]}
+          sizes="(min-width: 64rem) 60rem, 100vw"
+          alt={fill(d.tabs.figureAlt[fig], { outcome: label })}
+          loading="lazy"
+        />
+        <a class="figure-link" href={image.src} data-figure-original>
+          {d.tabs.openOriginal}
+        </a>
+      </section>
+    );
+  })
+}
+
+<section class="calc-panel about-panel card" role="tabpanel" id={panelId('about')} aria-labelledby={tabId('about')} hidden>
+  <h2>{fill(d.about.title, { outcome: label })}</h2>
+  <dl>
+    <div>
+      <dt>{d.about.model}</dt>
+      <dd>Modelo_B</dd>
+    </div>
+    <div>
+      <dt>{d.about.pipeline}</dt>
+      <dd data-pipeline-version>{meta.pipelineVersion}</dd>
+    </div>
+  </dl>
+  <h3>{d.about.outputs}</h3>
+  <ul>
+    <li>{fill(d.about.output1, { outcome: label })}</li>
+    <li>{d.about.output2}</li>
+    <li>{d.about.output3}</li>
+    <li>{d.about.output4}</li>
+    <li>{d.about.output5}</li>
+  </ul>
+</section>
+
+<script>
+  import { setupTabs } from '../../lib/tabs';
+
+  document.querySelectorAll<HTMLElement>('[data-calc-tabs]').forEach(setupTabs);
+</script>

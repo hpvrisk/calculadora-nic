@@ -29,17 +29,25 @@ describe('checkPaths', () => {
     ]);
   });
 
-  it('rejeita os arquivos de metodologia e tabelas retirados do site', () => {
+  it('rejeita CSV de metodologia e o relatório de validação (arquivo de metodologia retirado)', () => {
     const paths = [
       'pipeline-data/Decision_Curve_NIC2.csv',
       'pipeline-data/Tabela_Risco_HPV_NIC3.csv',
-      'pipeline-data/Nomograma_Modelo_B_NIC2.png',
+      'pipeline-data/Relatorio_Validacao_NIC2.txt',
     ];
     expect(checkPaths(paths)).toEqual(paths.map((path) => ({ path, reason: 'not-allowed' })));
   });
 
-  it('aceita o relatório de validação, fonte do tamanho da coorte', () => {
-    expect(checkPaths(['pipeline-data/Relatorio_Validacao_NIC3.txt', 'pipeline-data/VERSION'])).toEqual([]);
+  it('aceita as 4 figuras de cada desfecho (figura permitida) e VERSION', () => {
+    const figs = ['Tabela_Risco_HPV', 'Nomograma_Modelo_B', 'Curva_Calibracao', 'Decision_Curve'];
+    const paths = ['NIC2', 'NIC3'].flatMap((d) => figs.map((f) => `pipeline-data/${f}_${d}.png`));
+    expect(checkPaths([...paths, 'pipeline-data/VERSION'])).toEqual([]);
+  });
+
+  it('rejeita figuras fora da lista, como as sem sufixo do app de referência', () => {
+    expect(checkPaths(['pipeline-data/Nomograma_Modelo_B.png'])).toEqual([
+      { path: 'pipeline-data/Nomograma_Modelo_B.png', reason: 'not-allowed' },
+    ]);
   });
 
   it('rejeita CSV fora de pipeline-data/', () => {
@@ -47,6 +55,6 @@ describe('checkPaths', () => {
   });
 
   it('ignora arquivos comuns do site', () => {
-    expect(checkPaths(['src/pages/index.astro', 'README.md', 'tests/fixtures/referencia_app_v2_1.json'])).toEqual([]);
+    expect(checkPaths(['src/pages/index.astro', 'README.md', 'tests/fixtures/referencia_app_v2_3.json'])).toEqual([]);
   });
 });

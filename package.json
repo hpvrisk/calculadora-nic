@@ -14,7 +14,8 @@
     "build": "npm run -s check-data && npm run -s check && astro build && npm run -s check-links",
     "check-links": "node scripts/check-links.ts",
     "preview": "astro preview",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "test-models": "node scripts/build-test-models.ts"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",

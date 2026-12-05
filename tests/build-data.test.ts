@@ -1,15 +1,16 @@
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { buildData, defaultSources, PipelineDataError, readPipelineVersion } from '../scripts/build-data-lib.ts';
+import testModels from './fixtures/models.json' with { type: 'json' };
+import { writeSyntheticPipeline } from './helpers/pipeline-fixture.ts';
 
-const REAL_DATA = join(import.meta.dirname, '..', 'pipeline-data');
 let dir: string;
 
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'pipeline-data-'));
-  cpSync(REAL_DATA, dir, { recursive: true });
+  writeSyntheticPipeline(dir);
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -24,12 +25,29 @@ function problems(fn: () => unknown): string[] {
 }
 
 describe('buildData', () => {
-  it('monta os quatro modelos com os dados reais', () => {
-    const { models, outcomes } = buildData(defaultSources(dir));
-    expect(models.nic2.extended.intercept).toBe(-2.5680225053809513);
-    expect(models.nic2.extended.cutoff).toBe(0.3760954959702063);
-    expect(Object.keys(models.nic3.partial.coefficients)).toHaveLength(10);
-    expect(outcomes).toEqual({ nic2: { cohort: { patients: 1689 } }, nic3: { cohort: { patients: 1689 } } });
+  it('lê os arquivos NIC2+ v2.3', () => {
+    const { models } = buildData(defaultSources(dir));
+    expect(models.nic2.extended.intercept).toBe(-2.5757581702719126);
+    expect(models.nic2.extended.cutoff).toBe(0.3520062910767303);
+    expect(models.nic2.partial.cutoff).toBe(0.31708874267475);
+    expect(Object.keys(models.nic2.extended.coefficients)).toHaveLength(15);
+    expect(Object.keys(models.nic2.partial.coefficients)).toHaveLength(9);
+    expect(models.nic3.extended.cutoff).toBe(0.32767019556225063);
+    expect(models.nic3.partial.coefficients['Etilismo_bin']).toBe(-0.023092349225901577);
+  });
+
+  it('aceita a variável antiga de álcool (modelos v2.1) e a guarda para o cálculo', () => {
+    const path = join(dir, 'Modelo_B_coeficientes_NIC2.csv');
+    writeFileSync(path, readFileSync(path, 'utf8') + 'Etilismo_bin;0,1;0,1;1,1\n');
+    expect(buildData(defaultSources(dir)).models.nic2.extended.coefficients['Etilismo_bin']).toBe(0.1);
+  });
+
+  it('rejeita uma variável desconhecida', () => {
+    const path = join(dir, 'Modelo_B_coeficientes_NIC2.csv');
+    writeFileSync(path, readFileSync(path, 'utf8') + 'Outra_variavel;0,1;0,1;1,1\n');
+    expect(problems(() => buildData(defaultSources(dir)))).toEqual([
+      'Modelo_B_coeficientes_NIC2.csv (NIC2+): variável inesperada: Outra_variavel',
+    ]);
   });
 
   it('falha quando o arquivo de cutoff do modelo Parcial NIC3+ não existe', () => {
@@ -59,14 +77,6 @@ describe('buildData', () => {
     ]);
   });
 
-  it('falha quando o relatório de validação não tem o número de pacientes', () => {
-    const path = join(dir, 'Relatorio_Validacao_NIC3.txt');
-    writeFileSync(path, readFileSync(path, 'utf8').replace(/^N pacientes.*$/m, ''));
-    expect(problems(() => buildData(defaultSources(dir)))).toEqual([
-      'Relatorio_Validacao_NIC3.txt (NIC3+): linha "N pacientes" ausente',
-    ]);
-  });
-
   it('não aceita cutoff padrão: falha em valor não numérico', () => {
     writeFileSync(join(dir, 'Modelo_B_cutoff_NIC2.csv'), 'Modelo;Cutoff_Youden\nModelo_B;abc\n');
     expect(problems(() => buildData(defaultSources(dir)))).toEqual([
@@ -74,16 +84,50 @@ describe('buildData', () => {
     ]);
   });
 
+  it('falha quando falta uma figura (figura ausente)', () => {
+    rmSync(join(dir, 'Curva_Calibracao_NIC3.png'));
+    expect(problems(() => buildData(defaultSources(dir)))).toEqual([
+      'Curva_Calibracao_NIC3.png (NIC3+): figura não encontrada',
+    ]);
+  });
+
+  it('falha quando a figura do NIC3+ é cópia da do NIC2+ (figura copiada de outro desfecho)', () => {
+    copyFileSync(join(dir, 'Nomograma_Modelo_B_NIC2.png'), join(dir, 'Nomograma_Modelo_B_NIC3.png'));
+    expect(problems(() => buildData(defaultSources(dir)))).toEqual([
+      'Nomograma_Modelo_B_NIC3.png: figura idêntica à do NIC2+ (as figuras dos dois desfechos são iguais)',
+    ]);
+  });
+
+  it('falha quando os coeficientes NIC3+ são cópia dos NIC2+ (coeficientes NIC3+ copiados do NIC2+)', () => {
+    copyFileSync(join(dir, 'Modelo_B_coeficientes_NIC2.csv'), join(dir, 'Modelo_B_coeficientes_NIC3.csv'));
+    expect(problems(() => buildData(defaultSources(dir)))).toEqual([
+      'Modelo_B_coeficientes_NIC3.csv: os coeficientes do NIC2+ e NIC3+ são iguais (modelos dos dois desfechos são iguais)',
+    ]);
+  });
+
+  it('falha quando o cutoff NIC3+ é igual ao do NIC2+', () => {
+    copyFileSync(join(dir, 'Modelo_Parcial_cutoff_NIC2.csv'), join(dir, 'Modelo_Parcial_cutoff_NIC3.csv'));
+    expect(problems(() => buildData(defaultSources(dir)))).toEqual([
+      'Modelo_Parcial_cutoff_NIC3.csv: o cutoff do NIC2+ e NIC3+ é igual (modelos dos dois desfechos são iguais)',
+    ]);
+  });
+
   it('lista todos os problemas de uma vez', () => {
     rmSync(join(dir, 'Modelo_B_cutoff_NIC2.csv'));
-    rmSync(join(dir, 'Relatorio_Validacao_NIC3.txt'));
+    rmSync(join(dir, 'Decision_Curve_NIC3.png'));
     expect(problems(() => buildData(defaultSources(dir)))).toHaveLength(2);
+  });
+});
+
+describe('tests/fixtures/models.json', () => {
+  it('está em dia com pipeline-data/ (se falhar, rode npm run test-models)', () => {
+    expect(buildData(defaultSources(dir)).models).toEqual(testModels);
   });
 });
 
 describe('readPipelineVersion', () => {
   it('lê a versão', () => {
-    expect(readPipelineVersion(dir)).toBe('2.1');
+    expect(readPipelineVersion(dir)).toBe('2.3');
   });
 
   it('falha sem VERSION', () => {

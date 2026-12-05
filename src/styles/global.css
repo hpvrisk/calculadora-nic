@@ -130,34 +130,6 @@ img {
   white-space: nowrap;
 }
 
-.site-nav ul {
-  display: flex;
-  gap: 0.25rem;
-  margin: 0;
-  padding: 0 0 0.25rem;
-  list-style: none;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.site-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  padding: 0 0.75rem;
-  border-radius: 999px;
-  color: var(--muted);
-  text-decoration: none;
-  white-space: nowrap;
-  font-size: 0.95rem;
-}
-
-.site-nav a[aria-current='page'] {
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-  font-weight: 600;
-}
-
 main {
   padding-top: 0.5rem;
   padding-bottom: 2rem;
@@ -179,6 +151,78 @@ main {
 
 .footer-meta {
   margin: 0;
+}
+
+/* Navegação por telas, como no app de referência */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 0.9rem;
+  margin: 0.25rem 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.screen-title {
+  margin-top: 0.75rem;
+  font-size: 1.45rem;
+}
+
+.nav-cards {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.nav-card h2,
+.nav-card p {
+  margin: 0;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent-strong);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.nav-button.is-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.nav-button:hover {
+  border-color: var(--accent-strong);
+}
+
+.nav-button.is-primary:hover {
+  background: var(--accent-strong);
 }
 
 /* Componentes comuns */
@@ -231,7 +275,12 @@ th.num {
 }
 
 @media (min-width: 48rem) {
-  h1 {
+  h1,
+  .screen-title {
     font-size: 2rem;
+  }
+
+  .nav-cards {
+    grid-template-columns: 1fr 1fr;
   }
 }

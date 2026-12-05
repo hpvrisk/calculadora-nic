@@ -1,0 +1,9 @@
+---
+// Texto com negrito no estilo do app de referência ("**texto**").
+import { richParts } from '../../i18n/rich';
+
+type Props = { text: string };
+const parts = richParts(Astro.props.text);
+---
+
+{parts.map((p) => (p.bold ? <strong>{p.text}</strong> : p.text))}

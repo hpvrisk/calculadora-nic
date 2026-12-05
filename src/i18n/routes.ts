@@ -1,4 +1,6 @@
 // Tabela de rotas do site, por idioma. Português sem prefixo; inglês em /en/.
+// As telas seguem a navegação do app de referência: inicial -> diagnóstico -> calculadora,
+// e inicial -> recidiva.
 import { OUTCOMES, type Outcome } from '../lib/model-types.ts';
 
 export const LOCALES = ['pt', 'en'] as const;
@@ -9,30 +11,46 @@ export const DEFAULT_LOCALE: Locale = 'pt';
 export const LOCALE_TAG: Record<Locale, string> = { pt: 'pt-BR', en: 'en' };
 
 export type Route =
-  | { page: 'home' }
-  | { page: 'about' }
+  | { page: 'top' }
+  | { page: 'diagnostic' }
+  | { page: 'recurrence' }
   | { page: 'calculator'; outcome: Outcome };
 
 export type PageKey = Route['page'];
 
-const SEGMENTS: Record<Exclude<PageKey, 'home'>, Record<Locale, string>> = {
-  about: { pt: 'sobre', en: 'about' },
+const SEGMENTS: Record<Exclude<PageKey, 'top'>, Record<Locale, string>> = {
+  diagnostic: { pt: 'diagnostico', en: 'diagnostic' },
+  recurrence: { pt: 'recidiva', en: 'recurrence' },
   calculator: { pt: 'calculadora', en: 'calculator' },
 };
 
-/** Caminho da rota relativo ao base do site, sem barra inicial e com barra final ("" para a home em pt). */
+/** Caminho da rota relativo ao base do site, sem barra inicial e com barra final ("" para a tela inicial em pt). */
 export function routePath(locale: Locale, route: Route): string {
   const prefix = locale === DEFAULT_LOCALE ? '' : `${locale}/`;
-  if (route.page === 'home') return prefix;
+  if (route.page === 'top') return prefix;
   const segment = SEGMENTS[route.page][locale];
   return 'outcome' in route ? `${prefix}${segment}/${route.outcome}/` : `${prefix}${segment}/`;
 }
 
+/** Tela para onde leva o botão "← Voltar"; a tela inicial não tem. */
+export function backRoute(route: Route): Route | undefined {
+  switch (route.page) {
+    case 'top':
+      return undefined;
+    case 'diagnostic':
+    case 'recurrence':
+      return { page: 'top' };
+    case 'calculator':
+      return { page: 'diagnostic' };
+  }
+}
+
 /** Todas as rotas do site (sem idioma). */
 export const ALL_ROUTES: readonly Route[] = [
-  { page: 'home' },
+  { page: 'top' },
+  { page: 'diagnostic' },
+  { page: 'recurrence' },
   ...OUTCOMES.map((outcome) => ({ page: 'calculator', outcome }) as const),
-  { page: 'about' },
 ];
 
 /** Junta o base do site (import.meta.env.BASE_URL) com um caminho relativo. */

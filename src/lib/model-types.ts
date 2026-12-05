@@ -15,7 +15,6 @@ const CLINICAL_VARIABLES = [
   'Idade',
   'Paridade_num',
   'Tabagismo_bin',
-  'Etilismo_bin',
   'Nao_utiliza_contraceptivo',
   'Menopausa',
 ] as const;
@@ -34,6 +33,13 @@ export const EXTENDED_HPV_VARIABLES = [
 
 export const PARTIAL_HPV_VARIABLES = ['HPV16', 'HPV18', 'HPV_Outros'] as const;
 
+/**
+ * Variáveis que um modelo pode ter sem que o formulário as pergunte, com o valor usado no cálculo.
+ * Os modelos NIC3+ v2.1 ainda têm Etilismo_bin; o app de referência v2.3 não pergunta o álcool e
+ * calcula essa variável com 0 (sem consumo de álcool). O site faz o mesmo.
+ */
+export const LEGACY_VARIABLES: Readonly<Record<string, number>> = { Etilismo_bin: 0 };
+
 /** Variáveis que cada modelo precisa ter, além do intercepto ("const"). */
 export const MODEL_VARIABLES: Record<Mode, readonly string[]> = {
   extended: [...EXTENDED_HPV_VARIABLES, ...CLINICAL_VARIABLES],
@@ -48,9 +54,8 @@ export type LogisticModel = {
 
 export type ModelSet = Record<Outcome, Record<Mode, LogisticModel>>;
 
-/** Dados por desfecho usados nas páginas: só o tamanho da coorte, lido do relatório de validação. */
-export type OutcomeData = {
-  cohort: { patients: number };
-};
+/** Figuras PNG do pipeline mostradas nas abas da calculadora, na ordem das abas. */
+export const FIGURES = ['Tabela_Risco_HPV', 'Nomograma_Modelo_B', 'Curva_Calibracao', 'Decision_Curve'] as const;
+export type Figure = (typeof FIGURES)[number];
 
 export type GeneratedMeta = { pipelineVersion: string; builtAt: string };

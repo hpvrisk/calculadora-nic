@@ -5,7 +5,7 @@ export const PIPELINE_DIR = 'pipeline-data';
 
 /**
  * Arquivos aceitos em pipeline-data/. Qualquer outro nome é rejeitado.
- * Curvas, resumos de validação, tabelas HPV e nomogramas foram retirados do site de vez.
+ * Por desfecho: coeficientes e cutoffs dos dois modelos e as 4 figuras do app de referência v2.3.
  */
 export const ALLOWED_PIPELINE_FILES: readonly string[] = [
   'VERSION',
@@ -14,7 +14,10 @@ export const ALLOWED_PIPELINE_FILES: readonly string[] = [
     `Modelo_B_cutoff_${d}.csv`,
     `Modelo_Parcial_coeficientes_${d}.csv`,
     `Modelo_Parcial_cutoff_${d}.csv`,
-    `Relatorio_Validacao_${d}.txt`,
+    `Tabela_Risco_HPV_${d}.png`,
+    `Nomograma_Modelo_B_${d}.png`,
+    `Curva_Calibracao_${d}.png`,
+    `Decision_Curve_${d}.png`,
   ]),
 ];
 
