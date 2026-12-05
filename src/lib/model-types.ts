@@ -58,4 +58,12 @@ export type ModelSet = Record<Outcome, Record<Mode, LogisticModel>>;
 export const FIGURES = ['Tabela_Risco_HPV', 'Nomograma_Modelo_B', 'Curva_Calibracao', 'Decision_Curve'] as const;
 export type Figure = (typeof FIGURES)[number];
 
+/** Cada figura existe em uma versão por idioma, com o texto no idioma (sufixo _pt/_en). */
+export const FIGURE_LANGS = ['pt', 'en'] as const;
+export type FigureLang = (typeof FIGURE_LANGS)[number];
+export const FIGURE_LANG_LABEL: Record<FigureLang, string> = { pt: 'português', en: 'inglês' };
+
+/** Nome do arquivo da figura, igual em pipeline-data/ e em src/generated/figures/. */
+export const figureFileName = (fig: Figure, suffix: 'NIC2' | 'NIC3', lang: FigureLang) => `${fig}_${suffix}_${lang}.png`;
+
 export type GeneratedMeta = { pipelineVersion: string; builtAt: string };

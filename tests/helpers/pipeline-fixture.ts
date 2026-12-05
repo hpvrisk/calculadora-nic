@@ -2,7 +2,7 @@
 // algum arquivo NIC3+, cria um sintético, derivado do NIC2+ com valores e figuras diferentes.
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../../src/lib/model-types.ts';
+import { FIGURE_LANGS, FIGURES, figureFileName } from '../../src/lib/model-types.ts';
 
 export const REAL_DATA = join(import.meta.dirname, '..', '..', 'pipeline-data');
 
@@ -23,7 +23,8 @@ function scaleCsv(text: string, factor: number): string {
 
 export function writeSyntheticPipeline(dir: string): void {
   writeFileSync(join(dir, 'VERSION'), readFileSync(join(REAL_DATA, 'VERSION')));
-  for (const name of [...CSVS.map((n) => `${n}_NIC2.csv`), ...FIGURES.map((f) => `${f}_NIC2.png`)]) {
+  const figures = (suffix: 'NIC2' | 'NIC3') => FIGURES.flatMap((f) => FIGURE_LANGS.map((lang) => figureFileName(f, suffix, lang)));
+  for (const name of [...CSVS.map((n) => `${n}_NIC2.csv`), ...figures('NIC2')]) {
     copyFileSync(join(REAL_DATA, name), join(dir, name));
   }
   const nic3 = (name: string) => join(dir, `${name}_NIC3.csv`);
@@ -32,10 +33,10 @@ export function writeSyntheticPipeline(dir: string): void {
     if (existsSync(real)) copyFileSync(real, nic3(name));
     else writeFileSync(nic3(name), scaleCsv(readFileSync(join(REAL_DATA, `${name}_NIC2.csv`), 'utf8'), 1.1));
   }
-  for (const fig of FIGURES) {
-    const real = join(REAL_DATA, `${fig}_NIC3.png`);
-    const out = join(dir, `${fig}_NIC3.png`);
+  for (const name of figures('NIC3')) {
+    const real = join(REAL_DATA, name);
+    const out = join(dir, name);
     if (existsSync(real)) copyFileSync(real, out);
-    else writeFileSync(out, Buffer.concat([readFileSync(join(REAL_DATA, `${fig}_NIC2.png`)), Buffer.from('NIC3')]));
+    else writeFileSync(out, Buffer.concat([readFileSync(join(REAL_DATA, name.replace('_NIC3_', '_NIC2_'))), Buffer.from('NIC3')]));
   }
 }

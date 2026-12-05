@@ -1,10 +1,11 @@
-// Gera src/generated/ a partir de pipeline-data/: modelos e versão em JSON e as figuras das abas.
+// Gera src/generated/ a partir de pipeline-data/: modelos e versão em JSON e as figuras das abas
+// (uma por desfecho e idioma).
 // Roda antes do build, dos testes e do dev.
 // PIPELINE_DATA_DIR troca a pasta de origem; serve só para pré-visualizar o site com dados de teste.
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { buildData, defaultSources, PipelineDataError, readPipelineVersion } from './build-data-lib.ts';
-import { FIGURES, OUTCOME_SUFFIX, OUTCOMES, type GeneratedMeta } from '../src/lib/model-types.ts';
+import { FIGURE_LANGS, FIGURES, figureFileName, OUTCOME_SUFFIX, OUTCOMES, type GeneratedMeta } from '../src/lib/model-types.ts';
 
 const root = process.cwd();
 const dataDir = resolve(root, process.env['PIPELINE_DATA_DIR'] ?? 'pipeline-data');
@@ -23,7 +24,9 @@ try {
   write('meta.json', meta);
   for (const outcome of OUTCOMES) {
     for (const fig of FIGURES) {
-      writeFileSync(join(outDir, 'figures', `${fig}_${OUTCOME_SUFFIX[outcome]}.png`), figures[outcome][fig]);
+      for (const lang of FIGURE_LANGS) {
+        writeFileSync(join(outDir, 'figures', figureFileName(fig, OUTCOME_SUFFIX[outcome], lang)), figures[outcome][fig][lang]);
+      }
     }
   }
   const from = dataDir === join(root, 'pipeline-data') ? '' : ` (a partir de ${dataDir})`;

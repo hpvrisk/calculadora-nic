@@ -85,17 +85,33 @@ describe('buildData', () => {
   });
 
   it('falha quando falta uma figura (figura ausente)', () => {
-    rmSync(join(dir, 'Curva_Calibracao_NIC3.png'));
+    rmSync(join(dir, 'Curva_Calibracao_NIC3_pt.png'));
     expect(problems(() => buildData(defaultSources(dir)))).toEqual([
-      'Curva_Calibracao_NIC3.png (NIC3+): figura não encontrada',
+      'Curva_Calibracao_NIC3_pt.png (NIC3+, versão em português): figura não encontrada',
+    ]);
+  });
+
+  it('falha quando falta a versão de uma figura em um idioma (figura sem versão em um idioma)', () => {
+    rmSync(join(dir, 'Tabela_Risco_HPV_NIC2_en.png'));
+    expect(problems(() => buildData(defaultSources(dir)))).toEqual([
+      'Tabela_Risco_HPV_NIC2_en.png (NIC2+, versão em inglês): figura não encontrada',
     ]);
   });
 
   it('falha quando a figura do NIC3+ é cópia da do NIC2+ (figura copiada de outro desfecho)', () => {
-    copyFileSync(join(dir, 'Nomograma_Modelo_B_NIC2.png'), join(dir, 'Nomograma_Modelo_B_NIC3.png'));
+    copyFileSync(join(dir, 'Nomograma_Modelo_B_NIC2_en.png'), join(dir, 'Nomograma_Modelo_B_NIC3_en.png'));
     expect(problems(() => buildData(defaultSources(dir)))).toEqual([
-      'Nomograma_Modelo_B_NIC3.png: figura idêntica à do NIC2+ (as figuras dos dois desfechos são iguais)',
+      'Nomograma_Modelo_B_NIC3_en.png: figura idêntica à do NIC2+ na versão em inglês (as figuras dos dois desfechos são iguais)',
     ]);
+  });
+
+  it('devolve as figuras de cada desfecho em cada idioma', () => {
+    const { figures } = buildData(defaultSources(dir));
+    for (const outcome of ['nic2', 'nic3'] as const) {
+      for (const fig of ['Tabela_Risco_HPV', 'Nomograma_Modelo_B', 'Curva_Calibracao', 'Decision_Curve'] as const) {
+        expect(figures[outcome][fig].pt.equals(figures[outcome][fig].en)).toBe(false);
+      }
+    }
   });
 
   it('falha quando os coeficientes NIC3+ são cópia dos NIC2+ (coeficientes NIC3+ copiados do NIC2+)', () => {
@@ -114,7 +130,7 @@ describe('buildData', () => {
 
   it('lista todos os problemas de uma vez', () => {
     rmSync(join(dir, 'Modelo_B_cutoff_NIC2.csv'));
-    rmSync(join(dir, 'Decision_Curve_NIC3.png'));
+    rmSync(join(dir, 'Decision_Curve_NIC3_en.png'));
     expect(problems(() => buildData(defaultSources(dir)))).toHaveLength(2);
   });
 });

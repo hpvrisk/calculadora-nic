@@ -5,7 +5,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { basename, join } from 'node:path';
 import {
+  FIGURE_LANG_LABEL,
+  FIGURE_LANGS,
   FIGURES,
+  figureFileName,
   LEGACY_VARIABLES,
   MODEL_VARIABLES,
   MODES,
@@ -16,6 +19,7 @@ import {
   type Mode,
   type ModelSet,
   type Figure,
+  type FigureLang,
   type Outcome,
 } from '../src/lib/model-types.ts';
 import { parseCsv, parseDecimal, type CsvTable } from './pipeline-csv.ts';
@@ -23,8 +27,8 @@ import { parseCsv, parseDecimal, type CsvTable } from './pipeline-csv.ts';
 export type OutcomeSources = {
   coefficients: Record<Mode, string>;
   cutoff: Record<Mode, string>;
-  /** Figuras PNG das abas; só se verifica que existem e que não são cópia das do outro desfecho. */
-  figures: Record<Figure, string>;
+  /** Figuras PNG das abas, por idioma; só se verifica que existem e que não são cópia das do outro desfecho. */
+  figures: Record<Figure, Record<FigureLang, string>>;
 };
 export type Sources = Record<Outcome, OutcomeSources>;
 
@@ -37,7 +41,9 @@ export function defaultSources(dir: string): Sources {
     return {
       coefficients: { extended: f('Modelo_B_coeficientes') + '.csv', partial: f('Modelo_Parcial_coeficientes') + '.csv' },
       cutoff: { extended: f('Modelo_B_cutoff') + '.csv', partial: f('Modelo_Parcial_cutoff') + '.csv' },
-      figures: Object.fromEntries(FIGURES.map((fig) => [fig, f(fig) + '.png'])) as Record<Figure, string>,
+      figures: Object.fromEntries(
+        FIGURES.map((fig) => [fig, Object.fromEntries(FIGURE_LANGS.map((lang) => [lang, join(dir, figureFileName(fig, s, lang))]))]),
+      ) as Record<Figure, Record<FigureLang, string>>,
     };
   };
   return { nic2: make('nic2'), nic3: make('nic3') };
@@ -90,8 +96,10 @@ function checkSuffix(path: string, outcome: Outcome): true {
   const name = basename(path);
   const expected = OUTCOME_SUFFIX[outcome];
   const other = OUTCOME_SUFFIX[outcome === 'nic2' ? 'nic3' : 'nic2'];
-  if (!new RegExp(`_${expected}\\.[a-z]+$`, 'i').test(name)) {
-    const swapped = new RegExp(`_${other}\\.[a-z]+$`, 'i').test(name);
+  // figuras terminam em _NIC2_pt.png / _NIC2_en.png
+  const ending = (suffix: string) => new RegExp(`_${suffix}(_(${FIGURE_LANGS.join('|')}))?\\.[a-z]+$`, 'i');
+  if (!ending(expected).test(name)) {
+    const swapped = ending(other).test(name);
     throw new Error(
       swapped
         ? `arquivo do ${OUTCOME_LABEL[outcome === 'nic2' ? 'nic3' : 'nic2']} usado como dado do ${OUTCOME_LABEL[outcome]} (troca de desfecho)`
@@ -147,17 +155,23 @@ function readFigure(path: string): Buffer {
   return bytes;
 }
 
-export type BuiltData = { models: ModelSet; figures: Record<Outcome, Record<Figure, Buffer>> };
+export type BuiltFigures = Record<Outcome, Record<Figure, Record<FigureLang, Buffer>>>;
+export type BuiltData = { models: ModelSet; figures: BuiltFigures };
 
 export function buildData(sources: Sources): BuiltData {
   const c = new Collector();
   const models = {} as Partial<Record<Outcome, Partial<Record<Mode, LogisticModel>>>>;
-  const figures = {} as Partial<Record<Outcome, Partial<Record<Figure, Buffer>>>>;
+  const figures = {} as Partial<Record<Outcome, Partial<Record<Figure, Partial<Record<FigureLang, Buffer>>>>>>;
 
   for (const outcome of OUTCOMES) {
     const src = sources[outcome];
     const at = (path: string) => `${basename(path)} (${OUTCOME_LABEL[outcome]})`;
-    const all = [...MODES.flatMap((m) => [src.coefficients[m], src.cutoff[m]]), ...FIGURES.map((f) => src.figures[f])];
+    const figureAt = (path: string, lang: FigureLang) =>
+      `${basename(path)} (${OUTCOME_LABEL[outcome]}, versão em ${FIGURE_LANG_LABEL[lang]})`;
+    const all = [
+      ...MODES.flatMap((m) => [src.coefficients[m], src.cutoff[m]]),
+      ...FIGURES.flatMap((f) => FIGURE_LANGS.map((lang) => src.figures[f][lang])),
+    ];
     const suffixOk = all.map((p) => c.try(at(p), () => checkSuffix(p, outcome)) !== undefined).every(Boolean);
     if (!suffixOk) continue;
 
@@ -170,8 +184,13 @@ export function buildData(sources: Sources): BuiltData {
 
     figures[outcome] = {};
     for (const fig of FIGURES) {
-      const bytes = c.try(at(src.figures[fig]), () => readFigure(src.figures[fig]));
-      if (bytes) figures[outcome][fig] = bytes;
+      const byLang: Partial<Record<FigureLang, Buffer>> = {};
+      for (const lang of FIGURE_LANGS) {
+        const path = src.figures[fig][lang];
+        const bytes = c.try(figureAt(path, lang), () => readFigure(path));
+        if (bytes) byLang[lang] = bytes;
+      }
+      figures[outcome][fig] = byLang;
     }
   }
 
@@ -189,15 +208,19 @@ export function buildData(sources: Sources): BuiltData {
     }
   }
   for (const fig of FIGURES) {
-    const a = figures.nic2?.[fig];
-    const b = figures.nic3?.[fig];
-    if (a && b && a.equals(b)) {
-      c.problems.push(`${basename(sources.nic3.figures[fig])}: figura idêntica à do ${OUTCOME_LABEL.nic2} (as figuras dos dois desfechos são iguais)`);
+    for (const lang of FIGURE_LANGS) {
+      const a = figures.nic2?.[fig]?.[lang];
+      const b = figures.nic3?.[fig]?.[lang];
+      if (a && b && a.equals(b)) {
+        c.problems.push(
+          `${basename(sources.nic3.figures[fig][lang])}: figura idêntica à do ${OUTCOME_LABEL.nic2} na versão em ${FIGURE_LANG_LABEL[lang]} (as figuras dos dois desfechos são iguais)`,
+        );
+      }
     }
   }
 
   if (c.problems.length > 0) throw new PipelineDataError(c.problems);
-  return { models: models as ModelSet, figures: figures as Record<Outcome, Record<Figure, Buffer>> };
+  return { models: models as ModelSet, figures: figures as BuiltFigures };
 }
 
 export function readPipelineVersion(dir: string): string {
