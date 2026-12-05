@@ -4,7 +4,8 @@ import { useMemo, useState } from 'preact/hooks';
 import type { Dictionary } from '../../i18n/dictionary';
 import { fill, formatProbability } from '../../i18n/format';
 import type { Locale } from '../../i18n/routes';
-import type { Mode, ModelSet, Outcome } from '../../lib/model-types';
+import { BAND_LOWER_BOUND, BANDS, readingBand, type Band } from '../../lib/bands';
+import type { ModelSet, Outcome } from '../../lib/model-types';
 import {
   calculateRisk,
   CYTOLOGY_OPTIONS,
@@ -20,7 +21,7 @@ import { checkField, COHORT_RANGE, type FieldCheck, type NumericField } from '..
 
 export type CalculatorProps = {
   locale: Locale;
-  /** Cada página de calculadora tem um desfecho fixo, como no app de referência. */
+  /** Cada página de calculadora tem um desfecho fixo; o seletor de desfecho troca de página. */
   outcome: Outcome;
   models: ModelSet;
   dict: Dictionary['calc'];
@@ -67,13 +68,57 @@ export default function Calculator(props: CalculatorProps) {
     return calculateRisk(props.models, outcome, { ...rest, age: age.value, parity: parity.value });
   }, [form, outcome, props.models, age, parity]);
 
-  const classText = result ? fill(result.classification === 'HIGH' ? d.high : d.low, { outcome: label }) : '';
+  const band = result ? readingBand(result.probability * 100) : null;
+  const position = result ? (result.classification === 'HIGH' ? d.above : d.below) : '';
+  const partial = form.mode === 'partial';
 
   return (
-    <div class="calc" data-outcome={outcome}>
+    <div class="calc">
       <div class="calc-grid">
-        <form class="calc-form" onSubmit={(e) => e.preventDefault()} noValidate>
-          <fieldset class="card">
+        <form class="calc-form card" onSubmit={(e) => e.preventDefault()} noValidate>
+          <fieldset class="group">
+            <legend>{partial ? d.genotypingPartial : d.genotypingExtended}</legend>
+            {partial ? (
+              <div class="chip-grid" data-mode="partial">
+                <Chip id="hpvp-16" label="HPV16" checked={form.partial.HPV16} onChange={() => togglePartial('HPV16')} />
+                <Chip id="hpvp-18" label="HPV18" checked={form.partial.HPV18} onChange={() => togglePartial('HPV18')} />
+                <Chip
+                  id="hpvp-outros"
+                  label={d.partialOthers}
+                  checked={form.partial.OTHERS}
+                  onChange={() => togglePartial('OTHERS')}
+                  wide
+                />
+              </div>
+            ) : (
+              <>
+                <div class="chip-grid" data-mode="extended">
+                  {EXTENDED_CHANNELS.map((c) => (
+                    <Chip
+                      id={`hpv-${c}`}
+                      label={CHANNEL_LABELS[c]}
+                      checked={form.extended[c]}
+                      onChange={() => toggleExtended(c)}
+                    />
+                  ))}
+                </div>
+                <p class="note group-note" data-probe-note>
+                  {d.probeNote}
+                </p>
+              </>
+            )}
+            <label class="mode-switch" for="genotipagem-parcial">
+              <input
+                id="genotipagem-parcial"
+                type="checkbox"
+                checked={partial}
+                onChange={(e) => update('mode', (e.currentTarget as HTMLInputElement).checked ? 'partial' : 'extended')}
+              />
+              <span>{d.noExtended}</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="group">
             <legend>{d.clinicalData}</legend>
             <div class="field-row">
               <NumberField
@@ -131,56 +176,20 @@ export default function Calculator(props: CalculatorProps) {
             </fieldset>
           </fieldset>
 
-          <fieldset class="card">
-            <legend>{d.genotyping}</legend>
-            <fieldset class="segmented" role="radiogroup">
-              <legend>{d.mode}</legend>
-              {(['extended', 'partial'] as Mode[]).map((m) => (
-                <Segment
-                  name="genotipagem"
-                  value={m}
-                  label={m === 'extended' ? d.modeExtended : d.modePartial}
-                  checked={form.mode === m}
-                  onSelect={() => update('mode', m)}
-                />
-              ))}
-            </fieldset>
-
-            <fieldset class="channels">
-              <legend class="sr-only">{d.hpvPositive}</legend>
-              {form.mode === 'extended' ? (
-                <div class="chip-grid" data-mode="extended">
-                  {EXTENDED_CHANNELS.map((c) => (
-                    <Chip
-                      id={`hpv-${c}`}
-                      label={CHANNEL_LABELS[c]}
-                      checked={form.extended[c]}
-                      onChange={() => toggleExtended(c)}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <div class="chip-grid" data-mode="partial">
-                  <Chip id="hpvp-16" label="HPV16" checked={form.partial.HPV16} onChange={() => togglePartial('HPV16')} />
-                  <Chip id="hpvp-18" label="HPV18" checked={form.partial.HPV18} onChange={() => togglePartial('HPV18')} />
-                  <Chip
-                    id="hpvp-outros"
-                    label={d.partialOthers}
-                    checked={form.partial.OTHERS}
-                    onChange={() => togglePartial('OTHERS')}
-                    wide
-                  />
-                </div>
-              )}
-            </fieldset>
-          </fieldset>
+          <div class="form-actions">
+            <button type="button" class="button" onClick={() => setForm(INITIAL_FORM)} data-clear>
+              {d.clear}
+            </button>
+          </div>
         </form>
 
-        <section class="calc-result card" id="resultado" aria-labelledby="resultado-titulo">
-          <h2 id="resultado-titulo">{d.result}</h2>
+        <section class="calc-result" id="resultado" aria-labelledby="resultado-titulo">
+          <h2 id="resultado-titulo" class="result-label">
+            {fill(d.resultLabel, { outcome: label })}
+          </h2>
           <div aria-live="polite" aria-atomic="true">
-            {result ? (
-              <ResultView result={result} {...props} age={age} parity={parity} />
+            {result && band ? (
+              <ResultView result={result} band={band} position={position} {...props} age={age} parity={parity} />
             ) : (
               <p class="result-invalid" data-result-invalid>
                 {d.invalid}
@@ -191,12 +200,11 @@ export default function Calculator(props: CalculatorProps) {
       </div>
 
       <a class="sticky-summary" href="#resultado" data-sticky-summary data-class={result?.classification ?? 'NONE'}>
-        {result ? (
+        {result && band ? (
           <>
             <span class="sticky-value">{formatProbability(locale, result.probability)}</span>
             <span class="sticky-class">
-              <span aria-hidden="true">{result.classification === 'HIGH' ? '▲ ' : '▼ '}</span>
-              {classText}
+              {d.bands[band]} · {position}
             </span>
           </>
         ) : (
@@ -205,20 +213,34 @@ export default function Calculator(props: CalculatorProps) {
       </a>
 
       <p class="privacy note" data-privacy>
-        <span aria-hidden="true">🔒 </span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="5" y="10.5" width="14" height="10" rx="2" />
+          <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+        </svg>
         {d.privacy}
       </p>
     </div>
   );
 }
 
-function ResultView(props: CalculatorProps & { result: RiskResult; age: FieldCheck; parity: FieldCheck }) {
-  const { result, locale, dict: d, outcomeLabel: label } = props;
+const pct = (v: number) => Math.min(100, Math.max(0, v));
+
+/** Início e fim (%) de cada faixa na barra. */
+const bandSpan = (index: number): [number, number] => {
+  const from = BAND_LOWER_BOUND[BANDS[index]!];
+  const next = BANDS[index + 1];
+  return [from, next ? BAND_LOWER_BOUND[next] : 100];
+};
+
+function ResultView(
+  props: CalculatorProps & { result: RiskResult; band: Band; position: string; age: FieldCheck; parity: FieldCheck },
+) {
+  const { result, band, position, locale, dict: d } = props;
   const value = formatProbability(locale, result.probability);
   const cutoff = formatProbability(locale, result.cutoff);
   const high = result.classification === 'HIGH';
-  const position = Math.min(100, Math.max(0, result.probability * 100));
-  const cutoffPosition = result.cutoff * 100;
+  const markerAt = pct(result.probability * 100);
+  const cutoffAt = pct(result.cutoff * 100);
 
   const warnings: string[] = [];
   for (const [field, check] of [
@@ -236,58 +258,71 @@ function ResultView(props: CalculatorProps & { result: RiskResult; age: FieldChe
     }
   }
 
-  // Os 4 itens do resultado do app de referência, com os mesmos rótulos.
   return (
-    <dl class="result" data-classification={result.classification}>
-      <div class="result-item">
-        <dt>{fill(d.estimatedRisk, { outcome: label })}</dt>
-        <dd class="result-value" data-probability>
-          {value}
-        </dd>
-      </div>
+    <div class="result" data-classification={result.classification} data-band={band}>
+      <p class="result-value" data-probability>
+        {value}
+      </p>
 
-      <div class="result-item">
-        <dt>{d.classification}</dt>
-        <dd>
-          <span class={`badge ${high ? 'badge-high' : 'badge-low'}`} data-badge>
-            <span aria-hidden="true">{high ? '▲' : '▼'}</span> {fill(high ? d.high : d.low, { outcome: label })}
-          </span>
-        </dd>
-      </div>
-
-      <div class="result-item">
-        <dt>{d.scale}</dt>
-        <dd>
-          <div class="scale" role="img" aria-label={fill(d.scaleLabel, { value, cutoff })}>
-            <div class="scale-track" style={{ '--cut': `${cutoffPosition}%` }}>
-              <span class="scale-cutoff" style={{ left: `${cutoffPosition}%` }} />
-              <span class={`scale-marker ${high ? 'is-high' : 'is-low'}`} style={{ left: `${position}%` }} />
-            </div>
-            <div class="scale-axis" aria-hidden="true">
-              <span>0%</span>
-              <span class="scale-cutoff-label" style={{ left: `${cutoffPosition}%` }}>
-                {d.cutoff} {cutoff}
+      <div
+        class="scale"
+        role="img"
+        aria-label={fill(d.scaleLabel, { value, band: d.bands[band], position, cutoff })}
+        data-scale
+      >
+        <div class="scale-track">
+          {BANDS.map((b, i) => {
+            const [from, to] = bandSpan(i);
+            return (
+              <span
+                class={`scale-band band-${b}${b === band ? ' is-current' : ''}`}
+                style={{ left: `${from}%`, width: `${to - from}%` }}
+                data-band-segment={b}
+              />
+            );
+          })}
+          <span class="scale-cutoff" style={{ left: `${cutoffAt}%` }} data-cutoff-mark />
+          <span class={`scale-marker ${high ? 'is-high' : 'is-low'}`} style={{ left: `${markerAt}%` }} data-marker />
+        </div>
+        <div class="scale-labels" aria-hidden="true">
+          {BANDS.map((b, i) => {
+            const [from, to] = bandSpan(i);
+            return (
+              <span class={b === band ? 'is-current' : undefined} style={{ left: `${from}%`, width: `${to - from}%` }}>
+                {d.bands[b]}
               </span>
-              <span>100%</span>
-            </div>
-          </div>
-          <p class="note" data-cutoff>
-            {d.cutoff}: {cutoff}
-          </p>
-        </dd>
+            );
+          })}
+        </div>
+        <div class="scale-cutoff-label" aria-hidden="true" style={{ left: `${cutoffAt}%` }}>
+          {d.cutoff} {cutoff}
+        </div>
       </div>
 
-      <div class="result-item">
-        <dt>{d.interpretation}</dt>
-        <dd data-interpretation>{high ? d.above : d.below}</dd>
-      </div>
+      <p class="result-band" data-band-text>
+        {d.bandLabel}: <strong>{d.bands[band]}</strong> ·{' '}
+        <span class="result-position" data-position>
+          <span aria-hidden="true">{high ? '▲ ' : '▼ '}</span>
+          {position}
+        </span>
+        .
+      </p>
+      <p class="result-cutoff" data-cutoff>
+        {d.cutoff}: {cutoff}
+      </p>
+      <p class="result-interpret" data-interpretation>
+        {d.interpret}
+      </p>
+      <p class="result-bands-note" data-bands-note>
+        {d.bandsNote}
+      </p>
 
       {warnings.map((w) => (
         <p class="warning" role="note" data-warning>
           {w}
         </p>
       ))}
-    </dl>
+    </div>
   );
 }
 

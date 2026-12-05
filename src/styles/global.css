@@ -1,23 +1,4 @@
-:root {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --text: #1c2430;
-  --muted: #5a6575;
-  --border: #d9dee5;
-  --accent: #0b6e79;
-  --accent-strong: #08545c;
-  --accent-soft: #e3f1f2;
-  --high: #b3261e;
-  --high-soft: #fbe9e7;
-  --low: #1e6b3a;
-  --low-soft: #e6f4ea;
-  --warn: #8a5a00;
-  --warn-soft: #fff4dc;
-  --radius: 10px;
-  --tap: 44px;
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  color-scheme: light;
-}
+/* Estilos globais. Cores, medidas e fontes vêm de tokens.css. */
 
 *,
 *::before,
@@ -31,10 +12,10 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font);
+  font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.5;
-  color: var(--text);
+  line-height: 1.55;
+  color: var(--ink);
   background: var(--bg);
   overflow-wrap: anywhere;
 }
@@ -42,20 +23,23 @@ body {
 h1,
 h2,
 h3 {
-  line-height: 1.25;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
   margin: 1.5rem 0 0.75rem;
+  color: var(--ink);
 }
 
 h1 {
-  font-size: 1.6rem;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.25rem);
 }
 
 h2 {
-  font-size: 1.25rem;
+  font-size: 1.375rem;
 }
 
 h3 {
-  font-size: 1.05rem;
+  font-size: 1.1rem;
 }
 
 p {
@@ -63,7 +47,7 @@ p {
 }
 
 a {
-  color: var(--accent-strong);
+  color: var(--nic2);
 }
 
 img {
@@ -71,16 +55,27 @@ img {
   height: auto;
 }
 
+svg.icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--nic2);
   outline-offset: 2px;
 }
 
 .container {
   width: 100%;
-  max-width: 64rem;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--gutter);
 }
 
 .skip-link {
@@ -96,152 +91,86 @@ img {
   padding: 0.5rem 1rem;
 }
 
-/* Cabeçalho */
-
-.site-header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-
-.header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 3.25rem;
-}
-
-.brand {
-  font-weight: 700;
-  color: var(--text);
-  text-decoration: none;
-  font-size: 1rem;
-}
-
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  padding: 0 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  text-decoration: none;
-  font-size: 0.9rem;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
   white-space: nowrap;
 }
 
 main {
-  padding-top: 0.5rem;
-  padding-bottom: 2rem;
+  padding-top: 1rem;
+  padding-bottom: 3rem;
 }
 
-/* Rodapé */
-
-.site-footer {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  padding: 1.25rem 0 1.5rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.disclaimer {
-  color: var(--text);
-}
-
-.footer-meta {
-  margin: 0;
-}
-
-/* Navegação por telas, como no app de referência */
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  padding: 0 0.9rem;
-  margin: 0.25rem 0 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
+/* Rótulo de seção em caixa alta */
+.eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nic2);
 }
 
-.screen-title {
-  margin-top: 0.75rem;
-  font-size: 1.45rem;
+.lead {
+  font-size: 1.0625rem;
+  color: var(--ink-2);
 }
 
-.nav-cards {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 1rem;
+.note {
+  font-size: 0.875rem;
+  color: var(--ink-3);
 }
-
-.nav-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.nav-card h2,
-.nav-card p {
-  margin: 0;
-}
-
-.nav-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 64px;
-  margin-top: auto;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--accent-strong);
-  font-size: 1.05rem;
-  font-weight: 700;
-  text-align: center;
-  text-decoration: none;
-}
-
-.nav-button.is-primary {
-  background: var(--accent);
-  color: #fff;
-}
-
-.nav-button:hover {
-  border-color: var(--accent-strong);
-}
-
-.nav-button.is-primary:hover {
-  background: var(--accent-strong);
-}
-
-/* Componentes comuns */
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+}
+
+/* Botões */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  padding: 0 1.1rem;
+  border: 1px solid var(--border-input);
   border-radius: var(--radius);
-  padding: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-.lead {
-  font-size: 1.05rem;
-  color: var(--muted);
+.button:hover {
+  border-color: var(--ink-3);
 }
 
-.note {
-  font-size: 0.9rem;
-  color: var(--muted);
+.button.is-primary {
+  min-height: var(--tap-primary);
+  border-color: var(--outcome, var(--nic2));
+  background: var(--outcome, var(--nic2));
+  color: var(--on-ink);
+}
+
+.button.is-primary:hover {
+  background: var(--outcome-strong, var(--nic2-strong));
+}
+
+.back-link {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.screen-title {
+  margin-top: 0.5rem;
 }
 
 .table-wrap {
@@ -265,7 +194,7 @@ td {
 
 th {
   font-weight: 600;
-  background: #eef1f4;
+  background: var(--surface-2);
 }
 
 td.num,
@@ -274,13 +203,12 @@ th.num {
   font-variant-numeric: tabular-nums;
 }
 
-@media (min-width: 48rem) {
-  h1,
-  .screen-title {
-    font-size: 2rem;
+@media (max-width: 719px) {
+  :root {
+    --gutter: 16px;
   }
 
-  .nav-cards {
-    grid-template-columns: 1fr 1fr;
+  .card {
+    padding: 1.1rem;
   }
 }

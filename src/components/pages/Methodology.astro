@@ -1,0 +1,422 @@
+---
+// Página "Como o modelo foi desenvolvido": estática, sem JavaScript no cliente. Os números vêm de
+// src/content/methodology.ts (origem anotada lá) e os pontos de corte, dos modelos da calculadora.
+import {
+  CANDIDATE_PREDICTORS,
+  COHORT,
+  cutoff,
+  genotypeRiskSorted,
+  GENOTYPE_RISK,
+  METRICS,
+  MODEL_CLINICAL,
+  MODEL_GENOTYPES,
+  oddsRatio,
+  STUDY_PERIOD,
+} from '../../content/methodology';
+import { t } from '../../i18n/dictionary';
+import { fill, formatInteger, formatNumber } from '../../i18n/format';
+import type { Locale } from '../../i18n/routes';
+import { BANDS } from '../../lib/bands';
+import { OUTCOMES } from '../../lib/model-types';
+import Rich from '../common/Rich.astro';
+import GenotypeRiskBars from '../methodology/GenotypeRiskBars.astro';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const dict = t(locale);
+const d = dict.methodology;
+const tbd = dict.common.tbd;
+const period = STUDY_PERIOD ?? tbd;
+const n3 = (v: number) => formatNumber(locale, v, 3);
+const genotypeLabel = (v: string) => v.replace(/_/g, '/').replace(/^HPV/, 'HPV ');
+const STEP_KEYS = ['population', 'reference', 'genotyping', 'modelling', 'validation', 'utility'] as const;
+const hpv31 = GENOTYPE_RISK.find((g) => g.genotype === 'HPV31')!;
+---
+
+<header class="method-head">
+  <p class="eyebrow">{d.eyebrow}</p>
+  <h1>{d.pageTitle}</h1>
+  <nav class="subnav" aria-label={d.onThisPage} data-subnav>
+    <a href={`#${d.ids.design}`}>{d.nav.design}</a>
+    <a href={`#${d.ids.steps}`}>{d.nav.steps}</a>
+    <a href={`#${d.ids.model}`}>{d.nav.model}</a>
+    <a href={`#${d.ids.genotype}`}>{d.nav.genotype}</a>
+  </nav>
+</header>
+
+<section id={d.ids.design} class="method-section" data-section="design" aria-label={d.nav.design}>
+  <p class="lead" data-design-text>{fill(d.designText, { period })}</p>
+  <dl class="stats">
+    <div class="stat card">
+      <dt>{d.statCohort}</dt>
+      <dd>{formatInteger(locale, COHORT.size)}</dd>
+    </div>
+    {
+      OUTCOMES.map((o) => (
+        <div class="stat card" data-outcome={o} data-stat={o}>
+          <dt>
+            {fill(d.statCases, {
+              outcome: dict.outcome[o],
+              prevalence: `${formatNumber(locale, COHORT.prevalence[o], 1)}%`,
+            })}
+          </dt>
+          <dd>{formatInteger(locale, COHORT.cases[o])}</dd>
+        </div>
+      ))
+    }
+    <div class="stat card" data-stat="predictors">
+      <dt>{d.statPredictors}</dt>
+      <dd>{CANDIDATE_PREDICTORS === null ? tbd : formatInteger(locale, CANDIDATE_PREDICTORS)}</dd>
+    </div>
+  </dl>
+</section>
+
+<section id={d.ids.steps} class="method-section" data-section="steps">
+  <h2>{d.stepsTitle}</h2>
+  <ol class="steps">
+    {
+      STEP_KEYS.map((key, i) => (
+        <li class="step card">
+          <span class="step-number" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h3>{d.steps[key].title}</h3>
+          <p>
+            {fill(d.steps[key].text, {
+              ...(key === 'population' ? { period } : {}),
+              ...(key === 'modelling'
+                ? { n: CANDIDATE_PREDICTORS === null ? tbd : formatInteger(locale, CANDIDATE_PREDICTORS) }
+                : {}),
+            })}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<section id={d.ids.model} class="method-section" data-section="model">
+  <h2>{d.modelTitle}</h2>
+  <div class="variables">
+    <div>
+      <h3>{d.genotypesLabel}</h3>
+      <ul class="tags" data-variables="genotypes">
+        {MODEL_GENOTYPES.map((v) => <li>{genotypeLabel(v)}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h3>{d.clinicalLabel}</h3>
+      <ul class="tags" data-variables="clinical">
+        {MODEL_CLINICAL.map((v) => <li>{d.variables[v]}</li>)}
+      </ul>
+    </div>
+  </div>
+  <p class="note">{d.alcoholNote}</p>
+
+  <div class="performance">
+    {
+      OUTCOMES.map((o) => {
+        const m = METRICS[o];
+        const rows: [string, string][] = [
+          [d.aucApparent, n3(m.aucApparent)],
+          [d.aucCrossValidated, n3(m.aucCrossValidated)],
+          ...(m.aucBootstrapCorrected === null ? [] : [[d.aucBootstrapCorrected, n3(m.aucBootstrapCorrected)] as [string, string]]),
+          ...(m.brier === null ? [] : [[d.brier, n3(m.brier)] as [string, string]]),
+          [d.cutoff, n3(cutoff(o))],
+        ];
+        return (
+          <article class="perf card" data-outcome={o} data-performance={o}>
+            <h3>{fill(d.performanceTitle, { outcome: dict.outcome[o] })}</h3>
+            <dl>
+              {rows.map(([label, value]) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            {m.estimatedOnVersion && (
+              <p class="note" data-v21-note>
+                {d.v21Note}
+              </p>
+            )}
+          </article>
+        );
+      })
+    }
+  </div>
+</section>
+
+<section id={d.ids.bands} class="method-section" data-section="bands">
+  <h2>{d.bandsTitle}</h2>
+  <p>{d.bandsText}</p>
+  <ol class="band-strip" data-band-strip>
+    {
+      BANDS.map((b) => (
+        <li class={`band band-${b}`}>
+          <strong>{dict.calc.bands[b]}</strong>
+          <span>{d.bandRanges[b]}</span>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<section id={d.ids.genotype} class="method-section" data-section="genotype">
+  <h2>{d.genotypeTitle}</h2>
+  <GenotypeRiskBars locale={locale} data={genotypeRiskSorted()} caption={d.genotypeCaption} />
+</section>
+
+<section id={d.ids.hpv31} class="method-section" data-section="hpv31">
+  <p class="highlight" data-hpv31>
+    <Rich
+      text={fill(d.hpv31, {
+        or: formatNumber(locale, oddsRatio('nic2', 'HPV31'), 2),
+        percent: `${formatNumber(locale, hpv31.cin2, 1)}%`,
+      })}
+    />
+  </p>
+</section>
+
+<section id={d.ids.credits} class="method-section credits" data-section="credits">
+  <h2>{d.creditsTitle}</h2>
+  <p>{d.creditsResearch}</p>
+  <p class="credits-names">
+    <strong>{d.creditsAuthor}</strong><br />
+    {d.creditsAdvisor}<br />
+    {d.creditsCoadvisor}
+  </p>
+</section>
+
+<style>
+  .method-head h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 2.875rem);
+    font-weight: 700;
+  }
+
+  .subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .subnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    color: var(--ink-2);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .subnav a:hover {
+    color: var(--nic2);
+  }
+
+  .method-section {
+    padding: 2rem 0 0.5rem;
+    scroll-margin-top: 1rem;
+  }
+
+  .method-section h2 {
+    margin-top: 0;
+  }
+
+  .lead {
+    max-width: 50rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+    padding: 1.25rem;
+  }
+
+  .stat dd {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--outcome, var(--ink));
+  }
+
+  .stat dt {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step h3 {
+    margin: 0.25rem 0 0.5rem;
+  }
+
+  .step p {
+    margin: 0;
+    color: var(--ink-2);
+  }
+
+  .step-number {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--nic2);
+  }
+
+  .variables {
+    display: grid;
+    gap: 1rem 2rem;
+  }
+
+  .variables h3 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    font-size: 0.875rem;
+  }
+
+  .performance {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .perf {
+    border-top: 4px solid var(--outcome);
+  }
+
+  .perf h3 {
+    margin: 0 0 0.75rem;
+    color: var(--outcome);
+  }
+
+  .perf dl {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+  }
+
+  .perf dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .perf dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .perf .note {
+    margin: 0.75rem 0 0;
+  }
+
+  .band-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .band {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.9rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .band-low {
+    background: var(--band-low-bg);
+    color: var(--band-low-ink);
+  }
+
+  .band-intermediate {
+    background: var(--band-mid-bg);
+    color: var(--band-mid-ink);
+  }
+
+  .band-high {
+    background: var(--band-high-bg);
+    color: var(--band-high-ink);
+  }
+
+  .band-veryHigh {
+    background: var(--band-vhigh-bg);
+    color: var(--band-vhigh-ink);
+  }
+
+  .highlight {
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+    background: var(--nic2-soft);
+    color: var(--ink);
+  }
+
+  .credits p {
+    max-width: 50rem;
+  }
+
+  .credits-names {
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 720px) {
+    .variables,
+    .performance {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 479px) {
+    .band-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

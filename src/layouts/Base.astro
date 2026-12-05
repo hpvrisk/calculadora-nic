@@ -1,6 +1,13 @@
 ---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/source-serif-4/600.css';
+import '@fontsource/source-serif-4/700.css';
+import '../styles/tokens.css';
 import '../styles/global.css';
-import Rich from '../components/common/Rich.astro';
+import Disclaimer from '../components/common/Disclaimer.astro';
+import SiteHeader from '../components/common/SiteHeader.astro';
 import meta from '../generated/meta.json';
 import { t } from '../i18n/dictionary';
 import { fill } from '../i18n/format';
@@ -17,6 +24,10 @@ const fullTitle = title ? `${title} · ${d.meta.siteTitle}` : d.meta.siteTitle;
 const published = new Intl.DateTimeFormat(LOCALE_TAG[locale], { dateStyle: 'long', timeZone: 'America/Sao_Paulo' }).format(
   new Date(meta.builtAt),
 );
+// A calculadora mostra o aviso em versão compacta na aba Paciente; as demais telas, no rodapé.
+const footerDisclaimer = route.page !== 'calculator';
+// Endereço antigo da escolha de desfecho: redireciona para a tela inicial no mesmo idioma.
+const redirectTo = route.page === 'diagnostic' ? href({ page: 'top' }) : undefined;
 ---
 
 <!doctype html>
@@ -26,31 +37,27 @@ const published = new Intl.DateTimeFormat(LOCALE_TAG[locale], { dateStyle: 'long
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={d.meta.siteDescription} />
-    <link rel="alternate" hreflang={LOCALE_TAG[otherLocale]} href={href(route, otherLocale)} />
+    {
+      redirectTo ? (
+        <>
+          <meta http-equiv="refresh" content={`0; url=${redirectTo}`} data-redirect />
+          <link rel="canonical" href={redirectTo} />
+          <meta name="robots" content="noindex" />
+        </>
+      ) : (
+        <link rel="alternate" hreflang={LOCALE_TAG[otherLocale]} href={href(route, otherLocale)} />
+      )
+    }
     <link rel="icon" href={withBase(base, 'favicon.svg')} type="image/svg+xml" />
   </head>
   <body>
     <a class="skip-link" href="#conteudo">{d.nav.skipToContent}</a>
-    <header class="site-header">
-      <div class="container header-row">
-        <a class="brand" href={href({ page: 'top' })}>{d.meta.siteTitle}</a>
-        <a
-          class="lang-switch"
-          href={href(route, otherLocale)}
-          hreflang={LOCALE_TAG[otherLocale]}
-          lang={LOCALE_TAG[otherLocale]}
-          aria-label={d.nav.switchToLabel}
-          data-lang-switch
-        >
-          {d.nav.switchTo}
-        </a>
-      </div>
-    </header>
+    <SiteHeader locale={locale} route={route} />
 
     <main id="conteudo" class="container">
       {
         back && (
-          <a class="back-link" href={href(back)} data-back>
+          <a class="button back-link" href={href(back)} data-back>
             {d.nav.back}
           </a>
         )
@@ -60,11 +67,54 @@ const published = new Intl.DateTimeFormat(LOCALE_TAG[locale], { dateStyle: 'long
 
     <footer class="site-footer">
       <div class="container">
-        <p class="disclaimer" data-disclaimer><Rich text={d.disclaimer} /></p>
-        <p class="footer-meta">
-          {fill(d.footer.version, { version: meta.pipelineVersion })} · {fill(d.footer.published, { date: published })}
-        </p>
+        {footerDisclaimer && <Disclaimer locale={locale} />}
+        <div class="footer-row">
+          <p class="footer-cite" id={d.footer.citeId} data-citation>
+            <strong>{d.footer.cite}:</strong>{' '}{d.footer.citation}
+          </p>
+          <p class="footer-meta" data-version>
+            {fill(d.footer.version, { version: meta.pipelineVersion })} · {fill(d.footer.published, { date: published })}
+          </p>
+        </div>
       </div>
     </footer>
   </body>
 </html>
+
+<style>
+  .site-footer {
+    padding: 2rem 0 2.5rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-3);
+    font-size: 0.875rem;
+  }
+
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 1.25rem;
+  }
+
+  .footer-row p {
+    margin: 0;
+  }
+
+  .footer-cite {
+    max-width: 44rem;
+  }
+
+  .footer-cite strong {
+    color: var(--ink-2);
+  }
+
+  .site-footer :global(.disclaimer) + .footer-row {
+    margin-top: 1.25rem;
+  }
+
+  .site-footer > .container > .footer-row:first-child {
+    margin-top: 0;
+  }
+</style>

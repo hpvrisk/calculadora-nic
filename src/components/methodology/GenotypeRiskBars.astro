@@ -1,0 +1,162 @@
+---
+// Barras horizontais duplas (NIC2+ e NIC3+) do risco observado por genótipo, em HTML/CSS gerado
+// no build, sem biblioteca de gráficos nem JavaScript. Cada barra tem um rótulo acessível.
+import type { GenotypeRisk } from '../../content/methodology';
+import { t } from '../../i18n/dictionary';
+import { fill, formatNumber } from '../../i18n/format';
+import type { Locale } from '../../i18n/routes';
+import type { Outcome } from '../../lib/model-types';
+
+type Props = { locale: Locale; data: readonly GenotypeRisk[]; caption: string; id?: string };
+const { locale, data, caption, id } = Astro.props;
+const d = t(locale);
+const series: { outcome: Outcome; key: 'cin2' | 'cin3' }[] = [
+  { outcome: 'nic2', key: 'cin2' },
+  { outcome: 'nic3', key: 'cin3' },
+];
+const percent = (v: number) => `${formatNumber(locale, v, 1)}%`;
+---
+
+<figure class="genotype-bars" id={id} data-genotype-bars>
+  <ul class="legend" aria-hidden="true">
+    {
+      series.map((s) => (
+        <li>
+          <span class={`swatch swatch-${s.outcome}`} />
+          {d.outcome[s.outcome]}
+        </li>
+      ))
+    }
+  </ul>
+  <ol class="rows">
+    {
+      data.map((row) => (
+        <li class="row" data-genotype={row.genotype}>
+          <span class="genotype">{row.genotype}</span>
+          <div class="bars">
+            {series.map((s) => {
+              const value = percent(row[s.key]);
+              return (
+                <div
+                  class={`bar-line bar-${s.outcome}`}
+                  role="img"
+                  aria-label={fill(d.methodology.barLabel, {
+                    genotype: row.genotype,
+                    outcome: d.outcome[s.outcome],
+                    value,
+                  })}
+                  data-bar={s.outcome}
+                >
+                  <span class="bar" style={`width: ${row[s.key]}%`} />
+                  <span class="value" aria-hidden="true">
+                    {value}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .genotype-bars {
+    margin: 0;
+  }
+
+  .legend {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .swatch {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 3px;
+  }
+
+  .swatch-nic2,
+  .bar-nic2 .bar {
+    background: var(--nic2);
+  }
+
+  .swatch-nic3,
+  .bar-nic3 .bar {
+    background: var(--nic3-bar);
+  }
+
+  .rows {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .genotype {
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  .bars {
+    display: grid;
+    gap: 4px;
+  }
+
+  .bar-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    /* A largura da barra é % da área sem o padding: o rótulo do valor sempre cabe ao lado. */
+    padding-right: 3.5rem;
+  }
+
+  .bar {
+    display: block;
+    flex: none;
+    height: 0.9rem;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .value {
+    flex: none;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 479px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+  }
+</style>

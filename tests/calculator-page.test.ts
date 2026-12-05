@@ -1,4 +1,4 @@
-// Tela da calculadora renderizada pelo Astro (Container API): abas do app de referência,
+// Tela da calculadora renderizada pelo Astro (Container API): abas no idioma ativo,
 // figuras do desfecho, aba Sobre e troca de abas sem perder os dados.
 import { getContainerRenderer } from '@astrojs/preact/container-renderer';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
@@ -28,21 +28,21 @@ describe('abas da calculadora', () => {
   it('abertura da calculadora NIC3+: as 6 abas na ordem do app, com Paciente selecionada', async () => {
     const root = await renderPage('nic3');
     expect(tabs(root).map((t) => t.textContent!.trim())).toEqual([
-      '🩺 Paciente / Patient',
-      '📋 Tabela de Risco HPV / HPV Risk Table',
-      '📈 Nomograma / Nomogram',
-      '📊 Calibração / Calibration',
-      '📉 Curva de Decisão / Decision Curve',
-      'ℹ️ Sobre / About',
+      'Paciente',
+      'Tabela de Risco HPV',
+      'Nomograma',
+      'Calibração',
+      'Curva de Decisão',
+      'Sobre',
     ]);
     expect(tabs(root)[0]!.getAttribute('aria-selected')).toBe('true');
     expect(visiblePanels(root)).toEqual(['painel-paciente']);
   });
 
-  it('os títulos das abas são os mesmos em inglês', async () => {
-    const pt = tabs(await renderPage('nic2', 'pt')).map((t) => t.textContent);
-    const en = tabs(await renderPage('nic2', 'en')).map((t) => t.textContent);
-    expect(en).toEqual(pt);
+  it('abas em inglês: "HPV Risk Table" e nenhum título com emoji', async () => {
+    const en = tabs(await renderPage('nic2', 'en')).map((t) => t.textContent!.trim());
+    expect(en[1]).toBe('HPV Risk Table');
+    expect(en.filter((title) => /\p{Extended_Pictographic}/u.test(title))).toEqual([]);
   });
 
   it('troca de aba mantém os dados: o formulário só é escondido, nunca removido', async () => {
@@ -121,6 +121,45 @@ describe('abas da calculadora', () => {
       'Nomograma',
       'Calibração',
       'Análise da Curva de Decisão',
+    ]);
+  });
+});
+
+describe('cabeçalho da calculadora', () => {
+  const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+  it('título "Risco de NIC2+" e seletor NIC2+ | NIC3+ com o desfecho ativo marcado', async () => {
+    const root = await renderPage('nic2');
+    expect(root.querySelector('h1')!.textContent!.trim()).toBe('Risco de NIC2+');
+    const links = [...root.querySelectorAll('[data-outcome-switch] a')];
+    expect(links.map((a) => a.textContent!.trim())).toEqual(['NIC2+', 'NIC3+']);
+    expect(links[0]!.getAttribute('aria-current')).toBe('page');
+    expect(links[1]!.hasAttribute('aria-current')).toBe(false);
+    expect(root.querySelector('[data-outcome]')!.getAttribute('data-outcome')).toBe('nic2');
+  });
+
+  it('em inglês o seletor leva à calculadora CIN3+ em inglês', async () => {
+    const root = await renderPage('nic2', 'en');
+    const nic3 = root.querySelector('[data-switch="nic3"]')!;
+    expect(nic3.textContent!.trim()).toBe('CIN3+');
+    expect(nic3.getAttribute('href')).toBe(`${BASE}en/calculator/nic3/`);
+  });
+
+  it('sem emoji no título', async () => {
+    const title = (await renderPage('nic3')).querySelector('h1')!.textContent!;
+    expect(title).not.toMatch(/\p{Extended_Pictographic}/u);
+  });
+});
+
+describe('aviso legal na aba Paciente', () => {
+  it('versão compacta, com os negritos do app', async () => {
+    const panel = (await renderPage('nic3')).querySelector('#painel-paciente')!;
+    const box = panel.querySelector('[data-disclaimer]')!;
+    expect(box.classList.contains('is-compact')).toBe(true);
+    expect([...box.querySelectorAll('strong')].map((s) => s.textContent)).toEqual([
+      'Aviso legal:',
+      'não substitui a avaliação médica',
+      'não constituindo diagnóstico',
     ]);
   });
 });
