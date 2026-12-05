@@ -46,7 +46,7 @@ publicação do site, mas o arquivo já estaria no histórico público.
 
 O site reproduz o app de referência publicado no Hugging Face
 (<https://huggingface.co/spaces/PatriciaPedroso/cervical-neoplasia-risk-calculator>), versão 2.3 do
-pipeline. Ele só lê os arquivos de `pipeline-data/`, sempre com sufixo `_NIC2` ou `_NIC3`.
+pipeline. O NIC2+ usa os modelos v2.3; o NIC3+ ainda não foi retreinado e usa os modelos v2.1. Ele só lê os arquivos de `pipeline-data/`, sempre com sufixo `_NIC2` ou `_NIC3`.
 
 ### Arquivos permitidos
 
@@ -63,7 +63,7 @@ Qualquer outro arquivo é rejeitado, inclusive CSV de curvas, relatórios de val
 | Arquivos | Origem |
 |---|---|
 | os 4 CSV e as 4 PNG `_NIC2` | Space do Hugging Face, commit `73f6d7a1d7de36a09ecb7f9007de054e9591e40b`, mesmo nome |
-| os 4 CSV e as 4 PNG `_NIC3` | enviados pela equipe do pipeline (o Space não tem o NIC3+ correto; ver abaixo) |
+| os 4 CSV e as 4 PNG `_NIC3` | pipeline local v2.1, pasta `nomograma_calc_nic3_DCA_v2/nomograma_calc_nic3_DCA_v2/deploy_NIC3/`, mesmo nome (o Space não tem o NIC3+ correto; ver abaixo) |
 
 SHA-256 dos arquivos `_NIC2` nesse commit:
 
@@ -78,6 +78,24 @@ a5f36930ff7820c57c4c0500dbc99a354581a698e8a8b864c4d5db97e310923a  Modelo_Parcial
 c6bbcbb6cd0120df6c763dd4ff74f5a447ba480c5e37154829f62180c7d92f98  Decision_Curve_NIC2.png
 ```
 
+SHA-256 dos arquivos `_NIC3` (v2.1):
+
+```
+dd91a95dca7c9448a17e97864f2b94ce6a94971d9ddd101f827fa2dc1f8c077b  Modelo_B_coeficientes_NIC3.csv
+d2ec29a6fbc5bc50d5f3d3ea64b12fe36f1710064ebe746d96ecfed517d5f1a1  Modelo_B_cutoff_NIC3.csv
+02c7cdeb9a29e99d5cf679ed53906229ea3217722e8296c3946da1506baeb421  Modelo_Parcial_coeficientes_NIC3.csv
+2fd766fe1ce48c3484439c236df8355228c1e4625a8af238af8689a7a4c37cf6  Modelo_Parcial_cutoff_NIC3.csv
+185ea4e76196192fa62a29176c71238155348ce56c20bd6a787b597e5d94370e  Tabela_Risco_HPV_NIC3.png
+e852b71df9f0b567e0fe06f86998cc5945b5af466300f1715712e1b4f93e9468  Nomograma_Modelo_B_NIC3.png
+a13ee87ae41279e7ad284f4fd05e00c8481e8f18563660a2cd28828f3c0ffb76  Curva_Calibracao_NIC3.png
+0c11b39be2be69da85da811a98fbcc44de1839a62bcc64434cb430a5637b1098  Decision_Curve_NIC3.png
+```
+
+Os modelos NIC3+ v2.1 ainda têm a variável álcool (`Etilismo_bin`), que o formulário v2.3 não
+pergunta. Como no app de referência, ela entra no cálculo com valor 0 (sem consumo de álcool):
+veja `LEGACY_VARIABLES` em `src/lib/model-types.ts`. Quando o NIC3+ for retreinado sem álcool,
+basta trocar os arquivos. `VERSION` continua `2.3`, a versão mostrada pelo app nas duas calculadoras.
+
 ### Erros do Space que o site não copia
 
 No commit acima, o `app.py` do Space não carrega os arquivos certos:
@@ -89,8 +107,8 @@ No commit acima, o `app.py` do Space não carrega os arquivos certos:
 3. **Figuras**: as abas NIC2+ mostram as figuras v2.1 (sem sufixo) e as abas NIC3+ mostram as do NIC2+ v2.3.
 
 Por isso o site usa só os arquivos com sufixo, e o builder (`npm run data`) falha se um modelo
-tiver `Etilismo_bin`, se faltar um cutoff ou uma figura, ou se coeficientes, cutoff ou figura do
-NIC3+ forem iguais aos do NIC2+.
+tiver uma variável desconhecida, se faltar um cutoff ou uma figura, ou se coeficientes, cutoff ou
+figura do NIC3+ forem iguais aos do NIC2+.
 
 ### Comandos
 
@@ -112,7 +130,8 @@ done
 sha256sum "$DEST"/*_NIC2.*
 ```
 
-NIC3+: copie para `pipeline-data/`, um por um, os mesmos 8 nomes com `_NIC3` recebidos da equipe do pipeline.
+NIC3+: copie para `pipeline-data/`, um por um, os mesmos 8 nomes com `_NIC3`, da pasta `deploy_NIC3/`
+do pipeline NIC3+ (ou dos arquivos de um retreino).
 
 Depois:
 

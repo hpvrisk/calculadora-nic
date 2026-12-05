@@ -1,6 +1,5 @@
-// Monta numa pasta um pipeline-data completo para testes: o NIC2+ v2.3 real de pipeline-data/
-// e um NIC3+ sintético, derivado do NIC2+ mas com valores e figuras diferentes.
-// Serve enquanto os arquivos NIC3+ v2.3 não chegam e para testar as guardas do builder.
+// Monta numa pasta um pipeline-data completo para testes, copiado de pipeline-data/. Se faltar
+// algum arquivo NIC3+, cria um sintético, derivado do NIC2+ com valores e figuras diferentes.
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FIGURES } from '../../src/lib/model-types.ts';

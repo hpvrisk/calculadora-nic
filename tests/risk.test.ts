@@ -28,7 +28,7 @@ function patient(changes: Partial<Omit<PatientInput, 'extended' | 'partial'>> & 
 const pct = (outcome: Outcome, input: PatientInput) =>
   roundPercent(calculateRisk(MODELS, outcome, input).probability * 100);
 
-// NIC2+: modelos v2.3 reais. NIC3+: sintético até os arquivos v2.3 chegarem (tests/fixtures/models.json).
+// Modelos de tests/fixtures/models.json: NIC2+ v2.3 e NIC3+ v2.1 (com álcool, calculado como 0).
 describe('seleção do modelo e probabilidade (spec risk-calculation)', () => {
   it('caso basal no NIC2+ Estendido: 4,2%', () => {
     expect(pct('nic2', patient())).toBe(4.2);
@@ -40,7 +40,19 @@ describe('seleção do modelo e probabilidade (spec risk-calculation)', () => {
     expect([pct('nic2', ext), pct('nic2', par)]).toEqual([76.5, 74.5]);
   });
 
-  it.todo('HPV16 + HSIL no NIC3+ Estendido e Parcial: valores dos casos de referência NIC3+ v2.3');
+  it('HPV16 + HSIL: 69,9% no NIC3+ Estendido e 67,5% no NIC3+ Parcial (álcool = Não)', () => {
+    const ext = patient({ cytology: 'HSIL', extended: { HPV16: true } });
+    const par = patient({ cytology: 'HSIL', mode: 'partial', partial: { HPV16: true } });
+    expect([pct('nic3', ext), pct('nic3', par)]).toEqual([69.9, 67.5]);
+  });
+
+  it('nos modelos NIC3+ com álcool, a variável entra como 0 (sem consumo)', () => {
+    const model = MODELS.nic3.extended;
+    expect(model.coefficients['Etilismo_bin']).toBeDefined();
+    const result = calculateRisk(MODELS, 'nic3', patient());
+    const lp = model.intercept + model.coefficients['Idade']! * 35 + model.coefficients['Paridade_num']! * 1;
+    expect(result.linearPredictor).toBeCloseTo(lp, 12);
+  });
 
   it('somente "Outros HPVs" no modo Parcial do NIC2+: 14,0%', () => {
     expect(pct('nic2', patient({ mode: 'partial', partial: { OTHERS: true } }))).toBe(14.0);
@@ -105,6 +117,7 @@ describe('codificação das entradas', () => {
 
   it('gera exatamente as variáveis de cada modelo, sem álcool', () => {
     expect(Object.keys(encodeVariables(patient())).sort()).toEqual(Object.keys(MODELS.nic2.extended.coefficients).sort());
+    expect(MODELS.nic2.extended.coefficients).not.toHaveProperty('Etilismo_bin');
     expect(Object.keys(encodeVariables(patient({ mode: 'partial' }))).sort()).toEqual(
       Object.keys(MODELS.nic2.partial.coefficients).sort(),
     );

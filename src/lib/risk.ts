@@ -1,6 +1,6 @@
 // Núcleo de cálculo do risco. Reproduz a lógica de calcular_risco do app.py v2.3 do app de referência.
 // Não conhece idioma nem interface: recebe valores neutros e devolve códigos.
-import type { LogisticModel, Mode, ModelSet, Outcome } from './model-types.ts';
+import { LEGACY_VARIABLES, type LogisticModel, type Mode, type ModelSet, type Outcome } from './model-types.ts';
 
 /** As 6 opções de citologia do app v2.3, na ordem do menu. */
 export const CYTOLOGY_OPTIONS = ['NEGATIVE', 'ASC-US', 'LSIL', 'ASC-H', 'HSIL', 'AGC'] as const;
@@ -86,7 +86,9 @@ export function linearPredictor(model: LogisticModel, variables: Record<string, 
 
 export function calculateRisk(models: ModelSet, outcome: Outcome, input: PatientInput): RiskResult {
   const model = models[outcome][input.mode];
-  const lp = linearPredictor(model, encodeVariables(input));
+  // Variáveis antigas que o formulário não pergunta (álcool nos modelos NIC3+ v2.1) entram com o
+  // valor fixo de LEGACY_VARIABLES, como no montar_lp do app de referência.
+  const lp = linearPredictor(model, { ...LEGACY_VARIABLES, ...encodeVariables(input) });
   const probability = 1 / (1 + Math.exp(-lp));
   return {
     outcome,

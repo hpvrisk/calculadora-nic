@@ -7,7 +7,7 @@ import { t } from '../src/i18n/dictionary.ts';
 import type { Locale } from '../src/i18n/routes.ts';
 import type { ModelSet, Outcome } from '../src/lib/model-types.ts';
 
-// NIC2+: modelos v2.3 reais; NIC3+: sintético até os arquivos v2.3 chegarem (tests/fixtures/models.json).
+// Modelos de tests/fixtures/models.json: NIC2+ v2.3 e NIC3+ v2.1.
 function props(locale: Locale = 'pt', outcome: Outcome = 'nic2'): CalculatorProps {
   const d = t(locale);
   return { locale, outcome, models: models as ModelSet, dict: d.calc, outcomeLabel: d.outcome[outcome] };
