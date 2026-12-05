@@ -38,10 +38,25 @@ describe('checkPaths', () => {
     expect(checkPaths(paths)).toEqual(paths.map((path) => ({ path, reason: 'not-allowed' })));
   });
 
-  it('aceita as 4 figuras de cada desfecho (figura permitida) e VERSION', () => {
+  it('aceita as 4 figuras de cada desfecho em cada idioma (figura permitida) e VERSION', () => {
     const figs = ['Tabela_Risco_HPV', 'Nomograma_Modelo_B', 'Curva_Calibracao', 'Decision_Curve'];
-    const paths = ['NIC2', 'NIC3'].flatMap((d) => figs.map((f) => `pipeline-data/${f}_${d}.png`));
+    const paths = ['NIC2', 'NIC3'].flatMap((d) =>
+      figs.flatMap((f) => ['pt', 'en'].map((lang) => `pipeline-data/${f}_${d}_${lang}.png`)),
+    );
+    expect(paths).toHaveLength(16);
+    expect(paths).toContain('pipeline-data/Nomograma_Modelo_B_NIC3_en.png');
     expect(checkPaths([...paths, 'pipeline-data/VERSION'])).toEqual([]);
+  });
+
+  it('rejeita figuras sem idioma (figura sem idioma)', () => {
+    const paths = ['pipeline-data/Nomograma_Modelo_B_NIC3.png', 'pipeline-data/Curva_Calibracao_NIC2.png'];
+    expect(checkPaths(paths)).toEqual(paths.map((path) => ({ path, reason: 'not-allowed' })));
+  });
+
+  it('rejeita figuras com idioma desconhecido', () => {
+    expect(checkPaths(['pipeline-data/Decision_Curve_NIC2_es.png'])).toEqual([
+      { path: 'pipeline-data/Decision_Curve_NIC2_es.png', reason: 'not-allowed' },
+    ]);
   });
 
   it('rejeita figuras fora da lista, como as sem sufixo do app de referência', () => {

@@ -75,9 +75,28 @@ describe('abas da calculadora', () => {
     for (const fig of ['Tabela_Risco_HPV', 'Nomograma_Modelo_B', 'Curva_Calibracao', 'Decision_Curve']) {
       const panel = root.querySelector(`[data-figure="${fig}"]`)!;
       expect(panel.querySelectorAll('img')).toHaveLength(1);
-      expect(panel.querySelector('img')!.getAttribute('src')).toContain(`${fig}_NIC2`);
+      expect(panel.querySelector('img')!.getAttribute('src')).toContain(`${fig}_NIC2_pt`);
       expect(panel.querySelector('figcaption')).toBeNull();
-      expect(panel.querySelector('[data-figure-original]')!.getAttribute('href')).toMatch(new RegExp(`${fig}_NIC2.*\\.png`));
+      expect(panel.querySelector('[data-figure-original]')!.getAttribute('href')).toMatch(new RegExp(`${fig}_NIC2_pt.*\\.png`));
+    }
+  });
+
+  it('as figuras e o link de tamanho original seguem o idioma ativo', async () => {
+    const figs = ['Tabela_Risco_HPV', 'Nomograma_Modelo_B', 'Curva_Calibracao', 'Decision_Curve'];
+    for (const outcome of ['nic2', 'nic3'] as const) {
+      const suffix = outcome === 'nic2' ? 'NIC2' : 'NIC3';
+      for (const locale of ['pt', 'en'] as const) {
+        const root = await renderPage(outcome, locale);
+        const other = locale === 'pt' ? 'en' : 'pt';
+        for (const fig of figs) {
+          const panel = root.querySelector(`[data-figure="${fig}"]`)!;
+          const src = panel.querySelector('img')!.getAttribute('src')!;
+          const href = panel.querySelector('[data-figure-original]')!.getAttribute('href')!;
+          expect(src).toContain(`${fig}_${suffix}_${locale}`);
+          expect(href).toMatch(new RegExp(`${fig}_${suffix}_${locale}.*\\.png`));
+          expect(src + href).not.toContain(`_${other}.`);
+        }
+      }
     }
   });
 

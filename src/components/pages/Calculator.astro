@@ -11,7 +11,7 @@ import { t } from '../../i18n/dictionary';
 import { fill } from '../../i18n/format';
 import type { Locale } from '../../i18n/routes';
 import { TAB_IDS, TAB_TITLES, TABS } from '../../i18n/tabs';
-import { FIGURES, OUTCOME_SUFFIX, type Figure, type ModelSet, type Outcome } from '../../lib/model-types';
+import { FIGURES, figureFileName, OUTCOME_SUFFIX, type Figure, type ModelSet, type Outcome } from '../../lib/model-types';
 import '../calculator/calculator.css';
 
 type Props = { locale: Locale; outcome: Outcome };
@@ -21,10 +21,12 @@ const label = d.outcome[outcome];
 const HEADER_ICON: Record<Outcome, string> = { nic2: '🔵', nic3: '🟣' };
 
 // Figuras copiadas de pipeline-data/ pelo npm run data, já verificadas pelo builder.
+// Cada figura tem uma versão por idioma; a página usa a do idioma ativo.
 const files = import.meta.glob<{ default: ImageMetadata }>('../../generated/figures/*.png', { eager: true });
 const figure = (fig: Figure): ImageMetadata => {
-  const entry = files[`../../generated/figures/${fig}_${OUTCOME_SUFFIX[outcome]}.png`];
-  if (!entry) throw new Error(`figura ${fig} do ${outcome} ausente em src/generated/figures`);
+  const name = figureFileName(fig, OUTCOME_SUFFIX[outcome], locale);
+  const entry = files[`../../generated/figures/${name}`];
+  if (!entry) throw new Error(`figura ${name} ausente em src/generated/figures`);
   return entry.default;
 };
 const panelId = (key: string) => `painel-${TAB_IDS[key as keyof typeof TAB_IDS]}`;

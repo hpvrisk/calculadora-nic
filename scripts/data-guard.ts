@@ -5,7 +5,8 @@ export const PIPELINE_DIR = 'pipeline-data';
 
 /**
  * Arquivos aceitos em pipeline-data/. Qualquer outro nome é rejeitado.
- * Por desfecho: coeficientes e cutoffs dos dois modelos e as 4 figuras do app de referência v2.3.
+ * Por desfecho: coeficientes e cutoffs dos dois modelos e as 4 figuras das abas, cada uma
+ * em português e em inglês (sufixo _pt/_en), derivadas do pipeline com o texto no idioma.
  */
 export const ALLOWED_PIPELINE_FILES: readonly string[] = [
   'VERSION',
@@ -14,10 +15,9 @@ export const ALLOWED_PIPELINE_FILES: readonly string[] = [
     `Modelo_B_cutoff_${d}.csv`,
     `Modelo_Parcial_coeficientes_${d}.csv`,
     `Modelo_Parcial_cutoff_${d}.csv`,
-    `Tabela_Risco_HPV_${d}.png`,
-    `Nomograma_Modelo_B_${d}.png`,
-    `Curva_Calibracao_${d}.png`,
-    `Decision_Curve_${d}.png`,
+    ...(['Tabela_Risco_HPV', 'Nomograma_Modelo_B', 'Curva_Calibracao', 'Decision_Curve'] as const).flatMap((f) =>
+      (['pt', 'en'] as const).map((lang) => `${f}_${d}_${lang}.png`),
+    ),
   ]),
 ];
 
