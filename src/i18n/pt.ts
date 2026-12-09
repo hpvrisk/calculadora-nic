@@ -28,24 +28,13 @@ export const pt = {
   top: {
     eyebrow: 'Ferramenta de apoio à decisão clínica',
     title: 'Calculadora de Risco de Câncer do Colo do Útero',
-    subtitle:
-      'Estimativa do risco de NIC2+ e NIC3+ em mulheres atendidas em ambulatório de colposcopia, a partir da genotipagem estendida do HPV e de variáveis clínicas.',
-    cohortLabel: 'Coorte de desenvolvimento',
-    cohortValue: '{period} · {n} mulheres',
-    versionLabel: 'Versão dos modelos',
-    versionValue: 'Pipeline v{version} · {date}',
     chooseTitle: 'Escolha o desfecho que deseja estimar',
-    tag: {
-      nic2: 'Desfecho principal',
-      nic3: 'Maior especificidade',
-    },
     definition: {
       nic2: 'Lesão intraepitelial de alto grau — NIC2, NIC2/3, NIC3, AIS, adenocarcinoma invasor ou carcinoma invasor — no resultado consolidado de biópsia e EZT.',
       nic3: 'Lesão de alto grau — NIC2/3, NIC3, AIS, adenocarcinoma invasor ou carcinoma invasor — no resultado consolidado. NIC2 isolado não conta como NIC3+.',
     },
-    aucLabel: 'AUC (validação cruzada)',
+    aucLabel: 'AUC aparente',
     prevalenceLabel: 'Prevalência na coorte',
-    v21Note: 'AUC estimada no modelo v2.1, que incluía a variável álcool; o modelo publicado foi reajustado sem ela.',
     open: 'Abrir calculadora {outcome}',
     recurrenceTitle: 'Risco de persistência/recidiva pós-tratamento',
     recurrenceStatus: 'Em desenvolvimento',
@@ -74,7 +63,6 @@ export const pt = {
       model: 'modelo-final',
       bands: 'faixas',
       genotype: 'risco-por-genotipo',
-      hpv31: 'destaque-hpv31',
       credits: 'creditos',
     },
     nav: {
@@ -84,37 +72,50 @@ export const pt = {
       genotype: 'Risco por genótipo',
     },
     designText:
-      'Estudo transversal retrospectivo com mulheres submetidas a colposcopia em serviço de referência, no período {period}. Desenvolvimento e validação interna relatados segundo TRIPOD+AI (2024); delineamento observacional segundo STROBE.',
+      'Estudo transversal retrospectivo com mulheres submetidas a colposcopia em serviço de referência, de {start} a {end}. Desenvolvimento e validação interna relatados segundo TRIPOD+AI (2024); delineamento observacional segundo STROBE.',
     statCohort: 'mulheres na coorte',
     statCases: 'casos de {outcome} ({prevalence})',
-    statPredictors: 'preditores candidatos',
     stepsTitle: 'Etapas',
     steps: {
       population: {
         title: 'População e período',
-        text: 'Mulheres atendidas no ambulatório de colposcopia de referência, no período {period}.',
-      },
-      reference: {
-        title: 'Desfecho de referência',
-        text: 'Resultado consolidado: diagnóstico final da equipe a partir dos laudos de biópsia e EZT. Sem biópsia nem EZT: benigno.',
+        text: 'Estudo transversal retrospectivo com {cohort} mulheres atendidas no ambulatório de colposcopia de referência, de {start} a {end} (dados do REDCap).',
       },
       genotyping: {
         title: 'Genotipagem estendida',
-        text: 'BD Onclarity, com canais individuais e grupos para os HPV de alto risco.',
+        text: 'BD Onclarity: 9 resultados, sendo 6 genótipos individuais (HPV16, 18, 31, 45, 51 e 52) e 3 grupos (33/58, 35/39/68 e 56/59/66).',
+      },
+      clinical: {
+        title: 'Dados clínicos',
+        text: 'Variáveis candidatas: citologia de rastreamento (alto risco: ASC-H, HSIL, AGC-H, AIS ou carcinoma), idade, paridade, menopausa, tabagismo, etilismo e uso de método contraceptivo.',
+      },
+      reference: {
+        title: 'Diagnóstico de referência',
+        text: 'Resultado consolidado: diagnóstico final a partir dos laudos de biópsia e EZT. Mulheres com colposcopia sem alterações não tiveram indicação desses procedimentos, e o diagnóstico foi considerado negativo para lesão.',
+      },
+      outcomeNic2: {
+        title: 'Desfecho NIC2+',
+        text: 'NIC2 ou lesão mais grave: NIC2, NIC2/3, NIC3, AIS, carcinoma e adenocarcinoma invasores. Achados benignos e NIC1 são negativos. Limiar usual de tratamento. {casesNic2} casos ({prevalenceNic2}).',
+      },
+      outcomeNic3: {
+        title: 'Desfecho NIC3+',
+        text: 'NIC2/3 ou lesão mais grave: NIC2/3, NIC3, AIS, carcinoma e adenocarcinoma invasores. Achados benignos, NIC1 e NIC2 isolado são negativos, já que parte das lesões NIC2 regride. {casesNic3} casos ({prevalenceNic3}).',
       },
       modelling: {
         title: 'Modelagem',
-        text: 'Regressão logística multivariável a partir de {n} preditores candidatos, com seleção do Modelo B.',
+        text: 'Regressão logística univariada com {n} variáveis candidatas e multivariada com as variáveis clínicas selecionadas e os 9 resultados de HPV em bloco. O etilismo não foi significativo na análise multivariada e foi retirado. Entre três modelos comparados, foi escolhido o Modelo B (maior AUC; 15 preditores).',
       },
       validation: {
         title: 'Validação interna',
-        text: 'Discriminação (AUC), validação cruzada e calibração com reamostragem bootstrap.',
+        text: 'Discriminação (AUC) e calibração (Brier, intercepto e inclinação), com correção do otimismo por bootstrap (1.000 reamostragens) e validação cruzada estratificada 5-fold.',
       },
       utility: {
-        title: 'Utilidade clínica',
-        text: 'Curva de decisão (DCA), nomograma com faixas de risco e esta calculadora.',
+        title: 'Utilidade clínica e aplicação',
+        text: 'Curva de decisão (DCA) para estimar o benefício líquido do modelo; nomograma com faixas de risco baixo e alto (corte de Youden) e esta calculadora para a estimativa individual.',
       },
     },
+    stepsLegend:
+      'NIC: neoplasia intraepitelial cervical · AIS: adenocarcinoma in situ · EZT: exérese da zona de transformação.',
     modelTitle: 'Modelo final (Modelo B)',
     genotypesLabel: 'Genótipos de HPV',
     clinicalLabel: 'Variáveis clínicas',
@@ -126,16 +127,8 @@ export const pt = {
       Nao_utiliza_contraceptivo: 'Uso de contraceptivo',
       Menopausa: 'Menopausa',
     },
-    alcoholNote:
-      'O modelo NIC3+ ainda é o da versão 2.1 e inclui a variável álcool, que o formulário não pergunta: ela entra no cálculo como ausente, como no app de referência.',
     performanceTitle: 'Desempenho — {outcome}',
     aucApparent: 'AUC aparente',
-    aucCrossValidated: 'AUC validação cruzada',
-    aucBootstrapCorrected: 'AUC corrigida (bootstrap)',
-    brier: 'Brier',
-    cutoff: 'Ponto de corte (Youden)',
-    v21Note:
-      'AUC estimadas no modelo v2.1, que incluía a variável álcool; o modelo publicado (v2.3) foi reajustado sem ela. O ponto de corte é o do modelo publicado.',
     bandsTitle: 'Faixas de risco',
     bandsText:
       'Faixas de leitura usadas na barra do resultado. Não fazem parte do modelo: a classificação do modelo é feita pelo ponto de corte de Youden.',
@@ -149,8 +142,6 @@ export const pt = {
     genotypeCaption:
       'Proporção de NIC2+ e NIC3+ entre mulheres positivas para cada genótipo. Coinfecções contam em mais de uma linha.',
     barLabel: '{genotype}: {outcome} em {value} das positivas',
-    hpv31:
-      '**Destaque — HPV31:** OR ajustado ≈ {or}, próximo ao do HPV18, e {percent} de NIC2+ entre as positivas. O achado apoia priorizar o HPV31 além do paradigma clássico HPV16/18.',
     creditsTitle: 'Créditos',
     creditsResearch:
       'Pesquisa de doutorado — Genotipagem estendida para HPV de alto risco e caracterização clínica entre mulheres submetidas a colposcopia em serviço de referência.',

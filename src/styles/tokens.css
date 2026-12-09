@@ -5,7 +5,7 @@
  */
 :root {
   /* Superfícies e texto */
-  --bg: #f5f7f7;
+  --bg: #f7f9f9;
   --surface: #ffffff;
   --surface-2: #eef2f2;
   --border: #dce4e3;
@@ -14,16 +14,15 @@
   --ink-2: #3d5755;
   --ink-3: #4f6866;
   --on-ink: #ffffff;
-  --on-ink-2: #c9d9d7;
 
-  /* Desfechos: NIC2+ sempre verde-petróleo, NIC3+ sempre vinho */
-  --nic2: #1f5f5b;
-  --nic2-strong: #174845;
-  --nic2-soft: #e4f0ef;
-  --nic3: #7a2e52;
-  --nic3-strong: #5e2340;
-  --nic3-soft: #f5e7ee;
-  --nic3-bar: #d9a3bc;
+  /* Desfechos (cores padronizadas do hospital): NIC2+ sempre azul, NIC3+ sempre carmim. O tom
+     forte é usado no hover e, no NIC3+, em texto pequeno sobre fundo colorido. */
+  --nic2: #2c62bc;
+  --nic2-strong: #1f4a94;
+  --nic2-soft: #eff2ff;
+  --nic3: #d23363;
+  --nic3-strong: #b3224f;
+  --nic3-soft: #ffeaf0;
 
   /* Aviso legal */
   --warn-bg: #fff6e8;
@@ -40,7 +39,7 @@
   --band-mid-ink: #5a4513;
   --band-high-bg: #f2c9a6;
   --band-high-ink: #5e3416;
-  --band-vhigh-bg: #7a2e52;
+  --band-vhigh-bg: #b3224f;
   --band-vhigh-ink: #ffffff;
 
   /* Tipografia */
@@ -60,15 +59,18 @@
   color-scheme: light;
 }
 
-/* Cor do desfecho ativo: componentes usam --outcome* e herdam a cor certa de [data-outcome]. */
+/* Cor do desfecho ativo: componentes usam --outcome* e herdam a cor certa de [data-outcome].
+   --outcome-text é a cor de texto pequeno sobre --outcome-soft. */
 [data-outcome='nic2'] {
   --outcome: var(--nic2);
   --outcome-strong: var(--nic2-strong);
   --outcome-soft: var(--nic2-soft);
+  --outcome-text: var(--nic2);
 }
 
 [data-outcome='nic3'] {
   --outcome: var(--nic3);
   --outcome-strong: var(--nic3-strong);
   --outcome-soft: var(--nic3-soft);
+  --outcome-text: var(--nic3-strong);
 }

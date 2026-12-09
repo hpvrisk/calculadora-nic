@@ -29,24 +29,13 @@ export const en: Dictionary = {
   top: {
     eyebrow: 'Clinical decision-support tool',
     title: 'Cervical Cancer Risk Calculator',
-    subtitle:
-      'Estimated risk of CIN2+ and CIN3+ in women seen at a colposcopy outpatient clinic, based on extended HPV genotyping and clinical variables.',
-    cohortLabel: 'Development cohort',
-    cohortValue: '{period} · {n} women',
-    versionLabel: 'Model version',
-    versionValue: 'Pipeline v{version} · {date}',
     chooseTitle: 'Choose the outcome you want to estimate',
-    tag: {
-      nic2: 'Primary outcome',
-      nic3: 'Higher specificity',
-    },
     definition: {
       nic2: 'High-grade intraepithelial lesion — CIN2, CIN2/3, CIN3, AIS, invasive adenocarcinoma or invasive carcinoma — in the consolidated final diagnosis from biopsy and LEEP/excision of the transformation zone.',
       nic3: 'High-grade lesion — CIN2/3, CIN3, AIS, invasive adenocarcinoma or invasive carcinoma — in the consolidated final diagnosis. Isolated CIN2 does not count as CIN3+.',
     },
-    aucLabel: 'AUC (cross-validation)',
+    aucLabel: 'Apparent AUC',
     prevalenceLabel: 'Prevalence in the cohort',
-    v21Note: 'AUC estimated on the v2.1 model, which included alcohol use; the published model was refitted without it.',
     open: 'Open {outcome} calculator',
     recurrenceTitle: 'Post-treatment persistence/recurrence risk',
     recurrenceStatus: 'Under development',
@@ -74,7 +63,6 @@ export const en: Dictionary = {
       model: 'final-model',
       bands: 'risk-bands',
       genotype: 'genotype-risk',
-      hpv31: 'hpv31-highlight',
       credits: 'credits',
     },
     nav: {
@@ -84,37 +72,50 @@ export const en: Dictionary = {
       genotype: 'Risk by genotype',
     },
     designText:
-      'Retrospective cross-sectional study of women who underwent colposcopy at a referral service, in the period {period}. Development and internal validation reported according to TRIPOD+AI (2024); observational design according to STROBE.',
+      'Retrospective cross-sectional study of women undergoing colposcopy at a referral service, from {start} to {end}. Development and internal validation reported according to TRIPOD+AI (2024); observational design according to STROBE.',
     statCohort: 'women in the cohort',
     statCases: '{outcome} cases ({prevalence})',
-    statPredictors: 'candidate predictors',
     stepsTitle: 'Steps',
     steps: {
       population: {
         title: 'Population and period',
-        text: 'Women seen at the referral colposcopy outpatient clinic, in the period {period}.',
-      },
-      reference: {
-        title: 'Reference outcome',
-        text: 'Consolidated final diagnosis: the team’s final diagnosis based on biopsy and LEEP/excision of the transformation zone reports. No biopsy or LEEP: benign.',
+        text: 'Retrospective cross-sectional study of {cohort} women seen at a referral colposcopy clinic, from {start} to {end} (REDCap data).',
       },
       genotyping: {
         title: 'Extended genotyping',
-        text: 'BD Onclarity, with individual channels and groups for high-risk HPV types.',
+        text: 'BD Onclarity: 9 results, namely 6 individual genotypes (HPV16, 18, 31, 45, 51 and 52) and 3 groups (33/58, 35/39/68 and 56/59/66).',
+      },
+      clinical: {
+        title: 'Clinical data',
+        text: 'Candidate variables: screening cytology (high risk: ASC-H, HSIL, AGC-H, AIS or carcinoma), age, parity, menopause, smoking, alcohol use and contraceptive use.',
+      },
+      reference: {
+        title: 'Reference diagnosis',
+        text: 'Consolidated final diagnosis: established from biopsy and LEEP/excision of the transformation zone reports. Women with a normal colposcopy had no indication for these procedures, and the diagnosis was considered negative for lesion.',
+      },
+      outcomeNic2: {
+        title: 'CIN2+ outcome',
+        text: 'CIN2 or worse: CIN2, CIN2/3, CIN3, AIS, invasive carcinoma and adenocarcinoma. Benign findings and CIN1 are negative. Usual treatment threshold. {casesNic2} cases ({prevalenceNic2}).',
+      },
+      outcomeNic3: {
+        title: 'CIN3+ outcome',
+        text: 'CIN2/3 or worse: CIN2/3, CIN3, AIS, invasive carcinoma and adenocarcinoma. Benign findings, CIN1 and CIN2 alone are negative, since some CIN2 lesions regress. {casesNic3} cases ({prevalenceNic3}).',
       },
       modelling: {
         title: 'Modelling',
-        text: 'Multivariable logistic regression from {n} candidate predictors, with selection of Model B.',
+        text: 'Univariate logistic regression with {n} candidate variables, then multivariable regression with the selected clinical variables and the 9 HPV results entered as a block. Alcohol use was not significant in the multivariable analysis and was removed. Of three models compared, Model B was chosen (highest AUC; 15 predictors).',
       },
       validation: {
         title: 'Internal validation',
-        text: 'Discrimination (AUC), cross-validation and calibration with bootstrap resampling.',
+        text: 'Discrimination (AUC) and calibration (Brier, intercept and slope), with bootstrap optimism correction (1,000 resamples) and stratified 5-fold cross-validation.',
       },
       utility: {
-        title: 'Clinical utility',
-        text: 'Decision curve analysis (DCA), nomogram with risk bands and this calculator.',
+        title: 'Clinical utility and application',
+        text: 'Decision curve analysis (DCA) to estimate the net benefit of the model; nomogram with low and high risk bands (Youden cutoff) and this calculator for the individual estimate.',
       },
     },
+    stepsLegend:
+      'CIN: cervical intraepithelial neoplasia · AIS: adenocarcinoma in situ · LEEP: loop electrosurgical excision procedure (excision of the transformation zone).',
     modelTitle: 'Final model (Model B)',
     genotypesLabel: 'HPV genotypes',
     clinicalLabel: 'Clinical variables',
@@ -126,16 +127,8 @@ export const en: Dictionary = {
       Nao_utiliza_contraceptivo: 'Contraceptive use',
       Menopausa: 'Menopause',
     },
-    alcoholNote:
-      'The CIN3+ model is still the version 2.1 model and includes alcohol use, which the form does not ask: it enters the calculation as absent, as in the reference app.',
     performanceTitle: 'Performance — {outcome}',
     aucApparent: 'Apparent AUC',
-    aucCrossValidated: 'Cross-validated AUC',
-    aucBootstrapCorrected: 'Optimism-corrected AUC (bootstrap)',
-    brier: 'Brier',
-    cutoff: 'Cutoff (Youden)',
-    v21Note:
-      'AUCs estimated on the v2.1 model, which included alcohol use; the published model (v2.3) was refitted without it. The cutoff is that of the published model.',
     bandsTitle: 'Risk bands',
     bandsText:
       'Reading bands used in the result bar. They are not part of the model: the model classification uses the Youden cutoff.',
@@ -149,8 +142,6 @@ export const en: Dictionary = {
     genotypeCaption:
       'Proportion of CIN2+ and CIN3+ among women positive for each genotype. Coinfections count in more than one row.',
     barLabel: '{genotype}: {outcome} in {value} of positive women',
-    hpv31:
-      '**Highlight — HPV31:** adjusted OR ≈ {or}, close to that of HPV18, and {percent} CIN2+ among positive women. This finding supports prioritizing HPV31 beyond the classic HPV16/18 paradigm.',
     creditsTitle: 'Credits',
     creditsResearch:
       'Doctoral research — Extended genotyping for high-risk HPV and clinical characterization among women undergoing colposcopy at a referral service.',

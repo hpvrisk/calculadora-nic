@@ -43,7 +43,7 @@ describe('rodapé', () => {
 
   it('versão do pipeline e data de publicação', async () => {
     const text = (await renderRoute('pt', { page: 'methodology' })).querySelector('[data-version]')!.textContent!;
-    expect(text).toMatch(/Modelos do pipeline v2\.3 · Publicado em \d+ de \S+ de \d{4}/);
+    expect(text).toMatch(/Modelos do pipeline v3\.0 · Publicado em \d+ de \S+ de \d{4}/);
   });
 
   it('aviso legal no rodapé fora da calculadora, sem emoji e com ícone SVG', async () => {

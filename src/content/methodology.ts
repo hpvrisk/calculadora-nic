@@ -6,10 +6,8 @@
 // trazidos para cá: veja scripts/data-guard.ts. Depois de um retreino, atualize estes valores
 // e as origens anotadas (README, "Atualizar os modelos após um retreino").
 //
-// Os pontos de corte NÃO estão aqui: vêm de src/generated/models.json, os mesmos da calculadora.
 // Valores sem origem encontrada ficam null e aparecem como "[a definir]".
-import models from '../generated/models.json';
-import type { ModelSet, Outcome } from '../lib/model-types';
+import type { Outcome } from '../lib/model-types';
 
 /** Coorte de desenvolvimento. Origem: Documentacao_Calculadora_NIC2_NIC3_v4.pdf, p. 13 (NIC2+) e p. 19 (NIC3+). */
 export const COHORT = {
@@ -19,63 +17,23 @@ export const COHORT = {
   prevalence: { nic2: 35.3, nic3: 30.6 } satisfies Record<Outcome, number>,
 } as const;
 
-/** Sem origem nos arquivos do projeto: exibidos como "[a definir]". */
-export const STUDY_PERIOD: string | null = null;
-export const CANDIDATE_PREDICTORS: number | null = null;
+/** Anos de inclusão na coorte, informados pela autora. */
+export const STUDY_PERIOD = { start: 2022, end: 2024 } as const;
+/** VARIAVEIS_CANDIDATAS do config.py do pipeline (as 16 da análise univariada, com o etilismo). */
+export const CANDIDATE_PREDICTORS = 16;
+/** Sem origem nos arquivos do projeto. */
 export const CITATION: string | null = null;
 
-export type OutcomeMetrics = {
-  /** AUC no próprio conjunto de desenvolvimento. */
-  aucApparent: number;
-  /** AUC média da validação cruzada (5 folds). */
-  aucCrossValidated: number;
-  /** AUC corrigida pelo otimismo (bootstrap, 1000 reamostragens), quando disponível. */
-  aucBootstrapCorrected: number | null;
-  /** Brier aparente, quando disponível. */
-  brier: number | null;
-  /**
-   * Versão do pipeline em que as métricas foram estimadas, quando difere da do modelo publicado.
-   * O NIC2+ publicado é o v2.3, reajustado sem a variável álcool; as métricas são do v2.1.
-   */
-  estimatedOnVersion: string | null;
+/**
+ * AUC aparente (no próprio conjunto de desenvolvimento) do modelo publicado, reajustado sem a variável álcool.
+ * nomograma_calc_nic2_sem_etilismo/Modelo_B_metricas.csv:2 e nomograma_calc_nic3_sem_etilismo/Modelo_B_metricas.csv:2, coluna AUC.
+ */
+export const METRICS: Record<Outcome, { aucApparent: number }> = {
+  nic2: { aucApparent: 0.855643449236414 },
+  nic3: { aucApparent: 0.851194209174748 },
 };
 
-export const METRICS: Record<Outcome, OutcomeMetrics> = {
-  nic2: {
-    // nomograma_calc_nic2_DCA_v2/nomograma_calc_nic2_DCA_v2/Modelo_B_metricas.csv:2, coluna AUC (v2.1)
-    aucApparent: 0.8557063400028224,
-    // nomograma_calc_nic2_DCA_v2/nomograma_calc_nic2_DCA_v2/Resumo_Final_Validacao.csv:2, coluna Média (v2.1)
-    aucCrossValidated: 0.8446607100173236,
-    aucBootstrapCorrected: null,
-    brier: null,
-    estimatedOnVersion: '2.1',
-  },
-  nic3: {
-    // nomograma_calc_nic3_DCA_v2/nomograma_calc_nic3_DCA_v2/Modelo_B_metricas.csv:2, coluna AUC
-    aucApparent: 0.8514590938797605,
-    // nomograma_calc_nic3_DCA_v2/nomograma_calc_nic3_DCA_v2/Resumo_Final_Validacao.csv:2, coluna Média
-    aucCrossValidated: 0.840572555727085,
-    // nomograma_calc_nic3_DCA_v2/nomograma_calc_nic3_DCA_v2/Resumo_Bootstrap_NIC3.csv:2, coluna Corrigido
-    aucBootstrapCorrected: 0.8433778482166912,
-    // nomograma_calc_nic3_DCA_v2/nomograma_calc_nic3_DCA_v2/Resumo_Bootstrap_NIC3.csv:3, coluna Aparente
-    brier: 0.14135197549795442,
-    estimatedOnVersion: null,
-  },
-};
-
-const MODELS = models as ModelSet;
-
-/** Ponto de corte de Youden do modelo estendido: o mesmo usado pela calculadora. */
-export const cutoff = (outcome: Outcome): number => MODELS[outcome].extended.cutoff;
-
-/** OR ajustado de uma variável do modelo estendido (exp do coeficiente). */
-export const oddsRatio = (outcome: Outcome, variable: string): number => {
-  const beta = MODELS[outcome].extended.coefficients[variable];
-  if (beta === undefined) throw new Error(`variável ${variable} ausente do modelo ${outcome}`);
-  return Math.exp(beta);
-};
-
-/** Variáveis do modelo estendido que o formulário pergunta (as fixas, como o álcool do NIC3+ v2.1, ficam de fora). */
+/** Variáveis do modelo estendido. */
 export const MODEL_GENOTYPES = ['HPV16', 'HPV18', 'HPV31', 'HPV45', 'HPV51', 'HPV52', 'HPV33_58', 'HPV56_59_66', 'HPV35_39_68'] as const;
 export const MODEL_CLINICAL = ['Citologia_risco', 'Idade', 'Paridade_num', 'Tabagismo_bin', 'Nao_utiliza_contraceptivo', 'Menopausa'] as const;
 

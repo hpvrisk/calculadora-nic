@@ -39,12 +39,16 @@ const PAIRS: [string, string][] = [
   ['nic2', 'surface'],
   ['nic2', 'bg'],
   ['nic2', 'nic2-soft'],
+  ['nic3', 'bg'],
   ['nic3', 'surface'],
-  ['nic3', 'nic3-soft'],
+  ['nic3-strong', 'nic3-soft'],
+  ['nic3-strong', 'bg'],
+  ['ink', 'nic2-soft'],
+  ['ink', 'nic3-soft'],
+  ['ink-2', 'nic2-soft'],
+  ['ink-2', 'nic3-soft'],
   ['on-ink', 'nic2'],
   ['on-ink', 'nic3'],
-  ['on-ink', 'ink'],
-  ['on-ink-2', 'ink'],
   ['warn-ink', 'warn-bg'],
   ['error', 'surface'],
   ['band-low-ink', 'band-low-bg'],
@@ -59,8 +63,17 @@ describe('tokens de design', () => {
   });
 
   it('NIC2+ e NIC3+ têm as cores da identidade', () => {
-    expect(token('nic2').toLowerCase()).toBe('#1f5f5b');
-    expect(token('nic3').toLowerCase()).toBe('#7a2e52');
+    expect(token('nic2').toLowerCase()).toBe('#2c62bc');
+    expect(token('nic3').toLowerCase()).toBe('#d23363');
+  });
+
+  it('painel de resultado: fundos pedidos pelo hospital', () => {
+    expect(token('nic2-soft').toLowerCase()).toBe('#eff2ff');
+    expect(token('nic3-soft').toLowerCase()).toBe('#ffeaf0');
+  });
+
+  it.each(['nic2-soft', 'nic3-soft'])('contorno, marcador e linha de corte têm contraste >= 3:1 sobre --%s', (bg) => {
+    for (const name of ['ink', 'ink-3']) expect(contrast(token(name), token(bg))).toBeGreaterThanOrEqual(3);
   });
 
   it('nenhum CSS ou componente fora de tokens.css usa cor hexadecimal solta', () => {

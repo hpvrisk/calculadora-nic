@@ -8,27 +8,30 @@ const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const text = (el: Element | null) => el!.textContent!.replace(/\s+/g, ' ').trim();
 
 describe('tela inicial', () => {
-  it('título, rótulo e quadro com coorte e versão', async () => {
+  it('título e rótulo, sem subtítulo, quadro de coorte e versão nem etiquetas', async () => {
     const doc = await renderRoute('pt', { page: 'top' });
     expect(text(doc.querySelector('h1'))).toBe('Calculadora de Risco de Câncer do Colo do Útero');
     expect(text(doc.querySelector('.eyebrow'))).toBe('Ferramenta de apoio à decisão clínica');
-    expect(text(doc.querySelector('[data-cohort]'))).toBe('[a definir] · 1.689 mulheres');
-    expect(text(doc.querySelector('[data-model-version]'))).toMatch(/^Pipeline v2\.3 · \d{2}\/\d{2}\/\d{4}$/);
+    expect(doc.querySelector('.hero .lead')).toBeNull();
+    const body = text(doc.querySelector('main'));
+    for (const removed of ['Coorte de desenvolvimento', 'Versão dos modelos', 'Desfecho principal', 'Maior especificidade']) {
+      expect(body).not.toContain(removed);
+    }
   });
 
-  it('cartão NIC2+: AUC 0,845 com a nota da versão 2.1 e prevalência 35,3%', async () => {
+  it('cartão NIC2+: AUC aparente 0,856 sem nota e prevalência 35,3%', async () => {
     const card = (await renderRoute('pt', { page: 'top' })).querySelector('[data-outcome-card="nic2"]')!;
     expect(text(card.querySelector('h3'))).toBe('NIC2+');
-    expect(text(card.querySelector('[data-auc]'))).toBe('0,845*');
-    expect(text(card.querySelector('[data-v21-note]'))).toContain('modelo v2.1');
+    expect(text(card.querySelector('[data-auc]'))).toBe('0,856');
+    expect(text(card)).toContain('AUC aparente');
+    expect(card.querySelector('[data-v21-note]')).toBeNull();
     expect(text(card.querySelector('[data-prevalence]'))).toBe('35,3%');
   });
 
-  it('cartão NIC3+: definição sem NIC2 isolado, AUC 0,841 sem nota, prevalência 30,6%', async () => {
+  it('cartão NIC3+: definição sem NIC2 isolado, AUC 0,851, prevalência 30,6%', async () => {
     const card = (await renderRoute('pt', { page: 'top' })).querySelector('[data-outcome-card="nic3"]')!;
     expect(text(card.querySelector('[data-definition]'))).toContain('NIC2 isolado não conta como NIC3+');
-    expect(text(card.querySelector('[data-auc]'))).toBe('0,841');
-    expect(card.querySelector('[data-v21-note]')).toBeNull();
+    expect(text(card.querySelector('[data-auc]'))).toBe('0,851');
     expect(text(card.querySelector('[data-prevalence]'))).toBe('30,6%');
   });
 
@@ -41,7 +44,7 @@ describe('tela inicial', () => {
     const en = await renderRoute('en', { page: 'top' });
     expect(text(en.querySelector('[data-open="nic2"]'))).toBe('Open CIN2+ calculator');
     expect(text(en.querySelector('[data-open="nic3"]'))).toBe('Open CIN3+ calculator');
-    expect(text(en.querySelector('[data-auc]'))).toBe('0.845*');
+    expect(text(en.querySelector('[data-auc]'))).toBe('0.856');
     expect(text(en.querySelector('[data-outcome-card="nic2"] [data-definition]'))).toContain(
       'consolidated final diagnosis from biopsy and LEEP',
     );

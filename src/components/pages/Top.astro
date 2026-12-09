@@ -1,11 +1,10 @@
 ---
 // Tela inicial: apresentação, cartões dos desfechos NIC2+ e NIC3+, acesso à recidiva
 // (em desenvolvimento) e a faixa "Sobre o modelo" com link para a metodologia.
-import { COHORT, METRICS, STUDY_PERIOD } from '../../content/methodology';
-import meta from '../../generated/meta.json';
+import { COHORT, METRICS } from '../../content/methodology';
 import { t } from '../../i18n/dictionary';
 import { fill, formatInteger, formatNumber } from '../../i18n/format';
-import { LOCALE_TAG, routePath, withBase, type Locale, type Route } from '../../i18n/routes';
+import { routePath, withBase, type Locale, type Route } from '../../i18n/routes';
 import { OUTCOMES } from '../../lib/model-types';
 import Icon from '../common/Icon.astro';
 
@@ -15,31 +14,12 @@ const dict = t(locale);
 const d = dict.top;
 const base = import.meta.env.BASE_URL;
 const href = (r: Route) => withBase(base, routePath(locale, r));
-const builtOn = new Intl.DateTimeFormat(LOCALE_TAG[locale], {
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
-  timeZone: 'America/Sao_Paulo',
-}).format(new Date(meta.builtAt));
 const cohortSize = formatInteger(locale, COHORT.size);
 ---
 
 <section class="hero">
-  <div class="hero-text">
-    <p class="eyebrow">{d.eyebrow}</p>
-    <h1>{d.title}</h1>
-    <p class="lead">{d.subtitle}</p>
-  </div>
-  <dl class="hero-facts card">
-    <div>
-      <dt>{d.cohortLabel}</dt>
-      <dd data-cohort>{fill(d.cohortValue, { period: STUDY_PERIOD ?? dict.common.tbd, n: cohortSize })}</dd>
-    </div>
-    <div>
-      <dt>{d.versionLabel}</dt>
-      <dd data-model-version>{fill(d.versionValue, { version: meta.pipelineVersion, date: builtOn })}</dd>
-    </div>
-  </dl>
+  <p class="eyebrow">{d.eyebrow}</p>
+  <h1>{d.title}</h1>
 </section>
 
 <section class="outcomes" aria-labelledby="escolha-desfecho">
@@ -48,34 +28,22 @@ const cohortSize = formatInteger(locale, COHORT.size);
     {
       OUTCOMES.map((outcome) => {
         const m = METRICS[outcome];
-        const noteId = `nota-auc-${outcome}`;
         return (
           <article class="outcome-card card" data-outcome={outcome} data-outcome-card={outcome}>
-            <div class="outcome-head">
-              <h3 class="outcome-name">{dict.outcome[outcome]}</h3>
-              <span class="tag">{d.tag[outcome]}</span>
-            </div>
+            <h3 class="outcome-name">{dict.outcome[outcome]}</h3>
             <p class="outcome-def" data-definition>
               {d.definition[outcome]}
             </p>
             <dl class="outcome-metrics">
               <div>
                 <dt>{d.aucLabel}</dt>
-                <dd data-auc aria-describedby={m.estimatedOnVersion ? noteId : undefined}>
-                  {formatNumber(locale, m.aucCrossValidated, 3)}
-                  {m.estimatedOnVersion && <sup aria-hidden="true">*</sup>}
-                </dd>
+                <dd data-auc>{formatNumber(locale, m.aucApparent, 3)}</dd>
               </div>
               <div>
                 <dt>{d.prevalenceLabel}</dt>
                 <dd data-prevalence>{`${formatNumber(locale, COHORT.prevalence[outcome], 1)}%`}</dd>
               </div>
             </dl>
-            {m.estimatedOnVersion && (
-              <p class="note metric-note" id={noteId} data-v21-note>
-                * {d.v21Note}
-              </p>
-            )}
             <a class="button is-primary" href={href({ page: 'calculator', outcome })} data-open={outcome}>
               {fill(d.open, { outcome: dict.outcome[outcome] })}
               <Icon name="arrow-right" />
@@ -123,43 +91,15 @@ const cohortSize = formatInteger(locale, COHORT.size);
 
 <style>
   .hero {
-    display: grid;
-    gap: 1.5rem;
-    align-items: end;
-    padding: 1.5rem 0 2rem;
+    padding: 1.5rem 0 1rem;
   }
 
   .hero h1 {
-    margin: 0 0 1rem;
+    max-width: 40rem;
+    margin: 0;
     font-size: clamp(2rem, 1.2rem + 3.2vw, 3.25rem);
     font-weight: 700;
     line-height: 1.08;
-  }
-
-  .hero .lead {
-    max-width: 40rem;
-    margin: 0;
-  }
-
-  .hero-facts {
-    display: grid;
-    gap: 1rem;
-    margin: 0;
-  }
-
-  .hero-facts dt {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-  }
-
-  .hero-facts dd {
-    margin: 0.15rem 0 0;
-    font-family: var(--font-serif);
-    font-size: 1.25rem;
-    font-weight: 600;
   }
 
   .outcomes h2,
@@ -179,28 +119,11 @@ const cohortSize = formatInteger(locale, COHORT.size);
     border-top: 4px solid var(--outcome);
   }
 
-  .outcome-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-  }
-
   .outcome-name {
     margin: 0;
     font-size: 2.5rem;
     font-weight: 700;
     color: var(--outcome);
-  }
-
-  .tag {
-    padding: 0.25rem 0.75rem;
-    border-radius: var(--radius-pill);
-    background: var(--outcome-soft);
-    color: var(--outcome);
-    font-size: 0.8125rem;
-    font-weight: 600;
   }
 
   .outcome-def {
@@ -228,11 +151,6 @@ const cohortSize = formatInteger(locale, COHORT.size);
     font-size: 1.5rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-  }
-
-  .metric-note {
-    margin: -0.5rem 0 0;
-    font-size: 0.8125rem;
   }
 
   .outcome-card .button {
@@ -317,10 +235,6 @@ const cohortSize = formatInteger(locale, COHORT.size);
   }
 
   @media (min-width: 720px) {
-    .hero {
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    }
-
     .outcome-cards,
     .about-steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
