@@ -243,5 +243,17 @@ const cohortSize = formatInteger(locale, COHORT.size);
     .about-steps {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+
+    /* Título em uma linha: o tamanho acompanha a largura. Os divisores são a largura do texto
+       em em (com folga), maior em português. */
+    .hero h1 {
+      max-width: none;
+      font-size: min(3.25rem, (100vw - 6rem) / 16);
+      white-space: nowrap;
+    }
+
+    .hero h1:lang(pt) {
+      font-size: min(3rem, (100vw - 6rem) / 24);
+    }
   }
 </style>
