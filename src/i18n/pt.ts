@@ -3,7 +3,7 @@
 // "**texto**" marca negrito, como no app (veja src/i18n/rich.ts).
 export const pt = {
   meta: {
-    siteTitle: 'Calculadora de Risco de Câncer do Colo do Útero',
+    siteTitle: 'Calculadora de Risco',
     siteDescription:
       'Calculadora de risco para previsão de NIC2+/NIC3+ entre mulheres atendidas em ambulatório de colposcopia, considerando variáveis clínicas e laboratoriais.',
   },
@@ -27,7 +27,7 @@ export const pt = {
   },
   top: {
     eyebrow: 'Ferramenta de apoio à decisão clínica',
-    title: 'Calculadora de Risco de Câncer do Colo do Útero',
+    title: 'Calculadora de Risco',
     chooseTitle: 'Escolha o desfecho que deseja estimar',
     definition: {
       nic2: 'Lesão intraepitelial de alto grau — NIC2, NIC2/3, NIC3, AIS, adenocarcinoma invasor ou carcinoma invasor — no resultado consolidado de biópsia e EZT.',

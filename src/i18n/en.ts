@@ -4,7 +4,7 @@ import type { Dictionary } from './dictionary.ts';
 // (o app usa NIC2+/NIC3+ também em inglês).
 export const en: Dictionary = {
   meta: {
-    siteTitle: 'Cervical Cancer Risk Calculator',
+    siteTitle: 'Risk Calculator',
     siteDescription:
       'Risk calculator for predicting CIN2+/CIN3+ among women seen at a colposcopy outpatient clinic, based on clinical and laboratory variables.',
   },
@@ -28,7 +28,7 @@ export const en: Dictionary = {
   },
   top: {
     eyebrow: 'Clinical decision-support tool',
-    title: 'Cervical Cancer Risk Calculator',
+    title: 'Risk Calculator',
     chooseTitle: 'Choose the outcome you want to estimate',
     definition: {
       nic2: 'High-grade intraepithelial lesion — CIN2, CIN2/3, CIN3, AIS, invasive adenocarcinoma or invasive carcinoma — in the consolidated final diagnosis from biopsy and LEEP/excision of the transformation zone.',
