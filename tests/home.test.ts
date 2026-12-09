@@ -10,13 +10,24 @@ const text = (el: Element | null) => el!.textContent!.replace(/\s+/g, ' ').trim(
 describe('tela inicial', () => {
   it('título e rótulo, sem subtítulo, quadro de coorte e versão nem etiquetas', async () => {
     const doc = await renderRoute('pt', { page: 'top' });
-    expect(text(doc.querySelector('h1'))).toBe('Calculadora de Risco de Câncer do Colo do Útero');
+    expect(text(doc.querySelector('h1'))).toBe('Calculadora de Risco');
     expect(text(doc.querySelector('.eyebrow'))).toBe('Ferramenta de apoio à decisão clínica');
     expect(doc.querySelector('.hero .lead')).toBeNull();
     const body = text(doc.querySelector('main'));
     for (const removed of ['Coorte de desenvolvimento', 'Versão dos modelos', 'Desfecho principal', 'Maior especificidade']) {
       expect(body).not.toContain(removed);
     }
+  });
+
+  it.each([
+    ['pt', 'Calculadora de Risco'],
+    ['en', 'Risk Calculator'],
+  ] as const)('%s: título da tela e da aba, e sufixo da aba nas demais páginas', async (locale, title) => {
+    const top = await renderRoute(locale, { page: 'top' });
+    expect(text(top.querySelector('h1'))).toBe(title);
+    expect(top.title).toBe(title);
+    const methodology = await renderRoute(locale, { page: 'methodology' });
+    expect(methodology.title.endsWith(` · ${title}`)).toBe(true);
   });
 
   it('cartão NIC2+: AUC aparente 0,856 sem nota e prevalência 35,3%', async () => {
