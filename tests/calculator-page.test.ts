@@ -107,14 +107,14 @@ describe('abas da calculadora', () => {
     expect(await src('nic2')).not.toBe(await src('nic3'));
   });
 
-  it('aba Sobre: título, modelo, "Pipeline: 2.3" e a lista de saídas', async () => {
+  it('aba Sobre: título, modelo, "Pipeline: 3.0" e a lista de saídas', async () => {
     const about = (await renderPage('nic2')).querySelector('#painel-sobre')!;
     expect(about.querySelector('h2')!.textContent).toBe('Calculadora de Risco NIC2+');
     const text = about.textContent!.replace(/\s+/g, ' ');
     expect(text).toContain('Modelo_B');
-    expect(about.querySelector('[data-pipeline-version]')!.textContent).toBe('2.3');
+    expect(about.querySelector('[data-pipeline-version]')!.textContent).toBe('3.0');
     const rows = [...about.querySelectorAll('dl div')].map((d) => `${d.querySelector('dt')!.textContent}: ${d.querySelector('dd')!.textContent}`);
-    expect(rows).toEqual(['Modelo: Modelo_B', 'Pipeline: 2.3']);
+    expect(rows).toEqual(['Modelo: Modelo_B', 'Pipeline: 3.0']);
     expect([...about.querySelectorAll('li')].map((li) => li.textContent)).toEqual([
       'Risco estimado de NIC2+',
       'Classificação de Risco',

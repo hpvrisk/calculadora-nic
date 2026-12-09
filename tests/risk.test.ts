@@ -28,7 +28,7 @@ function patient(changes: Partial<Omit<PatientInput, 'extended' | 'partial'>> & 
 const pct = (outcome: Outcome, input: PatientInput) =>
   roundPercent(calculateRisk(MODELS, outcome, input).probability * 100);
 
-// Modelos de tests/fixtures/models.json: NIC2+ v2.3 e NIC3+ v2.1 (com álcool, calculado como 0).
+// Modelos de tests/fixtures/models.json: os dois desfechos reajustados sem a variável álcool.
 describe('seleção do modelo e probabilidade (spec risk-calculation)', () => {
   it('caso basal no NIC2+ Estendido: 4,2%', () => {
     expect(pct('nic2', patient())).toBe(4.2);
@@ -40,18 +40,18 @@ describe('seleção do modelo e probabilidade (spec risk-calculation)', () => {
     expect([pct('nic2', ext), pct('nic2', par)]).toEqual([76.5, 74.5]);
   });
 
-  it('HPV16 + HSIL: 69,9% no NIC3+ Estendido e 67,5% no NIC3+ Parcial (álcool = Não)', () => {
+  it('HPV16 + HSIL: 69,5% no NIC3+ Estendido e 67,4% no NIC3+ Parcial', () => {
     const ext = patient({ cytology: 'HSIL', extended: { HPV16: true } });
     const par = patient({ cytology: 'HSIL', mode: 'partial', partial: { HPV16: true } });
-    expect([pct('nic3', ext), pct('nic3', par)]).toEqual([69.9, 67.5]);
+    expect([pct('nic3', ext), pct('nic3', par)]).toEqual([69.5, 67.4]);
   });
 
-  it('nos modelos NIC3+ com álcool, a variável entra como 0 (sem consumo)', () => {
-    const model = MODELS.nic3.extended;
-    expect(model.coefficients['Etilismo_bin']).toBeDefined();
-    const result = calculateRisk(MODELS, 'nic3', patient());
-    const lp = model.intercept + model.coefficients['Idade']! * 35 + model.coefficients['Paridade_num']! * 1;
-    expect(result.linearPredictor).toBeCloseTo(lp, 12);
+  it('nenhum dos quatro modelos tem coeficiente de álcool', () => {
+    for (const outcome of ['nic2', 'nic3'] as const) {
+      for (const mode of ['extended', 'partial'] as const) {
+        expect(MODELS[outcome][mode].coefficients).not.toHaveProperty('Etilismo_bin');
+      }
+    }
   });
 
   it('somente "Outros HPVs" no modo Parcial do NIC2+: 14,0%', () => {

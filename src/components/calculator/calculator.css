@@ -44,7 +44,7 @@
 }
 
 .outcome-switch a[data-switch='nic3']:hover {
-  color: var(--nic3);
+  color: var(--nic3-strong);
   background: var(--nic3-soft);
 }
 
@@ -193,7 +193,7 @@ fieldset {
 .chip:has(input:checked) {
   border-color: var(--outcome);
   background: var(--outcome-soft);
-  color: var(--outcome);
+  color: var(--outcome-text);
   font-weight: 600;
 }
 
@@ -265,9 +265,10 @@ fieldset {
 
 .calc-result {
   padding: 1.5rem;
+  border: 1px solid var(--outcome);
   border-radius: var(--radius-card);
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--outcome-soft);
+  color: var(--ink);
 }
 
 .calc-result .result-label {
@@ -277,7 +278,7 @@ fieldset {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--on-ink-2);
+  color: var(--ink-2);
 }
 
 .result p {
@@ -301,6 +302,8 @@ fieldset {
 .scale-track {
   position: relative;
   height: 1.1rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 0 1px var(--ink-3);
 }
 
 .scale-band {
@@ -325,7 +328,6 @@ fieldset {
 .scale-band.band-veryHigh {
   background: var(--band-vhigh-bg);
   border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
-  box-shadow: inset 0 0 0 1px var(--on-ink-2);
 }
 
 .scale-cutoff {
@@ -334,7 +336,8 @@ fieldset {
   bottom: -0.4rem;
   width: 3px;
   margin-left: -1.5px;
-  background: var(--on-ink);
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--surface);
 }
 
 .scale-marker {
@@ -343,10 +346,10 @@ fieldset {
   width: 1.4rem;
   height: 1.4rem;
   margin: -0.7rem 0 0 -0.7rem;
-  border: 3px solid var(--ink);
+  border: 3px solid var(--surface);
   border-radius: 50%;
-  background: var(--on-ink);
-  box-shadow: 0 0 0 2px var(--on-ink);
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--ink);
 }
 
 .scale-labels {
@@ -354,7 +357,7 @@ fieldset {
   height: 1.1rem;
   margin-top: 0.45rem;
   font-size: 0.6875rem;
-  color: var(--on-ink-2);
+  color: var(--ink-2);
 }
 
 /* Só o rótulo da faixa atual aparece sob a barra: as faixas estreitas não comportam o nome inteiro. */
@@ -367,7 +370,7 @@ fieldset {
 
 .scale-labels span.is-current {
   display: block;
-  color: var(--on-ink);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -396,7 +399,7 @@ fieldset {
 .result .result-interpret,
 .result .result-bands-note {
   margin-top: 0.5rem;
-  color: var(--on-ink-2);
+  color: var(--ink-2);
   font-size: 0.875rem;
 }
 
@@ -442,8 +445,9 @@ fieldset {
   margin: 1rem calc(-1 * var(--gutter)) 0;
   padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
   min-height: var(--tap);
-  background: var(--ink);
-  color: var(--on-ink);
+  border-top: 2px solid var(--outcome);
+  background: var(--outcome-soft);
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -456,7 +460,7 @@ fieldset {
 
 .sticky-class {
   font-weight: 600;
-  color: var(--on-ink-2);
+  color: var(--ink-2);
 }
 
 @media (min-width: 720px) {

@@ -44,9 +44,11 @@ publicação do site, mas o arquivo já estaria no histórico público.
 
 ## Atualizar os modelos após um retreino
 
-O site reproduz o app de referência publicado no Hugging Face
-(<https://huggingface.co/spaces/PatriciaPedroso/cervical-neoplasia-risk-calculator>), versão 2.3 do
-pipeline. O NIC2+ usa os modelos v2.3; o NIC3+ ainda não foi retreinado e usa os modelos v2.1. Ele só lê os arquivos de `pipeline-data/`, sempre com sufixo `_NIC2` ou `_NIC3`.
+O site reproduz o cálculo do app de referência publicado no Hugging Face
+(<https://huggingface.co/spaces/PatriciaPedroso/cervical-neoplasia-risk-calculator>). Os modelos
+publicados (versão 3.0) são os dos dois desfechos reajustados **sem a variável álcool**, que não foi
+significativa na análise multivariada. O site só lê os arquivos de `pipeline-data/`, sempre com
+sufixo `_NIC2` ou `_NIC3`.
 
 ### Arquivos permitidos
 
@@ -55,17 +57,17 @@ pipeline. O NIC2+ usa os modelos v2.3; o NIC3+ ainda não foi retreinado e usa o
 - `Modelo_B_coeficientes`, `Modelo_B_cutoff`, `Modelo_Parcial_coeficientes`, `Modelo_Parcial_cutoff` (`.csv`);
 - `Tabela_Risco_HPV`, `Nomograma_Modelo_B`, `Curva_Calibracao`, `Decision_Curve` (`.png`, mostradas nas abas),
   cada uma em português e em inglês: `<Figura>_<NIC2|NIC3>_pt.png` e `<Figura>_<NIC2|NIC3>_en.png`;
-- e `VERSION`, com a versão do pipeline escrita à mão (ex.: `2.3`).
+- e `VERSION`, com a versão do pipeline escrita à mão (ex.: `3.0`).
 
 Qualquer outro arquivo é rejeitado, inclusive figuras sem sufixo de idioma, CSV de curvas,
 relatórios de validação e dados de paciente.
 
-### De onde vem cada arquivo (v2.3)
+### De onde vem cada arquivo (v3.0)
 
 | Arquivos | Origem |
 |---|---|
-| os 4 CSV `_NIC2` | Space do Hugging Face, commit `73f6d7a1d7de36a09ecb7f9007de054e9591e40b`, mesmo nome |
-| os 4 CSV `_NIC3` | pipeline local v2.1, pasta `nomograma_calc_nic3_DCA_v2/nomograma_calc_nic3_DCA_v2/deploy_NIC3/`, mesmo nome (o Space não tem o NIC3+ correto; ver abaixo) |
+| os 4 CSV `_NIC2` | Space do Hugging Face, commit `73f6d7a1d7de36a09ecb7f9007de054e9591e40b`, mesmo nome; a pasta local `nomograma_calc_nic2_sem_etilismo/` reproduz os mesmos valores |
+| os 4 CSV `_NIC3` | pipeline local, pasta `nomograma_calc_nic3_sem_etilismo/`, nomes sem o sufixo `_NIC3` (o Space não tem o NIC3+ correto; ver abaixo) |
 | as 16 PNG | redesenhadas com os dados e cálculos do pipeline, no padrão visual comum (ver "Figuras por idioma") |
 
 SHA-256 dos CSV `_NIC2` nesse commit:
@@ -77,19 +79,14 @@ f0eac9be80d44de3c2bf78045c19d48c5f15e3f9894584758dda85d563b56d8e  Modelo_B_coefi
 a5f36930ff7820c57c4c0500dbc99a354581a698e8a8b864c4d5db97e310923a  Modelo_Parcial_cutoff_NIC2.csv
 ```
 
-SHA-256 dos CSV `_NIC3` (v2.1):
+SHA-256 dos CSV `_NIC3`:
 
 ```
-dd91a95dca7c9448a17e97864f2b94ce6a94971d9ddd101f827fa2dc1f8c077b  Modelo_B_coeficientes_NIC3.csv
-d2ec29a6fbc5bc50d5f3d3ea64b12fe36f1710064ebe746d96ecfed517d5f1a1  Modelo_B_cutoff_NIC3.csv
-02c7cdeb9a29e99d5cf679ed53906229ea3217722e8296c3946da1506baeb421  Modelo_Parcial_coeficientes_NIC3.csv
-2fd766fe1ce48c3484439c236df8355228c1e4625a8af238af8689a7a4c37cf6  Modelo_Parcial_cutoff_NIC3.csv
+4ee25874706fda1be582c01c7f5b5c1cc58566092a50df50744a467bc174b594  Modelo_B_coeficientes_NIC3.csv
+93dd1f9ab520da82097bea3140899c279c6a67948e3e69ad3cc32ea7f41b6ef4  Modelo_B_cutoff_NIC3.csv
+24f0a276a63824b908459b35cbfa4deae144e2918069f4982844a7e05d7f1154  Modelo_Parcial_coeficientes_NIC3.csv
+0eafd704bbe991fcb8c41aca45ea9c66d6d925df2fba0e5990be6d8e114d2dfe  Modelo_Parcial_cutoff_NIC3.csv
 ```
-
-Os modelos NIC3+ v2.1 ainda têm a variável álcool (`Etilismo_bin`), que o formulário v2.3 não
-pergunta. Como no app de referência, ela entra no cálculo com valor 0 (sem consumo de álcool):
-veja `LEGACY_VARIABLES` em `src/lib/model-types.ts`. Quando o NIC3+ for retreinado sem álcool,
-basta trocar os arquivos. `VERSION` continua `2.3`, a versão mostrada pelo app nas duas calculadoras.
 
 ### Figuras por idioma
 
@@ -128,16 +125,16 @@ SHA-256 das 16 figuras:
 ```
 a02953ceb72322d7983dc7cdd3a6c950d4088da41a9a1c1e7ac0ad2fbd731a58  Curva_Calibracao_NIC2_en.png
 79758ce629a9fa78688456c8e72d2481a0768759805e46ddb391d64b472a6a8c  Curva_Calibracao_NIC2_pt.png
-b1a58abe9e4bceebe3e64130e0805b383f664c1d6fc2e4ae6f7720009f8786d0  Curva_Calibracao_NIC3_en.png
-eee7d6e060875abc870726b5a6db63801b61054bd425acef9e3dd9d01cfd0c32  Curva_Calibracao_NIC3_pt.png
+0c27850c7dbe1d7b6e7cc9b677c08b2c41ff0c59c3a6f9c7e6e36cfb3de213b4  Curva_Calibracao_NIC3_en.png
+8f82e10f050929f0398aef8f55e0688b3b28fb7bb8b556416babe88682da5899  Curva_Calibracao_NIC3_pt.png
 b6bd2709e09ef030d4ee71e477e53e6865814c8a3b7ed5676e9516c97584c869  Decision_Curve_NIC2_en.png
 5bcf9bcdbd5d63e92e18fe3ad95cba6080118b457cfd4a3dcea1b0b2526757ec  Decision_Curve_NIC2_pt.png
-439330968027284fa15fb474a58799181611cc443e48f5e568f847ab3a58509c  Decision_Curve_NIC3_en.png
-c51516cbf6ae8ae9398c278c67a7bc294356a416cc80a9345d98f21d4e098333  Decision_Curve_NIC3_pt.png
+b940af2610ff0e97da5cb2f62006913580653f772df89d5376ec24cf3efec3a0  Decision_Curve_NIC3_en.png
+b54c00edd4045f83d720e44993f9bc16a2533541042a8484d3a3f36a4cd096af  Decision_Curve_NIC3_pt.png
 09c8228e2608c68cd221a35252bb3bdef889efc6a45cf97802f86c61ebb37ca9  Nomograma_Modelo_B_NIC2_en.png
 05731b77867ec38fae899990653e65523242d9d4ea61a5698ac52153b0b17eeb  Nomograma_Modelo_B_NIC2_pt.png
-4e511c1ea7b0e1fa2f50886875c59f3b43eccf4fcc3f6377398e514d9045f414  Nomograma_Modelo_B_NIC3_en.png
-845c0ba51b247daffbdc1ea9740d71244da1644e9334eba253e62ce8c89b718c  Nomograma_Modelo_B_NIC3_pt.png
+04621d8e3c48d01372f5b115fad7b7f43ae80a4c607d64a5398ec51fd6949ed3  Nomograma_Modelo_B_NIC3_en.png
+b2624316e0033d4a8f4e53bb99e806c0a2633d6fcf5b2711c667a841ce5842a3  Nomograma_Modelo_B_NIC3_pt.png
 bcdf78f7f18aea19b0021e8bbcdf467e2232192fa2e89eb452299199839d547b  Tabela_Risco_HPV_NIC2_en.png
 48793a8950af9416b99bdf6513e7757c43ffd764a7fb3f3fb825659dd8f5d851  Tabela_Risco_HPV_NIC2_pt.png
 7ca46664997c403c722e8bf0be3cd4f932708ca3eb7e59843c1cd1d69be7736a  Tabela_Risco_HPV_NIC3_en.png
@@ -176,8 +173,8 @@ done
 sha256sum "$DEST"/*_NIC2.*
 ```
 
-NIC3+: copie para `pipeline-data/`, um por um, os mesmos 4 CSV com `_NIC3`, da pasta `deploy_NIC3/`
-do pipeline NIC3+ (ou dos arquivos de um retreino).
+NIC3+: copie para `pipeline-data/`, um por um, os 4 CSV da pasta do pipeline NIC3+
+(`nomograma_calc_nic3_sem_etilismo/` ou a do retreino), acrescentando `_NIC3` ao nome.
 
 Figuras: rode o gerador `figuras_idioma/` (veja o README dele) e copie as 16 PNGs da pasta
 `saida/` dele, pelo nome, para `pipeline-data/`. Atualize os SHA-256 da seção "Figuras por idioma".
@@ -191,11 +188,10 @@ Depois:
 4. Regenere os casos de referência do teste de equivalência (seção "Casos de referência", abaixo)
    e rode `npm test`.
 5. Atualize os números da página "Como o modelo foi desenvolvido" e dos cartões da tela inicial em
-   `src/content/methodology.ts` (AUC, Brier, coorte, risco por genótipo). Cada valor tem, num
+   `src/content/methodology.ts` (AUC aparente, coorte, período, risco por genótipo). Cada valor tem, num
    comentário, o arquivo e a linha de origem no pipeline: confira as origens e troque os valores
    copiando todas as casas. Os pontos de corte não ficam lá: vêm dos arquivos `_cutoff` deste
-   `pipeline-data/`. Se o NIC2+ ganhar métricas da própria versão, apague `estimatedOnVersion`
-   para tirar a nota sobre a v2.1.
+   `pipeline-data/`.
 6. Faça o commit num branch e abra um pull request. O merge no ramo principal publica o site.
 
 ## Faixas de leitura do resultado

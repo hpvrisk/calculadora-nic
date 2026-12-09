@@ -4,13 +4,10 @@
 import {
   CANDIDATE_PREDICTORS,
   COHORT,
-  cutoff,
   genotypeRiskSorted,
-  GENOTYPE_RISK,
   METRICS,
   MODEL_CLINICAL,
   MODEL_GENOTYPES,
-  oddsRatio,
   STUDY_PERIOD,
 } from '../../content/methodology';
 import { t } from '../../i18n/dictionary';
@@ -18,19 +15,35 @@ import { fill, formatInteger, formatNumber } from '../../i18n/format';
 import type { Locale } from '../../i18n/routes';
 import { BANDS } from '../../lib/bands';
 import { OUTCOMES } from '../../lib/model-types';
-import Rich from '../common/Rich.astro';
 import GenotypeRiskBars from '../methodology/GenotypeRiskBars.astro';
 
 type Props = { locale: Locale };
 const { locale } = Astro.props;
 const dict = t(locale);
 const d = dict.methodology;
-const tbd = dict.common.tbd;
-const period = STUDY_PERIOD ?? tbd;
 const n3 = (v: number) => formatNumber(locale, v, 3);
 const genotypeLabel = (v: string) => v.replace(/_/g, '/').replace(/^HPV/, 'HPV ');
-const STEP_KEYS = ['population', 'reference', 'genotyping', 'modelling', 'validation', 'utility'] as const;
-const hpv31 = GENOTYPE_RISK.find((g) => g.genotype === 'HPV31')!;
+const STEP_KEYS = [
+  'population',
+  'genotyping',
+  'clinical',
+  'reference',
+  'outcomeNic2',
+  'outcomeNic3',
+  'modelling',
+  'validation',
+  'utility',
+] as const;
+// Valores dos marcadores dos textos das etapas e do desenho.
+const values = {
+  ...STUDY_PERIOD,
+  n: formatInteger(locale, CANDIDATE_PREDICTORS),
+  cohort: formatInteger(locale, COHORT.size),
+  casesNic2: formatInteger(locale, COHORT.cases.nic2),
+  casesNic3: formatInteger(locale, COHORT.cases.nic3),
+  prevalenceNic2: `${formatNumber(locale, COHORT.prevalence.nic2, 1)}%`,
+  prevalenceNic3: `${formatNumber(locale, COHORT.prevalence.nic3, 1)}%`,
+};
 ---
 
 <header class="method-head">
@@ -45,7 +58,7 @@ const hpv31 = GENOTYPE_RISK.find((g) => g.genotype === 'HPV31')!;
 </header>
 
 <section id={d.ids.design} class="method-section" data-section="design" aria-label={d.nav.design}>
-  <p class="lead" data-design-text>{fill(d.designText, { period })}</p>
+  <p class="lead" data-design-text>{fill(d.designText, values)}</p>
   <dl class="stats">
     <div class="stat card">
       <dt>{d.statCohort}</dt>
@@ -64,10 +77,6 @@ const hpv31 = GENOTYPE_RISK.find((g) => g.genotype === 'HPV31')!;
         </div>
       ))
     }
-    <div class="stat card" data-stat="predictors">
-      <dt>{d.statPredictors}</dt>
-      <dd>{CANDIDATE_PREDICTORS === null ? tbd : formatInteger(locale, CANDIDATE_PREDICTORS)}</dd>
-    </div>
   </dl>
 </section>
 
@@ -81,18 +90,12 @@ const hpv31 = GENOTYPE_RISK.find((g) => g.genotype === 'HPV31')!;
             {String(i + 1).padStart(2, '0')}
           </span>
           <h3>{d.steps[key].title}</h3>
-          <p>
-            {fill(d.steps[key].text, {
-              ...(key === 'population' ? { period } : {}),
-              ...(key === 'modelling'
-                ? { n: CANDIDATE_PREDICTORS === null ? tbd : formatInteger(locale, CANDIDATE_PREDICTORS) }
-                : {}),
-            })}
-          </p>
+          <p>{fill(d.steps[key].text, values)}</p>
         </li>
       ))
     }
   </ol>
+  <p class="note steps-legend" data-steps-legend>{d.stepsLegend}</p>
 </section>
 
 <section id={d.ids.model} class="method-section" data-section="model">
@@ -111,35 +114,19 @@ const hpv31 = GENOTYPE_RISK.find((g) => g.genotype === 'HPV31')!;
       </ul>
     </div>
   </div>
-  <p class="note">{d.alcoholNote}</p>
 
   <div class="performance">
     {
       OUTCOMES.map((o) => {
-        const m = METRICS[o];
-        const rows: [string, string][] = [
-          [d.aucApparent, n3(m.aucApparent)],
-          [d.aucCrossValidated, n3(m.aucCrossValidated)],
-          ...(m.aucBootstrapCorrected === null ? [] : [[d.aucBootstrapCorrected, n3(m.aucBootstrapCorrected)] as [string, string]]),
-          ...(m.brier === null ? [] : [[d.brier, n3(m.brier)] as [string, string]]),
-          [d.cutoff, n3(cutoff(o))],
-        ];
         return (
           <article class="perf card" data-outcome={o} data-performance={o}>
             <h3>{fill(d.performanceTitle, { outcome: dict.outcome[o] })}</h3>
             <dl>
-              {rows.map(([label, value]) => (
-                <div>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
+              <div>
+                <dt>{d.aucApparent}</dt>
+                <dd>{n3(METRICS[o].aucApparent)}</dd>
+              </div>
             </dl>
-            {m.estimatedOnVersion && (
-              <p class="note" data-v21-note>
-                {d.v21Note}
-              </p>
-            )}
           </article>
         );
       })
@@ -165,17 +152,6 @@ const hpv31 = GENOTYPE_RISK.find((g) => g.genotype === 'HPV31')!;
 <section id={d.ids.genotype} class="method-section" data-section="genotype">
   <h2>{d.genotypeTitle}</h2>
   <GenotypeRiskBars locale={locale} data={genotypeRiskSorted()} caption={d.genotypeCaption} />
-</section>
-
-<section id={d.ids.hpv31} class="method-section" data-section="hpv31">
-  <p class="highlight" data-hpv31>
-    <Rich
-      text={fill(d.hpv31, {
-        or: formatNumber(locale, oddsRatio('nic2', 'HPV31'), 2),
-        percent: `${formatNumber(locale, hpv31.cin2, 1)}%`,
-      })}
-    />
-  </p>
 </section>
 
 <section id={d.ids.credits} class="method-section credits" data-section="credits">
@@ -259,7 +235,7 @@ const hpv31 = GENOTYPE_RISK.find((g) => g.genotype === 'HPV31')!;
 
   .steps {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     margin: 0;
     padding: 0;
@@ -349,10 +325,6 @@ const hpv31 = GENOTYPE_RISK.find((g) => g.genotype === 'HPV31')!;
     font-variant-numeric: tabular-nums;
   }
 
-  .perf .note {
-    margin: 0.75rem 0 0;
-  }
-
   .band-strip {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -391,20 +363,28 @@ const hpv31 = GENOTYPE_RISK.find((g) => g.genotype === 'HPV31')!;
     color: var(--band-vhigh-ink);
   }
 
-  .highlight {
-    margin: 0;
-    padding: 1.25rem 1.5rem;
-    border-radius: var(--radius);
-    background: var(--nic2-soft);
-    color: var(--ink);
-  }
-
   .credits p {
     max-width: 50rem;
   }
 
   .credits-names {
     color: var(--ink-2);
+  }
+
+  .steps-legend {
+    margin: 1rem 0 0;
+  }
+
+  @media (min-width: 640px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   @media (min-width: 720px) {

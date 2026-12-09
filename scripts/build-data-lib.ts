@@ -9,7 +9,6 @@ import {
   FIGURE_LANGS,
   FIGURES,
   figureFileName,
-  LEGACY_VARIABLES,
   MODEL_VARIABLES,
   MODES,
   OUTCOME_LABEL,
@@ -124,11 +123,10 @@ function readCoefficients(path: string, mode: Mode): { intercept: number; coeffi
   const expected = MODEL_VARIABLES[mode];
   const missing = expected.filter((v) => !values.has(v));
   if (missing.length > 0) throw new Error(`variável faltando: ${missing.join(', ')}`);
-  const legacy = Object.keys(LEGACY_VARIABLES).filter((v) => values.has(v));
-  const extra = [...values.keys()].filter((v) => v !== 'const' && !expected.includes(v) && !legacy.includes(v));
+  const extra = [...values.keys()].filter((v) => v !== 'const' && !expected.includes(v));
   if (extra.length > 0) throw new Error(`variável inesperada: ${extra.join(', ')}`);
   const coefficients: Record<string, number> = {};
-  for (const v of [...expected, ...legacy]) coefficients[v] = values.get(v)!;
+  for (const v of expected) coefficients[v] = values.get(v)!;
   return { intercept, coefficients };
 }
 

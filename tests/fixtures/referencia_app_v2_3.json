@@ -1,6 +1,6 @@
 {
  "description": "Casos sintéticos calculados pelo app.py v2.3 com os arquivos de pipeline-data/. Gerado por tools/gerar_casos_referencia.py.",
- "pipelineVersion": "2.3",
+ "pipelineVersion": "3.0",
  "outcomes": [
   "nic2",
   "nic3"
@@ -70,9 +70,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.603686852199644,
-    "probability": 0.026501708886765736,
-    "display": "2.7",
+    "linearPredictor": -3.6240872637686263,
+    "probability": 0.025980444418435694,
+    "display": "2.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -140,8 +140,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.6642552719351302,
-    "probability": 0.02498309844026401,
+    "linearPredictor": -3.6710851755205525,
+    "probability": 0.02481726785858804,
     "display": "2.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -210,9 +210,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.4846852916969677,
-    "probability": 0.18472077645369073,
-    "display": "18.5",
+    "linearPredictor": -1.509522219818686,
+    "probability": 0.18100961094354506,
+    "display": "18.1",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -280,9 +280,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.5615015071646532,
-    "probability": 0.17343129608432653,
-    "display": "17.3",
+    "linearPredictor": -1.5819159827218314,
+    "probability": 0.17052430327606483,
+    "display": "17.1",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -350,9 +350,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.9346393332924219,
-    "probability": 0.1262379646960771,
-    "display": "12.6",
+    "linearPredictor": -1.9543878357306372,
+    "probability": 0.1240756970373659,
+    "display": "12.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -420,9 +420,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.541202179045701,
-    "probability": 0.028162366563939466,
-    "display": "2.8",
+    "linearPredictor": -3.5661622826419395,
+    "probability": 0.027487213711959512,
+    "display": "2.7",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -490,9 +490,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.520669727410749,
-    "probability": 0.028729801685232953,
-    "display": "2.9",
+    "linearPredictor": -3.539767188666591,
+    "probability": 0.028201667774450746,
+    "display": "2.8",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -560,9 +560,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.7033218746070933,
-    "probability": 0.06277762416858383,
-    "display": "6.3",
+    "linearPredictor": -2.730152456741583,
+    "probability": 0.061217400570683186,
+    "display": "6.1",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -630,9 +630,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.4296043718750293,
-    "probability": 0.08094289356430845,
-    "display": "8.1",
+    "linearPredictor": -2.450257645261514,
+    "probability": 0.07941971012569014,
+    "display": "7.9",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -700,8 +700,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.163464139467017,
-    "probability": 0.015315375708633634,
+    "linearPredictor": -4.182248868227732,
+    "probability": 0.015034650851594751,
     "display": "1.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -770,9 +770,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.28602457361788,
-    "probability": 0.03605375283815236,
-    "display": "3.6",
+    "linearPredictor": -3.3076795284554144,
+    "probability": 0.03530867386887253,
+    "display": "3.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -840,9 +840,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.5531248647683646,
-    "probability": 0.17463539875151202,
-    "display": "17.5",
+    "linearPredictor": -1.5610259652046878,
+    "probability": 0.17349947698163237,
+    "display": "17.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -910,9 +910,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.672221378381671,
-    "probability": 0.1581282361171506,
-    "display": "15.8",
+    "linearPredictor": -1.6790139339329129,
+    "probability": 0.15722608443960925,
+    "display": "15.7",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -980,9 +980,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.5485519554350793,
-    "probability": 0.07252382653488096,
-    "display": "7.3",
+    "linearPredictor": -2.555443384042435,
+    "probability": 0.07206164402889878,
+    "display": "7.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -1050,8 +1050,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 4.2043818194196385,
-    "probability": 0.9852896135944645,
+    "linearPredictor": 4.170604101883082,
+    "probability": 0.9847919289459313,
     "display": "98.5",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -1120,9 +1120,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.5546123452851461,
-    "probability": 0.8255788997768236,
-    "display": "82.6",
+    "linearPredictor": 1.546687067861069,
+    "probability": 0.824434726341069,
+    "display": "82.4",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -1190,9 +1190,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.603686852199644,
-    "probability": 0.026501708886765736,
-    "display": "2.7",
+    "linearPredictor": -3.6240872637686263,
+    "probability": 0.025980444418435694,
+    "display": "2.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -1260,9 +1260,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.603686852199644,
-    "probability": 0.026501708886765736,
-    "display": "2.7",
+    "linearPredictor": -3.6240872637686263,
+    "probability": 0.025980444418435694,
+    "display": "2.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -1330,9 +1330,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.603686852199644,
-    "probability": 0.026501708886765736,
-    "display": "2.7",
+    "linearPredictor": -3.6240872637686263,
+    "probability": 0.025980444418435694,
+    "display": "2.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -1400,9 +1400,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.2760347817913904,
-    "probability": 0.2182259473500478,
-    "display": "21.8",
+    "linearPredictor": -1.2899608796536364,
+    "probability": 0.21585943242061,
+    "display": "21.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -1470,9 +1470,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.2760347817913904,
-    "probability": 0.2182259473500478,
-    "display": "21.8",
+    "linearPredictor": -1.2899608796536364,
+    "probability": 0.21585943242061,
+    "display": "21.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -1540,9 +1540,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.2760347817913904,
-    "probability": 0.2182259473500478,
-    "display": "21.8",
+    "linearPredictor": -1.2899608796536364,
+    "probability": 0.21585943242061,
+    "display": "21.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -1610,8 +1610,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.6642552719351302,
-    "probability": 0.02498309844026401,
+    "linearPredictor": -3.6710851755205525,
+    "probability": 0.02481726785858804,
     "display": "2.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -1680,8 +1680,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.6642552719351302,
-    "probability": 0.02498309844026401,
+    "linearPredictor": -3.6710851755205525,
+    "probability": 0.02481726785858804,
     "display": "2.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -1750,8 +1750,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.6642552719351302,
-    "probability": 0.02498309844026401,
+    "linearPredictor": -3.6710851755205525,
+    "probability": 0.02481726785858804,
     "display": "2.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -1820,9 +1820,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.3798250509683616,
-    "probability": 0.20103709880133558,
-    "display": "20.1",
+    "linearPredictor": -1.3847862504252448,
+    "probability": 0.2002414068858806,
+    "display": "20.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -1890,9 +1890,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.3798250509683616,
-    "probability": 0.20103709880133558,
-    "display": "20.1",
+    "linearPredictor": -1.3847862504252448,
+    "probability": 0.2002414068858806,
+    "display": "20.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -1960,9 +1960,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.3798250509683616,
-    "probability": 0.20103709880133558,
-    "display": "20.1",
+    "linearPredictor": -1.3847862504252448,
+    "probability": 0.2002414068858806,
+    "display": "20.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -2030,8 +2030,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.3033255988859813,
-    "probability": 0.035457277718930286,
+    "linearPredictor": -3.3262588582743255,
+    "probability": 0.034681260187925146,
     "display": "3.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -2100,8 +2100,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.427003762015137,
-    "probability": 0.031462106274627435,
+    "linearPredictor": -3.4488940840660964,
+    "probability": 0.03080185725349503,
     "display": "3.1",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -2170,8 +2170,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.868711487476405,
-    "probability": 0.02045799246463961,
+    "linearPredictor": -3.8868770333224214,
+    "probability": 0.02009711823102812,
     "display": "2.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -2240,8 +2240,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.2220776678454195,
-    "probability": 0.014456093344631306,
+    "linearPredictor": -4.237263392727481,
+    "probability": 0.014241328242746576,
     "display": "1.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -2310,9 +2310,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.540107230177532,
-    "probability": 0.010559567630154457,
-    "display": "1.1",
+    "linearPredictor": -4.552611116192035,
+    "probability": 0.010429722570783827,
+    "display": "1.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -2380,8 +2380,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.610780466251335,
-    "probability": 0.009846143692372182,
+    "linearPredictor": -4.622688388073048,
+    "probability": 0.009730726038572236,
     "display": "1.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -2450,8 +2450,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.2768231353583053,
-    "probability": 0.03637490725042147,
+    "linearPredictor": -3.299979881318946,
+    "probability": 0.035571879468138425,
     "display": "3.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -2520,8 +2520,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.7345897878254175,
-    "probability": 0.023325875058771508,
+    "linearPredictor": -3.7550083418125904,
+    "probability": 0.02286520379900247,
     "display": "2.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -2590,8 +2590,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.4727839165738703,
-    "probability": 0.030096610326870513,
+    "linearPredictor": -3.493166185724662,
+    "probability": 0.02950730013172499,
     "display": "3.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -2660,9 +2660,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.0800751096965495,
-    "probability": 0.04393666021286654,
-    "display": "4.4",
+    "linearPredictor": -3.10040295159277,
+    "probability": 0.04309063664272099,
+    "display": "4.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -2730,9 +2730,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.03285162469036,
-    "probability": 0.11579663053587892,
-    "display": "11.6",
+    "linearPredictor": -2.0530343272410567,
+    "probability": 0.11374613826979546,
+    "display": "11.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -2800,9 +2800,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.7710457534388127,
-    "probability": 0.14541232749107322,
-    "display": "14.5",
+    "linearPredictor": -1.7911921711531282,
+    "probability": 0.14292662200260206,
+    "display": "14.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -2870,9 +2870,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.3295276776167517,
-    "probability": 0.03457199141617863,
-    "display": "3.5",
+    "linearPredictor": -3.3373407350858777,
+    "probability": 0.034312162969217117,
+    "display": "3.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -2940,8 +2940,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.4673566870419665,
-    "probability": 0.030255440192173935,
+    "linearPredictor": -3.4747649164413317,
+    "probability": 0.03003883714598369,
     "display": "3.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -3010,8 +3010,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.9596031492748764,
-    "probability": 0.018713796166608565,
+    "linearPredictor": -3.9655655641393834,
+    "probability": 0.01860461844751276,
     "display": "1.9",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -3080,8 +3080,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.353400319061204,
-    "probability": 0.012699644307940947,
+    "linearPredictor": -4.358206082297824,
+    "probability": 0.012639528799553167,
     "display": "1.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -3150,8 +3150,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.707817771868899,
-    "probability": 0.008943737212930531,
+    "linearPredictor": -4.71158254864042,
+    "probability": 0.008910428802127444,
     "display": "0.9",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -3220,8 +3220,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.786577205826164,
-    "probability": 0.008271961874356911,
+    "linearPredictor": -4.790110652272109,
+    "probability": 0.008243025424426845,
     "display": "0.8",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -3290,9 +3290,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.2999928898827773,
-    "probability": 0.0355714331922682,
-    "display": "3.6",
+    "linearPredictor": -3.3078926962239943,
+    "probability": 0.03530141367363402,
+    "display": "3.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -3360,8 +3360,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.791990720744212,
-    "probability": 0.022053347410013812,
+    "linearPredictor": -3.7988765949415826,
+    "probability": 0.021905327510217905,
     "display": "2.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -3430,8 +3430,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.5365198231260484,
-    "probability": 0.028290802643480054,
+    "linearPredictor": -3.543293756099522,
+    "probability": 0.0281051781327654,
     "display": "2.8",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -3500,8 +3500,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.153313476698803,
-    "probability": 0.040960916335666515,
+    "linearPredictor": -3.159919497836431,
+    "probability": 0.0407021967047218,
     "display": "4.1",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -3570,9 +3570,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.131429886226148,
-    "probability": 0.10607932417409889,
-    "display": "10.6",
+    "linearPredictor": -2.137588142468189,
+    "probability": 0.1054967733119314,
+    "display": "10.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -3640,9 +3640,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.8759589886079842,
-    "probability": 0.13285372234380874,
-    "display": "13.3",
+    "linearPredictor": -1.8820053036261284,
+    "probability": 0.13215870998447712,
+    "display": "13.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -3710,9 +3710,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.3085886145835093,
-    "probability": 0.03527772168087176,
-    "display": "3.5",
+    "linearPredictor": -3.340109696376495,
+    "probability": 0.034220532098152484,
+    "display": "3.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -3780,8 +3780,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.2235401989683155,
-    "probability": 0.014435271285892599,
+    "linearPredictor": -4.238397741560919,
+    "probability": 0.014225412443741108,
     "display": "1.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -3850,8 +3850,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.8378459190451895,
-    "probability": 0.021085763899659556,
+    "linearPredictor": -3.8542171436718027,
+    "probability": 0.020750479182402394,
     "display": "2.1",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -3920,9 +3920,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.604319969346711,
-    "probability": 0.1673787052655907,
-    "display": "16.7",
+    "linearPredictor": -1.6334142495352244,
+    "probability": 0.16336317993752902,
+    "display": "16.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -3990,8 +3990,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.3825820553641397,
-    "probability": 0.9154894185662685,
+    "linearPredictor": 2.376559847586947,
+    "probability": 0.9150223217836568,
     "display": "91.5",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -4060,9 +4060,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 3.9717277147331598,
-    "probability": 0.9815075599721598,
-    "display": "98.2",
+    "linearPredictor": 3.9618608290728443,
+    "probability": 0.9813276179218208,
+    "display": "98.1",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -4130,9 +4130,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.5239545498051497,
-    "probability": 0.9258041539358779,
-    "display": "92.6",
+    "linearPredictor": 2.5029315646988155,
+    "probability": 0.9243470781945371,
+    "display": "92.4",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -4200,8 +4200,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.174823521768545,
-    "probability": 0.10203423756300685,
+    "linearPredictor": -2.176955075907621,
+    "probability": 0.10183910324463347,
     "display": "10.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -4270,8 +4270,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.9370041973821905,
-    "probability": 0.019133339386825546,
+    "linearPredictor": -3.961991876210166,
+    "probability": 0.01866998095803246,
     "display": "1.9",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -4340,9 +4340,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.2091177928947445,
-    "probability": 0.09893469113608695,
-    "display": "9.9",
+    "linearPredictor": -2.2302061587846937,
+    "probability": 0.09707057010616799,
+    "display": "9.7",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -4410,8 +4410,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -5.204781952027329,
-    "probability": 0.005460269218604122,
+    "linearPredictor": -5.207783958596038,
+    "probability": 0.005443991136840303,
     "display": "0.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -4480,8 +4480,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.3656194620745263,
-    "probability": 0.20332851026751683,
+    "linearPredictor": -1.370127487134666,
+    "probability": 0.20259924974746743,
     "display": "20.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -4550,9 +4550,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.8767520857803945,
-    "probability": 0.9466851713414848,
-    "display": "94.7",
+    "linearPredictor": 2.8723653161725253,
+    "probability": 0.9464633263861488,
+    "display": "94.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -4620,8 +4620,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.3048579987904674,
-    "probability": 0.2133485590438693,
+    "linearPredictor": -1.3090113784248234,
+    "probability": 0.21265232330814168,
     "display": "21.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -4690,9 +4690,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.6531081504461538,
-    "probability": 0.16068931651464324,
-    "display": "16.1",
+    "linearPredictor": -1.6562787821366731,
+    "probability": 0.1602621588417595,
+    "display": "16.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -4760,9 +4760,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.1951693197431421,
-    "probability": 0.2323356821492968,
-    "display": "23.2",
+    "linearPredictor": -1.2011515312908707,
+    "probability": 0.23127042883209073,
+    "display": "23.1",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -4830,9 +4830,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.7139178454908804,
-    "probability": 0.6712662817777647,
-    "display": "67.1",
+    "linearPredictor": 0.7068850546730313,
+    "probability": 0.6697125057852119,
+    "display": "67.0",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -4900,9 +4900,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.7792826732788658,
-    "probability": 0.3144745069813939,
-    "display": "31.4",
+    "linearPredictor": -0.8146233525661513,
+    "probability": 0.3069061633189975,
+    "display": "30.7",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -4970,9 +4970,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.7902768484134786,
-    "probability": 0.057851863799260744,
-    "display": "5.8",
+    "linearPredictor": -2.8182427868332685,
+    "probability": 0.05634629423119546,
+    "display": "5.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -5040,8 +5040,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.8290514095510653,
-    "probability": 0.3038456819894582,
+    "linearPredictor": -0.8300302296747835,
+    "probability": 0.30363867830833563,
     "display": "30.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -5110,9 +5110,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.9562250126803504,
-    "probability": 0.04944312336939674,
-    "display": "4.9",
+    "linearPredictor": -2.9818323970158973,
+    "probability": 0.04825340616543434,
+    "display": "4.8",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -5180,9 +5180,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.3717899889507155,
-    "probability": 0.5918914319571298,
-    "display": "59.2",
+    "linearPredictor": 0.36570602362727067,
+    "probability": 0.5904209963116037,
+    "display": "59.0",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -5250,9 +5250,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.2379861231447427,
-    "probability": 0.22478672467125016,
-    "display": "22.5",
+    "linearPredictor": -1.2420631687731074,
+    "probability": 0.22407706552961848,
+    "display": "22.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -5320,9 +5320,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.26575725689009,
-    "probability": 0.90600108439758,
-    "display": "90.6",
+    "linearPredictor": 2.2573895254372105,
+    "probability": 0.905286037220889,
+    "display": "90.5",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -5390,9 +5390,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.084145410038193,
-    "probability": 0.25272233819737,
-    "display": "25.3",
+    "linearPredictor": -1.0878014323558673,
+    "probability": 0.25203250905369123,
+    "display": "25.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -5460,9 +5460,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 3.231262576365772,
-    "probability": 0.9619939416742369,
-    "display": "96.2",
+    "linearPredictor": 3.199834836422903,
+    "probability": 0.960828061332568,
+    "display": "96.1",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -5530,9 +5530,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.0781494831922297,
-    "probability": 0.4804725665828749,
-    "display": "48.0",
+    "linearPredictor": -0.0863346275747745,
+    "probability": 0.4784297395720269,
+    "display": "47.8",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -5600,8 +5600,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.2497516980951178,
-    "probability": 0.7772568759668504,
+    "linearPredictor": 1.2475679830179192,
+    "probability": 0.7768785834918757,
     "display": "77.7",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -5670,8 +5670,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.39106863414246507,
-    "probability": 0.5965399247204812,
+    "linearPredictor": 0.39143824424082607,
+    "probability": 0.5966288793197215,
     "display": "59.7",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -5740,9 +5740,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.9132765883895049,
-    "probability": 0.12861319179057443,
-    "display": "12.9",
+    "linearPredictor": -1.9387011008188242,
+    "probability": 0.12579062359314258,
+    "display": "12.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -5810,9 +5810,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.6344748820615687,
-    "probability": 0.8367817309501604,
-    "display": "83.7",
+    "linearPredictor": 1.619088274716189,
+    "probability": 0.8346693533670645,
+    "display": "83.5",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -5880,9 +5880,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.790723062222116,
-    "probability": 0.14298409681751734,
-    "display": "14.3",
+    "linearPredictor": -1.8068148765055003,
+    "probability": 0.14102351751076414,
+    "display": "14.1",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -5950,8 +5950,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.9365487292182524,
-    "probability": 0.718401989936702,
+    "linearPredictor": 0.9363406546660189,
+    "probability": 0.7183598944231858,
     "display": "71.8",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -6020,9 +6020,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.699328744250265,
-    "probability": 0.9369870230551569,
-    "display": "93.7",
+    "linearPredictor": 2.6868543719359166,
+    "probability": 0.936246479701054,
+    "display": "93.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -6090,9 +6090,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.9453637676854993,
-    "probability": 0.2798181608797616,
-    "display": "28.0",
+    "linearPredictor": -0.9735345620826376,
+    "probability": 0.2741765498799179,
+    "display": "27.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -6160,8 +6160,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.782222238863143,
-    "probability": 0.008307764618422258,
+    "linearPredictor": -4.794364985337928,
+    "probability": 0.008208318582422644,
     "display": "0.8",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -6230,9 +6230,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.15094931498641007,
-    "probability": 0.46233416429670543,
-    "display": "46.2",
+    "linearPredictor": -0.15650187404335814,
+    "probability": 0.4609541941871635,
+    "display": "46.1",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -6300,9 +6300,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.5851378229655434,
-    "probability": 0.6422487605118996,
-    "display": "64.2",
+    "linearPredictor": 0.5806849384970528,
+    "probability": 0.6412249954411817,
+    "display": "64.1",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -6370,8 +6370,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.694282358830771,
-    "probability": 0.06331158521577518,
+    "linearPredictor": -2.6993888525243097,
+    "probability": 0.06300942810480592,
     "display": "6.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -6440,9 +6440,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.5150732390977992,
-    "probability": 0.1801881560369573,
-    "display": "18.0",
+    "linearPredictor": -1.5413497750554304,
+    "probability": 0.1763391428697362,
+    "display": "17.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -6510,9 +6510,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.15514378398509426,
-    "probability": 0.461291664035032,
-    "display": "46.1",
+    "linearPredictor": -0.1610914300709222,
+    "probability": 0.4598140086284123,
+    "display": "46.0",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -6580,9 +6580,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.245622323267313,
-    "probability": 0.9042722562143302,
-    "display": "90.4",
+    "linearPredictor": 2.229432265648582,
+    "probability": 0.9028615786510608,
+    "display": "90.3",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -6650,8 +6650,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.875477700183301,
-    "probability": 0.00757364989014579,
+    "linearPredictor": -4.884571839000107,
+    "probability": 0.00750560091354737,
     "display": "0.8",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -6720,9 +6720,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.1649005617234176,
-    "probability": 0.4588680230843012,
-    "display": "45.9",
+    "linearPredictor": -0.17035637419705202,
+    "probability": 0.45751360762683146,
+    "display": "45.8",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -6790,8 +6790,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.225303221031594,
-    "probability": 0.014410210417606813,
+    "linearPredictor": -4.243566481123617,
+    "probability": 0.014153112644338748,
     "display": "1.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -6860,9 +6860,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.5527201781336963,
-    "probability": 0.36523353744805825,
-    "display": "36.5",
+    "linearPredictor": -0.5701592404804651,
+    "probability": 0.3612000817533108,
+    "display": "36.1",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -6930,9 +6930,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.213123982699893,
-    "probability": 0.0985781262490846,
-    "display": "9.9",
+    "linearPredictor": -2.217487962682535,
+    "probability": 0.09819101964283183,
+    "display": "9.8",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -7000,8 +7000,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.57283635371823,
-    "probability": 0.07090721927637395,
+    "linearPredictor": -2.5768166350178383,
+    "probability": 0.07064544821711323,
     "display": "7.1",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -7070,8 +7070,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.772661287137733,
-    "probability": 0.058819512106579534,
+    "linearPredictor": -2.775295909968544,
+    "probability": 0.058673829391642555,
     "display": "5.9",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -7140,9 +7140,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.31397440073442484,
-    "probability": 0.5778550696444649,
-    "display": "57.8",
+    "linearPredictor": 0.31159119323460827,
+    "probability": 0.5772736057593557,
+    "display": "57.7",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -7210,8 +7210,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.428775079636291,
-    "probability": 0.19328961276520354,
+    "linearPredictor": -1.432871857945511,
+    "probability": 0.19265160985069707,
     "display": "19.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -7280,8 +7280,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.189805230039253,
-    "probability": 0.014923160729817277,
+    "linearPredictor": -4.192706894432365,
+    "probability": 0.014880564913247057,
     "display": "1.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -7350,9 +7350,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.4885704840957987,
-    "probability": 0.1841363868859326,
-    "display": "18.4",
+    "linearPredictor": -1.4946473933577542,
+    "probability": 0.18322520352368213,
+    "display": "18.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -7420,8 +7420,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 3.3448641252948668,
-    "probability": 0.9659362518441275,
+    "linearPredictor": 3.3400391589845153,
+    "probability": 0.9657771366006147,
     "display": "96.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -7490,9 +7490,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.36839992065882954,
-    "probability": 0.591072286346089,
-    "display": "59.1",
+    "linearPredictor": 0.3641062814051844,
+    "probability": 0.5900340842946005,
+    "display": "59.0",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -7560,9 +7560,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.9933279558232011,
-    "probability": 0.729744754565004,
-    "display": "73.0",
+    "linearPredictor": 0.9750852277706948,
+    "probability": 0.7261319303526516,
+    "display": "72.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -7630,8 +7630,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.8970213629705097,
-    "probability": 0.019898313220152196,
+    "linearPredictor": -3.9059596049097176,
+    "probability": 0.01972474230992142,
     "display": "2.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -7700,9 +7700,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.5284932773390083,
-    "probability": 0.17821424425974194,
-    "display": "17.8",
+    "linearPredictor": -1.5365465466705985,
+    "probability": 0.17703786619384324,
+    "display": "17.7",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -7770,8 +7770,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.9385436545590655,
-    "probability": 0.28119461142098867,
+    "linearPredictor": -0.9417829103602398,
+    "probability": 0.28054034372253156,
     "display": "28.1",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -7840,9 +7840,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.41994767925697496,
-    "probability": 0.3965292700973306,
-    "display": "39.7",
+    "linearPredictor": -0.4332188267980535,
+    "probability": 0.3933579679637129,
+    "display": "39.3",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -7910,9 +7910,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.13378404277816655,
-    "probability": 0.5333962146194513,
-    "display": "53.3",
+    "linearPredictor": 0.12632768507705794,
+    "probability": 0.5315399876966083,
+    "display": "53.2",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -7980,9 +7980,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.25760814067442,
-    "probability": 0.09469521966372198,
-    "display": "9.5",
+    "linearPredictor": -2.2848312686989316,
+    "probability": 0.09238704456597448,
+    "display": "9.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -8050,9 +8050,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.4259801087527888,
-    "probability": 0.19372580268720122,
-    "display": "19.4",
+    "linearPredictor": -1.4394375806649666,
+    "probability": 0.19163245752648067,
+    "display": "19.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -8120,8 +8120,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.3973952008100445,
-    "probability": 0.03237697035121942,
+    "linearPredictor": -3.422746793731321,
+    "probability": 0.031592084695264776,
     "display": "3.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -8190,9 +8190,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.0093114569388788,
-    "probability": 0.2671146213646568,
-    "display": "26.7",
+    "linearPredictor": -1.0286266470280423,
+    "probability": 0.26335044390287565,
+    "display": "26.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -8260,9 +8260,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.2828522824569704,
-    "probability": 0.9074468802036697,
-    "display": "90.7",
+    "linearPredictor": 2.2667845373611466,
+    "probability": 0.9060885343260208,
+    "display": "90.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -8330,9 +8330,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.21239069199386737,
-    "probability": 0.4471010328356844,
-    "display": "44.7",
+    "linearPredictor": -0.23943340600418267,
+    "probability": 0.44042598363679,
+    "display": "44.0",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -8400,9 +8400,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.0395731515162159,
-    "probability": 0.7387676369848469,
-    "display": "73.9",
+    "linearPredictor": 1.0143978369328217,
+    "probability": 0.7338799305309492,
+    "display": "73.4",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -8470,9 +8470,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.8159460190790964,
-    "probability": 0.05646854107578663,
-    "display": "5.6",
+    "linearPredictor": -2.8346913707051993,
+    "probability": 0.05547805569841195,
+    "display": "5.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -8540,9 +8540,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.1524405685345467,
-    "probability": 0.5380365125369279,
-    "display": "53.8",
+    "linearPredictor": 0.11878323352237025,
+    "probability": 0.5296609415983564,
+    "display": "53.0",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -8610,9 +8610,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.3240505945368346,
-    "probability": 0.21014516949223333,
-    "display": "21.0",
+    "linearPredictor": -1.3290099063718195,
+    "probability": 0.20932318546837694,
+    "display": "20.9",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -8680,9 +8680,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.9762575267290114,
-    "probability": 0.27363500298822657,
-    "display": "27.4",
+    "linearPredictor": -0.9810468721187353,
+    "probability": 0.2726841107417884,
+    "display": "27.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -8750,8 +8750,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.3783222145135468,
-    "probability": 0.5934683778269358,
+    "linearPredictor": 0.3745802280131558,
+    "probability": 0.5925652576402505,
     "display": "59.3",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -8820,8 +8820,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.1038401991040376,
-    "probability": 0.04294912813047413,
+    "linearPredictor": -3.111022684086163,
+    "probability": 0.04265486294011233,
     "display": "4.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -8890,8 +8890,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.977110662512474,
-    "probability": 0.01839498981677193,
+    "linearPredictor": -3.9900635055086173,
+    "probability": 0.01816255852036624,
     "display": "1.8",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -8960,9 +8960,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.6124924074196072,
-    "probability": 0.3514908559501243,
-    "display": "35.1",
+    "linearPredictor": -0.6174878907831036,
+    "probability": 0.3503530068323226,
+    "display": "35.0",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -9030,9 +9030,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.6161177551889422,
-    "probability": 0.649335078485423,
-    "display": "64.9",
+    "linearPredictor": 0.60773350955425,
+    "probability": 0.6474236117732817,
+    "display": "64.7",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -9100,9 +9100,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.1246267688344185,
-    "probability": 0.1067261709758862,
-    "display": "10.7",
+    "linearPredictor": -2.14274680820564,
+    "probability": 0.10501095422203399,
+    "display": "10.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -9170,9 +9170,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.5467253512341026,
-    "probability": 0.028011594796981676,
-    "display": "2.8",
+    "linearPredictor": -3.5691292383285433,
+    "probability": 0.027408013132483443,
+    "display": "2.7",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -9240,9 +9240,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.439490934857743,
-    "probability": 0.8083758074066619,
-    "display": "80.8",
+    "linearPredictor": 1.4239520553424736,
+    "probability": 0.805957226472182,
+    "display": "80.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -9310,8 +9310,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.5405100102824452,
-    "probability": 0.17646114652343756,
+    "linearPredictor": -1.5451409076597407,
+    "probability": 0.17578918041961708,
     "display": "17.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -9380,8 +9380,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 3.2119227399992747,
-    "probability": 0.9612804940174243,
+    "linearPredictor": 3.205144960549999,
+    "probability": 0.9610274327769773,
     "display": "96.1",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -9450,9 +9450,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.13601216444059525,
-    "probability": 0.46604928149546265,
-    "display": "46.6",
+    "linearPredictor": -0.1502808592690505,
+    "probability": 0.46250033405539775,
+    "display": "46.3",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -9520,9 +9520,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.9126507293262527,
-    "probability": 0.28645772243731854,
-    "display": "28.6",
+    "linearPredictor": -0.9189976837853415,
+    "probability": 0.2851621671483947,
+    "display": "28.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -9590,9 +9590,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.30673834553520024,
-    "probability": 0.5760889292826961,
-    "display": "57.6",
+    "linearPredictor": 0.2996939538194109,
+    "probability": 0.5743676995750869,
+    "display": "57.4",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -9660,9 +9660,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.821394720077733,
-    "probability": 0.8607333982388722,
-    "display": "86.1",
+    "linearPredictor": 1.8159373416363593,
+    "probability": 0.860077925786057,
+    "display": "86.0",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -9730,9 +9730,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.2138546218792676,
-    "probability": 0.03864766479101954,
-    "display": "3.9",
+    "linearPredictor": -3.23820774992794,
+    "probability": 0.03775294484738156,
+    "display": "3.8",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -9800,9 +9800,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.5604929841549545,
-    "probability": 0.6365665996275628,
-    "display": "63.7",
+    "linearPredictor": 0.553261430587107,
+    "probability": 0.6348919362830915,
+    "display": "63.5",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -9870,9 +9870,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.285840052056611,
-    "probability": 0.2165577574276367,
-    "display": "21.7",
+    "linearPredictor": -1.293663910817874,
+    "probability": 0.21523330156185336,
+    "display": "21.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -9940,8 +9940,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.04996155797282645,
-    "probability": 0.5124877919768688,
+    "linearPredictor": 0.0463593910302591,
+    "probability": 0.5115877724684786,
     "display": "51.2",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -10010,9 +10010,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 3.5353004862364337,
-    "probability": 0.9716756579705194,
-    "display": "97.2",
+    "linearPredictor": 3.5031833376544275,
+    "probability": 0.9707782092430703,
+    "display": "97.1",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -10080,8 +10080,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.1559334746297516,
-    "probability": 0.10377806262192167,
+    "linearPredictor": -2.155368196328593,
+    "probability": 0.103830649902708,
     "display": "10.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -10150,9 +10150,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.18437801243247098,
-    "probability": 0.4540356373460735,
-    "display": "45.4",
+    "linearPredictor": -0.19262144827126493,
+    "probability": 0.45199298001870236,
+    "display": "45.2",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -10220,9 +10220,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.707447860360867,
-    "probability": 0.06253530270485833,
-    "display": "6.3",
+    "linearPredictor": -2.7212503191539628,
+    "probability": 0.061731007718979845,
+    "display": "6.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -10290,9 +10290,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.015608226924677115,
-    "probability": 0.4960980224840984,
-    "display": "49.6",
+    "linearPredictor": -0.03450776938143485,
+    "probability": 0.4913739136230007,
+    "display": "49.1",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -10360,9 +10360,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.6241974700205009,
-    "probability": 0.6511725946347651,
-    "display": "65.1",
+    "linearPredictor": 0.6068841886441042,
+    "probability": 0.6472297161837048,
+    "display": "64.7",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -10430,9 +10430,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.7229128787043713,
-    "probability": 0.8485036531596927,
-    "display": "84.9",
+    "linearPredictor": 1.7127890031010806,
+    "probability": 0.8471976809208495,
+    "display": "84.7",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -10500,9 +10500,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.6685742419265552,
-    "probability": 0.3388161653570033,
-    "display": "33.9",
+    "linearPredictor": -0.691392979580923,
+    "probability": 0.3337232696775755,
+    "display": "33.4",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -10570,9 +10570,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.0007760922715425,
-    "probability": 0.7312111402664528,
-    "display": "73.1",
+    "linearPredictor": 0.9851925211259548,
+    "probability": 0.7281373101452929,
+    "display": "72.8",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -10640,9 +10640,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.9414604286226118,
-    "probability": 0.8745124991661418,
-    "display": "87.5",
+    "linearPredictor": 1.934068359540126,
+    "probability": 0.8736990423492955,
+    "display": "87.4",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -10710,9 +10710,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.9791514248961382,
-    "probability": 0.878590674440346,
-    "display": "87.9",
+    "linearPredictor": 1.9748488828138488,
+    "probability": 0.8781309780520825,
+    "display": "87.8",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -10780,8 +10780,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.951358622100169,
-    "probability": 0.9503276614468472,
+    "linearPredictor": 2.943705941467524,
+    "probability": 0.9499651692213378,
     "display": "95.0",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -10850,9 +10850,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.04046532080008439,
-    "probability": 0.5101149500171966,
-    "display": "51.0",
+    "linearPredictor": 0.026513540619813813,
+    "probability": 0.5066279968871166,
+    "display": "50.7",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -10920,9 +10920,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.9456367811687085,
-    "probability": 0.12502990267782313,
-    "display": "12.5",
+    "linearPredictor": -1.9585373771878616,
+    "probability": 0.12362542409360847,
+    "display": "12.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -10990,9 +10990,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.1580401504723414,
-    "probability": 0.23902358240301258,
-    "display": "23.9",
+    "linearPredictor": -1.1783451681063513,
+    "probability": 0.23534986985999165,
+    "display": "23.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -11060,8 +11060,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.5232294659448833,
-    "probability": 0.3720973871483892,
+    "linearPredictor": -0.5232960329340749,
+    "probability": 0.37208183450810695,
     "display": "37.2",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -11130,9 +11130,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.6919055760542567,
-    "probability": 0.3336093025176866,
-    "display": "33.4",
+    "linearPredictor": -0.6989270136525534,
+    "probability": 0.33205016563411566,
+    "display": "33.2",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -11200,9 +11200,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.3447978030081459,
-    "probability": 0.4146445061529767,
-    "display": "41.5",
+    "linearPredictor": -0.34106232988107177,
+    "probability": 0.4155514475373651,
+    "display": "41.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -11270,9 +11270,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.35062453834967483,
-    "probability": 0.5867690196429579,
-    "display": "58.7",
+    "linearPredictor": 0.3442910945350739,
+    "probability": 0.5852325030671426,
+    "display": "58.5",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -11340,9 +11340,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.14920598845431204,
-    "probability": 0.5372324490060061,
-    "display": "53.7",
+    "linearPredictor": 0.14494676319426436,
+    "probability": 0.5361733807169375,
+    "display": "53.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -11410,8 +11410,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.7892663287800494,
-    "probability": 0.31232622455993236,
+    "linearPredictor": -0.7930281190737096,
+    "probability": 0.31151884363463594,
     "display": "31.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -11480,9 +11480,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.0526523506761125,
-    "probability": 0.2587161020414392,
-    "display": "25.9",
+    "linearPredictor": -1.069744295806837,
+    "probability": 0.2554517150808564,
+    "display": "25.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -11550,8 +11550,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.2715269024027918,
-    "probability": 0.9064912957363862,
+    "linearPredictor": 2.269421758039207,
+    "probability": 0.9063127007778362,
     "display": "90.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -11620,9 +11620,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.259569109285118,
-    "probability": 0.09452724323776203,
-    "display": "9.5",
+    "linearPredictor": -2.2845025762214504,
+    "probability": 0.09241460967484824,
+    "display": "9.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -11690,8 +11690,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.05433620048505,
-    "probability": 0.01705120419628873,
+    "linearPredictor": -4.082352971286712,
+    "probability": 0.016587928938083373,
     "display": "1.7",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -11760,9 +11760,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.041445789534130306,
-    "probability": 0.48964003556275093,
-    "display": "49.0",
+    "linearPredictor": -0.07888875664685174,
+    "probability": 0.48028803279181315,
+    "display": "48.0",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -11830,8 +11830,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.7970552300463656,
-    "probability": 0.8577900919953718,
+    "linearPredictor": 1.7948848330457903,
+    "probability": 0.8575251277510529,
     "display": "85.8",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -11900,9 +11900,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.1344185481121847,
-    "probability": 0.7566534044254087,
-    "display": "75.7",
+    "linearPredictor": 1.1304797696934359,
+    "probability": 0.7559274280241662,
+    "display": "75.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -11970,8 +11970,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.873465034664834,
-    "probability": 0.020362950760554766,
+    "linearPredictor": -3.8788181481054522,
+    "probability": 0.02025643897122752,
     "display": "2.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -12040,9 +12040,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.809071620369871,
-    "probability": 0.056835926689473626,
-    "display": "5.7",
+    "linearPredictor": -2.8159103942519157,
+    "probability": 0.056470439191046405,
+    "display": "5.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -12110,9 +12110,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.3777343276517406,
-    "probability": 0.20137312316444858,
-    "display": "20.1",
+    "linearPredictor": -1.3871209657252406,
+    "probability": 0.19986777605974815,
+    "display": "20.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -12180,9 +12180,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.1096864761192837,
-    "probability": 0.24792934372349765,
-    "display": "24.8",
+    "linearPredictor": -1.1273263346793292,
+    "probability": 0.24465485381571708,
+    "display": "24.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -12250,9 +12250,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.661534168064348,
-    "probability": 0.9347183439085458,
-    "display": "93.5",
+    "linearPredictor": 2.6551777229011466,
+    "probability": 0.9343294004259326,
+    "display": "93.4",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -12320,9 +12320,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.157078236692528,
-    "probability": 0.7608014099201161,
-    "display": "76.1",
+    "linearPredictor": 1.151757577708457,
+    "probability": 0.7598317992550558,
+    "display": "76.0",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -12390,9 +12390,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.3601166349286285,
-    "probability": 0.41093133220733596,
-    "display": "41.1",
+    "linearPredictor": -0.371295759132747,
+    "probability": 0.40822795762305497,
+    "display": "40.8",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -12460,9 +12460,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.8283527517725957,
-    "probability": 0.6960065152338665,
-    "display": "69.6",
+    "linearPredictor": 0.82184748216205,
+    "probability": 0.6946283685024751,
+    "display": "69.5",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -12530,9 +12530,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.13576937683897536,
-    "probability": 0.53389030095586,
-    "display": "53.4",
+    "linearPredictor": 0.12879093798262298,
+    "probability": 0.5321533025917371,
+    "display": "53.2",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -12600,8 +12600,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.3987113336990573,
-    "probability": 0.19802068295603054,
+    "linearPredictor": -1.4009488256849458,
+    "probability": 0.19766559030354972,
     "display": "19.8",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -12670,9 +12670,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.2789119884500089,
-    "probability": 0.7822645158724673,
-    "display": "78.2",
+    "linearPredictor": 1.2742892398584036,
+    "probability": 0.7814761108240069,
+    "display": "78.1",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -12740,9 +12740,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.8748815764786797,
-    "probability": 0.13297789321742198,
-    "display": "13.3",
+    "linearPredictor": -1.905122680070752,
+    "probability": 0.12952978588968292,
+    "display": "13.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -12810,8 +12810,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.332759503288919,
-    "probability": 0.03446428562071887,
+    "linearPredictor": -3.335026412526163,
+    "probability": 0.03438893037528579,
     "display": "3.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -12880,9 +12880,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.6227546372063432,
-    "probability": 0.6508447882676115,
-    "display": "65.1",
+    "linearPredictor": 0.6166336665510687,
+    "probability": 0.6494525419519598,
+    "display": "64.9",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -12950,9 +12950,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.2484493860497758,
-    "probability": 0.22296867293471256,
-    "display": "22.3",
+    "linearPredictor": -1.2529338508457344,
+    "probability": 0.22219268840313433,
+    "display": "22.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -13020,9 +13020,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.46235222015785377,
-    "probability": 0.38642796041334493,
-    "display": "38.6",
+    "linearPredictor": -0.46865099592197024,
+    "probability": 0.3849355844402519,
+    "display": "38.5",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -13090,9 +13090,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.4199506620614182,
-    "probability": 0.1946693183403285,
-    "display": "19.5",
+    "linearPredictor": -1.423500549182478,
+    "probability": 0.1941133944099305,
+    "display": "19.4",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -13160,8 +13160,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.1744951234169676,
-    "probability": 0.040136878272134524,
+    "linearPredictor": -3.1784520176271314,
+    "probability": 0.03998471240885045,
     "display": "4.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -13230,9 +13230,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.888785025629567,
-    "probability": 0.05271075197635913,
-    "display": "5.3",
+    "linearPredictor": -2.9073599423217615,
+    "probability": 0.051790931776940045,
+    "display": "5.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -13300,9 +13300,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.78966149409537,
-    "probability": 0.14311423030672174,
-    "display": "14.3",
+    "linearPredictor": -1.8176232587362136,
+    "probability": 0.13971930753625453,
+    "display": "14.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -13370,9 +13370,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.0519592867827114,
-    "probability": 0.2588490415023956,
-    "display": "25.9",
+    "linearPredictor": -1.067199198343286,
+    "probability": 0.2559360839944151,
+    "display": "25.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -13440,9 +13440,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.073664826358592,
-    "probability": 0.7452932394963832,
-    "display": "74.5",
+    "linearPredictor": 1.054214709109289,
+    "probability": 0.7415834173381706,
+    "display": "74.2",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -13510,9 +13510,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.1857243223686709,
-    "probability": 0.23402450928453872,
-    "display": "23.4",
+    "linearPredictor": -1.1919522270554395,
+    "probability": 0.2329099633497134,
+    "display": "23.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -13580,9 +13580,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.4710325940102558,
-    "probability": 0.9220859823000497,
-    "display": "92.2",
+    "linearPredictor": 2.4533165555923504,
+    "probability": 0.9208036460728773,
+    "display": "92.1",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -13650,9 +13650,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.6509678538864072,
-    "probability": 0.3427714668208338,
-    "display": "34.3",
+    "linearPredictor": -0.6667377310161761,
+    "probability": 0.3392277018170669,
+    "display": "33.9",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -13720,9 +13720,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.2381921588085514,
-    "probability": 0.9036271370356354,
-    "display": "90.4",
+    "linearPredictor": 2.2164271373892728,
+    "probability": 0.9017150047137009,
+    "display": "90.2",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -13790,9 +13790,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.653061637731728,
-    "probability": 0.8393044102974869,
-    "display": "83.9",
+    "linearPredictor": 1.6448471974006793,
+    "probability": 0.8381934177464292,
+    "display": "83.8",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -13860,9 +13860,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.9663700492239768,
-    "probability": 0.27560461933094554,
-    "display": "27.6",
+    "linearPredictor": -0.9700619890132751,
+    "probability": 0.2748681466573628,
+    "display": "27.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -13930,9 +13930,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.245028193236838,
-    "probability": 0.037505953755441794,
-    "display": "3.8",
+    "linearPredictor": -3.266671374940195,
+    "probability": 0.036732424078103273,
+    "display": "3.7",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -14000,9 +14000,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.14250481816027788,
-    "probability": 0.46443396357056904,
-    "display": "46.4",
+    "linearPredictor": -0.15931156794118073,
+    "probability": 0.4602561313430916,
+    "display": "46.0",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -14070,9 +14070,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.08124323184292592,
-    "probability": 0.4797003563978968,
-    "display": "48.0",
+    "linearPredictor": -0.09293429061201985,
+    "probability": 0.47678313485978796,
+    "display": "47.7",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -14140,8 +14140,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.192428026939843,
-    "probability": 0.03945166594839382,
+    "linearPredictor": -3.204458366469684,
+    "probability": 0.038998290857519345,
     "display": "3.9",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -14210,9 +14210,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.0664981867284726,
-    "probability": 0.7439303975590834,
-    "display": "74.4",
+    "linearPredictor": 1.0611026156318268,
+    "probability": 0.7429012001910607,
+    "display": "74.3",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -14280,9 +14280,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.519132676523893,
-    "probability": 0.3730550652788008,
-    "display": "37.3",
+    "linearPredictor": -0.5293501477892413,
+    "probability": 0.370668468492912,
+    "display": "37.1",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -14350,9 +14350,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.2547273438563469,
-    "probability": 0.4366602827404484,
-    "display": "43.7",
+    "linearPredictor": -0.27400307697992865,
+    "probability": 0.43192461065779214,
+    "display": "43.2",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -14420,9 +14420,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.764477066943459,
-    "probability": 0.0592742280252339,
-    "display": "5.9",
+    "linearPredictor": -2.7796122162736228,
+    "probability": 0.058435888190132734,
+    "display": "5.8",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -14490,9 +14490,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.232946405647038,
-    "probability": 0.037944542705422565,
-    "display": "3.8",
+    "linearPredictor": -3.25655973090203,
+    "probability": 0.0370918867301209,
+    "display": "3.7",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -14560,9 +14560,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.2178693920988521,
-    "probability": 0.22831161531428573,
-    "display": "22.8",
+    "linearPredictor": -1.2477592077088286,
+    "probability": 0.2230882717098308,
+    "display": "22.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -14630,9 +14630,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.17565593543923108,
-    "probability": 0.4561985826877901,
-    "display": "45.6",
+    "linearPredictor": -0.2003114393790444,
+    "probability": 0.4500889174768198,
+    "display": "45.0",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -14700,9 +14700,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.0246925052487939,
-    "probability": 0.26411436579267766,
-    "display": "26.4",
+    "linearPredictor": -1.0430910988656095,
+    "probability": 0.26055400480306273,
+    "display": "26.1",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -14770,9 +14770,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.6481456212633612,
-    "probability": 0.3434075389210768,
-    "display": "34.3",
+    "linearPredictor": -0.6535711037566669,
+    "probability": 0.34218524907598724,
+    "display": "34.2",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -14840,8 +14840,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.009607138949357358,
-    "probability": 0.502401766264359,
+    "linearPredictor": 0.006424548953980924,
+    "probability": 0.501606131714098,
     "display": "50.2",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -14910,9 +14910,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.1767167749357366,
-    "probability": 0.23564304227670402,
-    "display": "23.6",
+    "linearPredictor": -1.1976027559399811,
+    "probability": 0.23190194738273778,
+    "display": "23.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -14980,8 +14980,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.118932534717678,
-    "probability": 0.10727025168575545,
+    "linearPredictor": -2.1248441730622805,
+    "probability": 0.10670544636466238,
     "display": "10.7",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -15050,9 +15050,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.5276203328447178,
-    "probability": 0.628927921576706,
-    "display": "62.9",
+    "linearPredictor": 0.5088258530172121,
+    "probability": 0.6245311866970991,
+    "display": "62.5",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -15120,9 +15120,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.8915016920931458,
-    "probability": 0.7091999718596911,
-    "display": "70.9",
+    "linearPredictor": 0.8840966465214439,
+    "probability": 0.7076704270506511,
+    "display": "70.8",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -15190,8 +15190,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.6738515698083143,
-    "probability": 0.02475040526027938,
+    "linearPredictor": -3.6810844394940503,
+    "probability": 0.024576418358471287,
     "display": "2.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -15260,8 +15260,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.2307048397672573,
-    "probability": 0.22605808609564854,
+    "linearPredictor": -1.233884828249215,
+    "probability": 0.225502213285469,
     "display": "22.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -15330,9 +15330,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.6218340021955175,
-    "probability": 0.1649520941535409,
-    "display": "16.5",
+    "linearPredictor": -1.6379974936318424,
+    "probability": 0.1627377281625453,
+    "display": "16.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -15400,8 +15400,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.3811116496869165,
-    "probability": 0.03289101574710112,
+    "linearPredictor": -3.3929750806000496,
+    "probability": 0.0325157335714258,
     "display": "3.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -15470,8 +15470,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -4.4649659861467335,
-    "probability": 0.011374225629282132,
+    "linearPredictor": -4.467921759182347,
+    "probability": 0.011341036355449346,
     "display": "1.1",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -15540,9 +15540,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.053564627054927,
-    "probability": 0.11369269077931508,
-    "display": "11.4",
+    "linearPredictor": -2.0620515785431266,
+    "probability": 0.11284028877737967,
+    "display": "11.3",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -15610,9 +15610,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.8208860101402107,
-    "probability": 0.13932759273242046,
-    "display": "13.9",
+    "linearPredictor": -1.8495478647054988,
+    "probability": 0.1359259916112245,
+    "display": "13.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -15680,9 +15680,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.899665641819094,
-    "probability": 0.7108807870700125,
-    "display": "71.1",
+    "linearPredictor": 0.878907423915959,
+    "probability": 0.7065957613352429,
+    "display": "70.7",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -15750,9 +15750,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.321110794634591,
-    "probability": 0.21063354556117544,
-    "display": "21.1",
+    "linearPredictor": -1.3276022883033232,
+    "probability": 0.20955625142048415,
+    "display": "21.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -15820,9 +15820,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.1485477755249351,
-    "probability": 0.7592455622607951,
-    "display": "75.9",
+    "linearPredictor": 1.1301008469722347,
+    "probability": 0.7558575095661171,
+    "display": "75.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -15890,9 +15890,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.7022551075100028,
-    "probability": 0.3313124312416208,
-    "display": "33.1",
+    "linearPredictor": -0.7210690351605354,
+    "probability": 0.32715761755430645,
+    "display": "32.7",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -15960,8 +15960,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.27342674594951577,
-    "probability": 0.567933971907207,
+    "linearPredictor": 0.2732795867542196,
+    "probability": 0.5678978608907398,
     "display": "56.8",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -16030,8 +16030,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 5.527768252111576,
-    "probability": 0.9960408868203473,
+    "linearPredictor": 5.501988118519649,
+    "probability": 0.9959379133243466,
     "display": "99.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -16100,8 +16100,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.661585525512388,
-    "probability": 0.025048213180009136,
+    "linearPredictor": -3.664978932698801,
+    "probability": 0.02496547688699932,
     "display": "2.5",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -16170,8 +16170,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.7985224784881957,
-    "probability": 0.31034166373220373,
+    "linearPredictor": -0.8012472541967819,
+    "probability": 0.30975878234252807,
     "display": "31.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -16240,8 +16240,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.204315274282364,
-    "probability": 0.0993636448217536,
+    "linearPredictor": -2.2099125631085177,
+    "probability": 0.09886386264006998,
     "display": "9.9",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -16310,8 +16310,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -3.909732041870876,
-    "probability": 0.019651931693117457,
+    "linearPredictor": -3.9108694178318566,
+    "probability": 0.019630031278574486,
     "display": "2.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -16380,9 +16380,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.9589909864141962,
-    "probability": 0.2770802616804817,
-    "display": "27.7",
+    "linearPredictor": -0.9619106173052988,
+    "probability": 0.27649582058268324,
+    "display": "27.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -16450,9 +16450,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -1.0539647919581825,
-    "probability": 0.25846447903953,
-    "display": "25.8",
+    "linearPredictor": -1.0871791848434205,
+    "probability": 0.25214982835181243,
+    "display": "25.2",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -16520,8 +16520,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.395630724231894,
-    "probability": 0.9164935170144185,
+    "linearPredictor": 2.385975430247821,
+    "probability": 0.915751589148218,
     "display": "91.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -16590,9 +16590,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.9460555956000913,
-    "probability": 0.7203212350128881,
-    "display": "72.0",
+    "linearPredictor": 0.9364747089280363,
+    "probability": 0.7183870153476661,
+    "display": "71.8",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -16660,9 +16660,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 3.6584267786455897,
-    "probability": 0.9748745318561707,
-    "display": "97.5",
+    "linearPredictor": 3.641890574085638,
+    "probability": 0.9744662946718624,
+    "display": "97.4",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -16730,9 +16730,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.2898588054383202,
-    "probability": 0.5719615658137499,
-    "display": "57.2",
+    "linearPredictor": 0.26498628249252487,
+    "probability": 0.56586163302484,
+    "display": "56.6",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -16800,9 +16800,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.8870553398086161,
-    "probability": 0.2917178755048894,
-    "display": "29.2",
+    "linearPredictor": -0.8931743964971917,
+    "probability": 0.2904551780793617,
+    "display": "29.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -16870,9 +16870,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.4686843441760725,
-    "probability": 0.6150723110681037,
-    "display": "61.5",
+    "linearPredictor": 0.46471676837386755,
+    "probability": 0.6141325264817333,
+    "display": "61.4",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -16940,8 +16940,8 @@
     }
    },
    "expected": {
-    "linearPredictor": -5.079235653777306,
-    "probability": 0.00618615823465018,
+    "linearPredictor": -5.08184606812201,
+    "probability": 0.00617013036520402,
     "display": "0.6",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
@@ -17010,9 +17010,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.1429883544137025,
-    "probability": 0.7582278818950693,
-    "display": "75.8",
+    "linearPredictor": 1.1090559435887573,
+    "probability": 0.7519530682531843,
+    "display": "75.2",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -17080,9 +17080,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 1.2043271961536872,
-    "probability": 0.7692936730201685,
-    "display": "76.9",
+    "linearPredictor": 1.1985267969872813,
+    "probability": 0.7682626052050188,
+    "display": "76.8",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -17150,8 +17150,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 5.842161436449056,
-    "probability": 0.9971058383468134,
+    "linearPredictor": 5.814435965202546,
+    "probability": 0.9970247157087057,
     "display": "99.7",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -17220,8 +17220,8 @@
     }
    },
    "expected": {
-    "linearPredictor": 2.6177398429011136,
-    "probability": 0.9319945959443718,
+    "linearPredictor": 2.614210719263957,
+    "probability": 0.9317705764277907,
     "display": "93.2",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
@@ -17290,9 +17290,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -0.9320385188653182,
-    "probability": 0.28251132629589637,
-    "display": "28.3",
+    "linearPredictor": -0.9434337851406215,
+    "probability": 0.2802072561047225,
+    "display": "28.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -17360,9 +17360,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.31024930636954995,
-    "probability": 0.5769461128221572,
-    "display": "57.7",
+    "linearPredictor": 0.2957113894439466,
+    "probability": 0.5733937971140114,
+    "display": "57.3",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }
@@ -17430,9 +17430,9 @@
     }
    },
    "expected": {
-    "linearPredictor": -2.295482672224042,
-    "probability": 0.09149777580259512,
-    "display": "9.1",
+    "linearPredictor": -2.318388953751683,
+    "probability": 0.08961140355230628,
+    "display": "9.0",
     "classificationText": "🟢 BAIXO RISCO (NIC3+)",
     "interpretation": "Probabilidade abaixo do ponto de corte do modelo."
    }
@@ -17500,9 +17500,9 @@
     }
    },
    "expected": {
-    "linearPredictor": 0.49275762189918004,
-    "probability": 0.620755842089939,
-    "display": "62.1",
+    "linearPredictor": 0.4763784777529865,
+    "probability": 0.6168923411400743,
+    "display": "61.7",
     "classificationText": "🔴 ALTO RISCO (NIC3+)",
     "interpretation": "Probabilidade acima do ponto de corte do modelo."
    }

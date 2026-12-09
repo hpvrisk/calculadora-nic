@@ -33,13 +33,6 @@ export const EXTENDED_HPV_VARIABLES = [
 
 export const PARTIAL_HPV_VARIABLES = ['HPV16', 'HPV18', 'HPV_Outros'] as const;
 
-/**
- * Variáveis que um modelo pode ter sem que o formulário as pergunte, com o valor usado no cálculo.
- * Os modelos NIC3+ v2.1 ainda têm Etilismo_bin; o app de referência v2.3 não pergunta o álcool e
- * calcula essa variável com 0 (sem consumo de álcool). O site faz o mesmo.
- */
-export const LEGACY_VARIABLES: Readonly<Record<string, number>> = { Etilismo_bin: 0 };
-
 /** Variáveis que cada modelo precisa ter, além do intercepto ("const"). */
 export const MODEL_VARIABLES: Record<Mode, readonly string[]> = {
   extended: [...EXTENDED_HPV_VARIABLES, ...CLINICAL_VARIABLES],

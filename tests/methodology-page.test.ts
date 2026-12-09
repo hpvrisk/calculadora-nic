@@ -14,7 +14,6 @@ describe('página de metodologia', () => {
       'model',
       'bands',
       'genotype',
-      'hpv31',
       'credits',
     ]);
     const links = [...doc.querySelectorAll('[data-subnav] a')];
@@ -26,28 +25,40 @@ describe('página de metodologia', () => {
     expect((await page()).querySelectorAll('main script')).toHaveLength(0);
   });
 
-  it('cartões de números: 1.689, 597 (35,3%), 517 (30,6%) e preditores [a definir]', async () => {
+  it('cartões de números: 1.689, 597 (35,3%), 517 (30,6%), sem card de preditores', async () => {
     const doc = await page();
     const stats = [...doc.querySelectorAll('.stat')].map((s) => `${text(s.querySelector('dd'))} ${text(s.querySelector('dt'))}`);
     expect(stats).toEqual([
       '1.689 mulheres na coorte',
       '597 casos de NIC2+ (35,3%)',
       '517 casos de NIC3+ (30,6%)',
-      '[a definir] preditores candidatos',
     ]);
-    expect(text(doc.querySelector('[data-design-text]'))).toContain('no período [a definir]');
+    expect(text(doc.querySelector('[data-design-text]'))).toContain('de 2022 a 2024');
   });
 
-  it('6 etapas numeradas', async () => {
+  it('9 cartões de etapas numerados, com a legenda das siglas', async () => {
     const doc = await page();
     expect([...doc.querySelectorAll('.step h3')].map((h) => text(h))).toEqual([
       'População e período',
-      'Desfecho de referência',
       'Genotipagem estendida',
+      'Dados clínicos',
+      'Diagnóstico de referência',
+      'Desfecho NIC2+',
+      'Desfecho NIC3+',
       'Modelagem',
       'Validação interna',
-      'Utilidade clínica',
+      'Utilidade clínica e aplicação',
     ]);
+    const cards = [...doc.querySelectorAll('.step p')].map((p) => text(p));
+    expect(cards[0]).toContain('1.689 mulheres');
+    expect(cards[0]).toContain('de 2022 a 2024');
+    expect(cards[4]).toContain('597 casos (35,3%)');
+    expect(cards[5]).toContain('517 casos (30,6%)');
+    expect(cards[6]).toContain('16 variáveis candidatas');
+    expect(cards[6]).toContain('O etilismo não foi significativo na análise multivariada e foi retirado');
+    expect(cards[6]).toContain('15 preditores');
+    expect(text(doc.querySelector('[data-steps-legend]'))).toContain('EZT: exérese da zona de transformação');
+    expect(text(doc.querySelector('main'))).not.toContain('[a definir]');
   });
 
   it('variáveis do modelo final: 9 genótipos e 6 variáveis clínicas, com citologia', async () => {
@@ -68,17 +79,16 @@ describe('página de metodologia', () => {
     );
   });
 
-  it('desempenho NIC2+: AUC 0,856 e 0,845 com a nota da v2.1; corte 0,352 do modelo publicado', async () => {
-    const card = (await page()).querySelector('[data-performance="nic2"]')!;
+  it.each([
+    ['nic2', '0,856'],
+    ['nic3', '0,851'],
+  ])('desempenho %s: só a AUC aparente (%s), sem notas', async (outcome, auc) => {
+    const doc = await page();
+    const card = doc.querySelector(`[data-performance="${outcome}"]`)!;
     const rows = [...card.querySelectorAll('dl div')].map((r) => `${text(r.querySelector('dt'))}: ${text(r.querySelector('dd'))}`);
-    expect(rows).toEqual(['AUC aparente: 0,856', 'AUC validação cruzada: 0,845', 'Ponto de corte (Youden): 0,352']);
-    expect(text(card.querySelector('[data-v21-note]'))).toContain('modelo v2.1');
-  });
-
-  it('desempenho NIC3+: 0,851 · 0,841 · 0,843 · 0,141 · 0,328, sem nota', async () => {
-    const card = (await page()).querySelector('[data-performance="nic3"]')!;
-    expect([...card.querySelectorAll('dd')].map((dd) => text(dd))).toEqual(['0,851', '0,841', '0,843', '0,141', '0,328']);
-    expect(card.querySelector('[data-v21-note]')).toBeNull();
+    expect(rows).toEqual([`AUC aparente: ${auc}`]);
+    expect(card.querySelector('.note')).toBeNull();
+    expect(text(doc.querySelector('[data-section="model"]'))).not.toMatch(/2\.1|álcool/);
   });
 
   it('faixas de risco: 4 blocos', async () => {
@@ -93,11 +103,10 @@ describe('página de metodologia', () => {
     ]);
   });
 
-  it('destaque HPV31: OR ≈ 5,68 e 67,2% de NIC2+', async () => {
-    const box = (await page()).querySelector('[data-hpv31]')!;
-    expect(text(box.querySelector('strong'))).toBe('Destaque — HPV31:');
-    expect(text(box)).toContain('OR ajustado ≈ 5,68');
-    expect(text(box)).toContain('67,2% de NIC2+');
+  it('sem o destaque do HPV31', async () => {
+    const doc = await page();
+    expect(doc.querySelector('[data-hpv31]')).toBeNull();
+    expect(text(doc.querySelector('main'))).not.toContain('Destaque');
   });
 
   it('créditos com autora e orientadores, sem instituição', async () => {
@@ -114,7 +123,7 @@ describe('página de metodologia', () => {
     expect(body).toContain('LEEP/excision of the transformation zone');
     expect(body).toContain('CIN2+ cases (35.3%)');
     expect(body).not.toMatch(/NIC/);
-    expect(text(doc.querySelector('[data-performance="nic2"] dl'))).toContain('0.845');
+    expect(text(doc.querySelector('[data-performance="nic2"] dl'))).toContain('0.856');
   });
 });
 

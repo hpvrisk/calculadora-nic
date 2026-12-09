@@ -25,21 +25,23 @@ function problems(fn: () => unknown): string[] {
 }
 
 describe('buildData', () => {
-  it('lê os arquivos NIC2+ v2.3', () => {
+  it('lê os arquivos dos dois desfechos, sem álcool', () => {
     const { models } = buildData(defaultSources(dir));
     expect(models.nic2.extended.intercept).toBe(-2.5757581702719126);
     expect(models.nic2.extended.cutoff).toBe(0.3520062910767303);
     expect(models.nic2.partial.cutoff).toBe(0.31708874267475);
     expect(Object.keys(models.nic2.extended.coefficients)).toHaveLength(15);
     expect(Object.keys(models.nic2.partial.coefficients)).toHaveLength(9);
-    expect(models.nic3.extended.cutoff).toBe(0.32767019556225063);
-    expect(models.nic3.partial.coefficients['Etilismo_bin']).toBe(-0.023092349225901577);
+    expect(models.nic3.extended.cutoff).toBe(0.32536365413921814);
+    expect(models.nic3.partial.coefficients).not.toHaveProperty('Etilismo_bin');
   });
 
-  it('aceita a variável antiga de álcool (modelos v2.1) e a guarda para o cálculo', () => {
-    const path = join(dir, 'Modelo_B_coeficientes_NIC2.csv');
+  it('rejeita um modelo com a variável de álcool', () => {
+    const path = join(dir, 'Modelo_B_coeficientes_NIC3.csv');
     writeFileSync(path, readFileSync(path, 'utf8') + 'Etilismo_bin;0,1;0,1;1,1\n');
-    expect(buildData(defaultSources(dir)).models.nic2.extended.coefficients['Etilismo_bin']).toBe(0.1);
+    expect(problems(() => buildData(defaultSources(dir)))).toEqual([
+      'Modelo_B_coeficientes_NIC3.csv (NIC3+): variável inesperada: Etilismo_bin',
+    ]);
   });
 
   it('rejeita uma variável desconhecida', () => {
@@ -143,7 +145,7 @@ describe('tests/fixtures/models.json', () => {
 
 describe('readPipelineVersion', () => {
   it('lê a versão', () => {
-    expect(readPipelineVersion(dir)).toBe('2.3');
+    expect(readPipelineVersion(dir)).toBe('3.0');
   });
 
   it('falha sem VERSION', () => {
