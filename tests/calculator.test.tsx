@@ -45,12 +45,22 @@ describe('abertura e modos de genotipagem', () => {
     expect(probability(container)).toBe('4,2%');
   });
 
-  it('não tem campo de álcool e oferece as 6 citologias do app', () => {
+  it('não tem campo de álcool e oferece as 9 citologias', () => {
     const { container } = render(<Calculator {...props()} />);
     expect($(container, '#etilismo')).toBeNull();
     expect(container.textContent).not.toMatch(/Etilismo|álcool/i);
     const options = [...$<HTMLSelectElement>(container, '#citologia')!.options].map((o) => o.textContent);
-    expect(options).toEqual(['Negativo', 'ASC-US', 'LSIL', 'ASC-H', 'HSIL', 'AGC']);
+    expect(options).toEqual([
+      'Negativo',
+      'ASC-US',
+      'LSIL',
+      'AGC-US',
+      'ASC-H',
+      'HSIL',
+      'AGC-H',
+      'AIS (adenocarcinoma in situ)',
+      'Carcinoma invasor',
+    ]);
   });
 
   it('grupos "Genotipagem estendida do HPV (BD Onclarity)" e "Dados clínicos", com a nota do 35/39/68', () => {
