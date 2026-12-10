@@ -99,15 +99,25 @@ describe('classificação pelo cutoff', () => {
 });
 
 describe('codificação das entradas', () => {
-  it('as 6 opções do menu, na ordem do app', () => {
-    expect(CYTOLOGY_OPTIONS).toEqual(['NEGATIVE', 'ASC-US', 'LSIL', 'ASC-H', 'HSIL', 'AGC']);
+  it('as 9 opções do menu, na ordem do menu', () => {
+    expect(CYTOLOGY_OPTIONS).toEqual(['NEGATIVE', 'ASC-US', 'LSIL', 'AGC-US', 'ASC-H', 'HSIL', 'AGC-H', 'AIS', 'CARCINOMA']);
   });
 
-  it('ASC-H, HSIL e AGC são alto risco; Negativo, ASC-US e LSIL não', () => {
+  it('ASC-H, HSIL, AGC-H, AIS e carcinoma são alto risco; Negativo, ASC-US, LSIL e AGC-US não (como no treino)', () => {
     const coded = Object.fromEntries(
       CYTOLOGY_OPTIONS.map((c) => [c, encodeVariables(patient({ cytology: c }))['Citologia_risco']]),
     );
-    expect(coded).toEqual({ NEGATIVE: 0, 'ASC-US': 0, LSIL: 0, 'ASC-H': 1, HSIL: 1, AGC: 1 });
+    expect(coded).toEqual({
+      NEGATIVE: 0,
+      'ASC-US': 0,
+      LSIL: 0,
+      'AGC-US': 0,
+      'ASC-H': 1,
+      HSIL: 1,
+      'AGC-H': 1,
+      AIS: 1,
+      CARCINOMA: 1,
+    });
   });
 
   it('não usa contraceptivo = 1; usa = 0', () => {

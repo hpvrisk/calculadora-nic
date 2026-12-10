@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import fixture from './fixtures/referencia_app_v2_3.json' with { type: 'json' };
 import models from './fixtures/models.json' with { type: 'json' };
 import { MODES, OUTCOME_LABEL, OUTCOMES, type ModelSet, type Outcome } from '../src/lib/model-types.ts';
-import { calculateRisk, roundPercent, type PatientInput } from '../src/lib/risk.ts';
+import { calculateRisk, LEGACY_CYTOLOGY, roundPercent, type PatientInput } from '../src/lib/risk.ts';
 
 type Case = {
   outcome: Outcome;
@@ -40,7 +40,9 @@ describe('equivalência com o app.py v2.3', () => {
   });
 
   it.each(cases.map((c, index) => [index, c] as const))('caso %i', (_index, c) => {
-    const result = calculateRisk(MODELS, c.outcome, c.input);
+    // O app v2.3 tinha só "AGC", contado como alto risco: equivale ao AGC-H atual.
+    const cytology = LEGACY_CYTOLOGY[c.input.cytology] ?? c.input.cytology;
+    const result = calculateRisk(MODELS, c.outcome, { ...c.input, cytology });
     expect(Math.abs(result.probability - c.expected.probability)).toBeLessThanOrEqual(1e-9);
     expect(roundPercent(result.probability * 100).toFixed(1)).toBe(c.expected.display);
     expect(appTexts(c.outcome, result.classification)).toEqual({

@@ -75,7 +75,7 @@ describe('página de metodologia', () => {
       'HPV 35/39/68',
     ]);
     expect([...doc.querySelectorAll('[data-variables="clinical"] li')].map((li) => text(li))[0]).toBe(
-      'Citologia de alto risco (ASC-H, HSIL, AGC)',
+      'Citologia de alto risco (ASC-H, HSIL, AGC-H, AIS ou carcinoma)',
     );
   });
 
