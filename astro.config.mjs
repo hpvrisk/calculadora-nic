@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 import preact from '@astrojs/preact';
 
 export default defineConfig({
-  site: 'https://ricardordfc.github.io',
-  base: '/calculadora-nic',
+  site: 'https://hpvrisk.github.io',
+  base: '/',
   trailingSlash: 'always',
   integrations: [preact()],
   i18n: {

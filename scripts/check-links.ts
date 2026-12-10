@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const DIST = join(process.cwd(), 'dist');
-const BASE = '/calculadora-nic/';
+const BASE = '/';
 
 function htmlFiles(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -17,7 +17,7 @@ function htmlFiles(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-/** URL interna (/calculadora-nic/...) -> arquivo no dist, ou null se não existir. */
+/** URL interna (/...) -> arquivo no dist, ou null se não existir. */
 function resolve(url: string): string | null {
   const clean = decodeURI(url.split('#')[0]!.split('?')[0]!);
   if (!clean.startsWith(BASE)) return null;

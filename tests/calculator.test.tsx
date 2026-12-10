@@ -25,7 +25,7 @@ const setCytology = (c: ParentNode, value: string) => {
 const left = (c: ParentNode, sel: string) => parseFloat($(c, sel)!.style.left);
 
 beforeEach(() => {
-  window.history.replaceState(null, '', '/calculadora-nic/calculadora/nic2/');
+  window.history.replaceState(null, '', '/calculadora/nic2/');
 });
 afterEach(() => {
   cleanup();
