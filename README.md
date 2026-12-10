@@ -1,7 +1,7 @@
 # Calculadora NIC2+ / NIC3+
 
 Site estático com as calculadoras de risco de NIC2+ e NIC3+ (regressão logística), publicado em
-<https://ricardordfc.github.io/calculadora-nic/>. Todo o cálculo é feito no navegador: nenhum dado
+<https://hpvrisk.github.io/>. Todo o cálculo é feito no navegador: nenhum dado
 do paciente é enviado ou armazenado.
 
 ## Privacidade

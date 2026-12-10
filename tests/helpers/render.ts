@@ -13,7 +13,7 @@ export async function renderToDocument(component: AnyComponent, props: Record<st
   const renderers = await loadRenderers([getContainerRenderer()]);
   const container = await AstroContainer.create({ renderers });
   const html = await container.renderToString(component, { props });
-  const window = new Window({ url: 'https://example.test/calculadora-nic/' });
+  const window = new Window({ url: 'https://example.test/' });
   window.document.write(html);
   return window.document as unknown as Document;
 }
