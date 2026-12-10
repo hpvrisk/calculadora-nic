@@ -99,11 +99,11 @@ describe('classificação pelo cutoff', () => {
 });
 
 describe('codificação das entradas', () => {
-  it('as 9 opções do menu, na ordem do menu', () => {
-    expect(CYTOLOGY_OPTIONS).toEqual(['NEGATIVE', 'ASC-US', 'LSIL', 'AGC-US', 'ASC-H', 'HSIL', 'AGC-H', 'AIS', 'CARCINOMA']);
+  it('as 7 opções do menu, na ordem do menu', () => {
+    expect(CYTOLOGY_OPTIONS).toEqual(['NEGATIVE', 'ASC-US', 'LSIL', 'AGC-US', 'ASC-H', 'HSIL', 'AGC-H']);
   });
 
-  it('ASC-H, HSIL, AGC-H, AIS e carcinoma são alto risco; Negativo, ASC-US, LSIL e AGC-US não (como no treino)', () => {
+  it('ASC-H, HSIL e AGC-H são alto risco; Negativo, ASC-US, LSIL e AGC-US não (como no treino)', () => {
     const coded = Object.fromEntries(
       CYTOLOGY_OPTIONS.map((c) => [c, encodeVariables(patient({ cytology: c }))['Citologia_risco']]),
     );
@@ -115,8 +115,6 @@ describe('codificação das entradas', () => {
       'ASC-H': 1,
       HSIL: 1,
       'AGC-H': 1,
-      AIS: 1,
-      CARCINOMA: 1,
     });
   });
 

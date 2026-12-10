@@ -3,25 +3,16 @@
 import { type LogisticModel, type Mode, type ModelSet, type Outcome } from './model-types.ts';
 
 /**
- * As 9 opções de citologia, na ordem do menu. Seguem o citologia_map do 00_pre_selecao_variaveis.py:
- * AGC-US é baixo risco e AGC-H é alto risco (o app v2.3 tinha só "AGC", contado como alto risco);
- * AIS e carcinoma (escamoso ou adenocarcinoma invasor) são alto risco no treino e não existiam no menu.
+ * As 7 opções de citologia, na ordem do menu. Seguem o citologia_map do 00_pre_selecao_variaveis.py:
+ * AGC-US é baixo risco e AGC-H é alto risco (o app v2.3 tinha só "AGC", contado como alto risco).
+ * AIS e carcinoma ficam fora do menu por decisão da autora: com essas citologias a colposcopia é
+ * indicada de qualquer forma, e a estimativa de risco não muda a conduta.
  */
-export const CYTOLOGY_OPTIONS = [
-  'NEGATIVE',
-  'ASC-US',
-  'LSIL',
-  'AGC-US',
-  'ASC-H',
-  'HSIL',
-  'AGC-H',
-  'AIS',
-  'CARCINOMA',
-] as const;
+export const CYTOLOGY_OPTIONS = ['NEGATIVE', 'ASC-US', 'LSIL', 'AGC-US', 'ASC-H', 'HSIL', 'AGC-H'] as const;
 export type Cytology = (typeof CYTOLOGY_OPTIONS)[number];
 
 /** Citologias tratadas como de alto risco (Citologia_risco = 1), como no treino do modelo. */
-export const HIGH_RISK_CYTOLOGY: readonly Cytology[] = ['ASC-H', 'HSIL', 'AGC-H', 'AIS', 'CARCINOMA'];
+export const HIGH_RISK_CYTOLOGY: readonly Cytology[] = ['ASC-H', 'HSIL', 'AGC-H'];
 
 /** Valor "AGC" do app v2.3 (contado como alto risco), mapeado para a opção atual equivalente. */
 export const LEGACY_CYTOLOGY: Readonly<Record<string, Cytology>> = { AGC: 'AGC-H' };

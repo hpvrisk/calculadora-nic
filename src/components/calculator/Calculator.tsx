@@ -102,9 +102,6 @@ export default function Calculator(props: CalculatorProps) {
                     />
                   ))}
                 </div>
-                <p class="note group-note" data-probe-note>
-                  {d.probeNote}
-                </p>
               </>
             )}
             <label class="mode-switch" for="genotipagem-parcial">
